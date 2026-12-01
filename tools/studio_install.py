@@ -42,11 +42,13 @@ def safe_path(root, relative):
 
 def detect():
     return {name: {'executable': shutil.which(name), 'native_support_verified': False}
-            for name in ('codex', 'claude')}
+            for name in ('codex', 'claude')} | {
+                'antigravity': {'executable': shutil.which('agy') or shutil.which('antigravity'),
+                                'native_support_verified': False}}
 
 
 def definitions(host, profile='pilot', roles=(), skills=(), enable_write=False, root=ROOT, routes=None):
-    if host not in ('codex', 'claude', 'both') or profile not in ('pilot', 'all', 'custom'):
+    if host not in ('codex', 'claude', 'antigravity', 'both', 'all') or profile not in ('pilot', 'all', 'custom'):
         raise ValueError('Unknown host or profile')
     if routes is None:
         from tools.studio_director import ROUTES
@@ -78,19 +80,25 @@ def definitions(host, profile='pilot', roles=(), skills=(), enable_write=False, 
                         'make paid calls, or bypass human approval. Return concise evidence and next steps. '
                         + ('Edit only the approved scope; do not deploy or merge.' if allowed else
                            'Advisory mode: do not edit files or run commands.'))
-        if host in ('codex', 'both'):
+        if host in ('codex', 'both', 'all'):
             output[f'.codex/agents/{native}.toml'] = (f'name = {quote(native)}\n'
                 f'description = {quote(description)}\ndeveloper_instructions = {quote(instructions)}\n')
-        if host in ('claude', 'both'):
+        if host in ('claude', 'both', 'all'):
             tools = 'Read, Grep, Glob, Edit, Write, Bash' if allowed else 'Read, Grep, Glob'
             output[f'.claude/agents/{native}.md'] = (f'---\nname: {native}\n'
                 f'description: {quote(description)}\ntools: {tools}\nmodel: inherit\n'
                 'permissionMode: default\n---\n\n' + instructions + '\n')
+        if host in ('antigravity', 'all'):
+            tools = ['read_file', 'edit_file', 'write_file', 'run_command'] if allowed else ['read_file']
+            output[f'.agents/agents/{native}.md'] = (f'---\nname: {native}\n'
+                f'description: {quote(description)}\ntools: {quote(tools)}\n'
+                'mainAgent: false\nsubagent: true\nmodel: inherit\n'
+                f'commandExecutionPolicy: {"sandbox" if allowed else "off"}\n---\n\n' + instructions + '\n')
     for name in sorted(chosen_skills):
         content = safe_path(root, f'.agents/skills/{name}/SKILL.md').read_text(encoding='utf-8')
-        if host in ('codex', 'both'):
+        if host in ('codex', 'antigravity', 'both', 'all'):
             output[f'.agents/skills/{name}/SKILL.md'] = content
-        if host in ('claude', 'both'):
+        if host in ('claude', 'both', 'all'):
             output[f'.claude/skills/{name}/SKILL.md'] = content
     return output
 
@@ -124,7 +132,7 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('detect')
     cmd = sub.add_parser('install')
-    cmd.add_argument('--host', choices=['codex', 'claude', 'both'], required=True)
+    cmd.add_argument('--host', choices=['codex', 'claude', 'antigravity', 'both', 'all'], required=True)
     cmd.add_argument('--target', required=True)
     cmd.add_argument('--profile', choices=['pilot', 'all', 'custom'], default='pilot')
     cmd.add_argument('--role', action='append', default=[])

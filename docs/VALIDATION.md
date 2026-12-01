@@ -32,3 +32,7 @@ The seven tests cover TOML parsing, selected skill copying, dry-run, idempotence
 
 ## Scope change
 The experimental local inference adapter and its tests are excluded from the proposed merge. Executable detection is limited to Codex and Claude. The earlier seven installer fixture tests are historical validation of the previous installer blob; the one-line detection change has not been rerun. No new test success is claimed. The full repository and native host execution remain pending.
+
+## Antigravity installer validation
+
+Eleven installer fixture tests passed locally (seven existing, four new). Tested Git blob hashes: `tools/studio_install.py` ea07f5ee5c8ceaa4810d2319fc3cef210614c78c; `tests/test_studio_install.py` 090041bcccd4e94fae8fb8a877ad168c72e174f9. Tests cover native configuration, common skills across all clients, no-overwrite and detection scope, along with the existing installer regression tests. Full checkout unavailable because GitHub DNS fails in the local container; no live native client test or inference call was performed.

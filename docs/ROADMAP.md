@@ -17,8 +17,9 @@
 - [x] Seven installer fixture tests; published blobs match tested files
 - [ ] Native client execution, actual permission and orchestration validation
 - [x] Native-host-only architecture; remove experimental direct inference adapter
-- [ ] Verify Antigravity native agent, skill and workflow formats
-- [ ] Antigravity project adapter, with no direct model API calls
+- [x] Verify Antigravity native agent and skill formats against official documentation
+- [x] Antigravity project definition generator and installer fixture tests
+- [ ] Native Antigravity execution and permission smoke test
 - [ ] Full local retrieval/index CLI and structured handoff validator
 - [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
 - [x] Synthetic character-volume benchmark and eight new unit tests

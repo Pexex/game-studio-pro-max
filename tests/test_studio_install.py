@@ -77,3 +77,33 @@ class InstallerTests(unittest.TestCase):
 
     def test_detect_does_not_claim_native_support(self):
         self.assertTrue(all(not item['native_support_verified'] for item in detect().values()))
+
+    def test_antigravity_native_config(self):
+        out = self.generate(host='antigravity')
+        agent = out['.agents/agents/gspm-gameplay-programmer.md']
+        self.assertIn('tools: ["read_file"]\n', agent)
+        self.assertIn('mainAgent: false\nsubagent: true\nmodel: inherit\n', agent)
+        self.assertIn('commandExecutionPolicy: off\n', agent)
+        self.assertIn('.agents/skills/3d-gameplay/SKILL.md', out)
+        self.assertFalse(any(p.startswith(('.codex/', '.claude/')) for p in out))
+
+    def test_all_hosts_shared_skills(self):
+        out = self.generate(host='all', roles=[self.role, 'qa-engineer'], write=True)
+        self.assertIn('.codex/agents/gspm-gameplay-programmer.toml', out)
+        self.assertIn('.claude/agents/gspm-gameplay-programmer.md', out)
+        self.assertIn('commandExecutionPolicy: sandbox\n', out['.agents/agents/gspm-gameplay-programmer.md'])
+        self.assertIn('tools: ["read_file", "edit_file", "write_file", "run_command"]\n', out['.agents/agents/gspm-gameplay-programmer.md'])
+        self.assertIn('commandExecutionPolicy: off\n', out['.agents/agents/gspm-qa-engineer.md'])
+        self.assertEqual(sum(p.startswith('.agents/skills/') for p in out), 3)
+        self.assertFalse(any(p.startswith('.agents/agents/') for p in self.generate(host='both')))
+
+    def test_antigravity_no_overwrite(self):
+        target = self.target / '.agents/agents/gspm-gameplay-programmer.md'
+        target.parent.mkdir(parents=True)
+        target.write_text('Existing custom agent', encoding='utf-8')
+        with self.assertRaises(ValueError): install(self.target, self.generate(host='antigravity'), True)
+        self.assertEqual(target.read_text(encoding='utf-8'), 'Existing custom agent')
+        self.assertFalse((self.target / 'STUDIO_START.md').exists())
+
+    def test_native_detection_scope(self):
+        self.assertEqual(set(detect()), {'codex', 'claude', 'antigravity'})

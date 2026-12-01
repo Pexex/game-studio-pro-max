@@ -12,7 +12,7 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones. El instalador genera agentes nativos y skills seleccionadas por proyecto para Codex y Claude Code; la ejecución en los clientes aún requiere validación.
 
-El framework usa la inteligencia y los subagentes nativos del cliente elegido. No realiza llamadas directas a APIs de inferencia, no requiere claves de modelos ni incluye un servidor de IA propio. El soporte de Antigravity se desarrollará tras verificar sus formatos nativos.
+El framework usa la inteligencia y los subagentes nativos del cliente elegido. No realiza llamadas directas a APIs de inferencia, no requiere claves de modelos ni incluye un servidor de IA propio. El instalador también genera configuraciones nativas de Antigravity sin iniciar el cliente. La ejecución real en los tres entornos aún requiere validación.
 
 ## Cómo funciona
 
@@ -62,14 +62,14 @@ python tools/studio_director.py "Prototipar el saque de tenis playa" --domain 3d
 
 4. **Ejecuta con supervisión.** Revisa el plan, aprueba los cambios relevantes, carga solo los archivos indicados, realiza la tarea y registra las pruebas. Utiliza `vault/08-Templates/Handoff.md` y `Decision.md` para compartir decisiones.
 
-## Uso en Codex, Claude Code y otros entornos
+## Uso en Codex, Claude Code y Antigravity
 
 Para instalar en tu juego, sustituye `../my-game` por la carpeta existente del proyecto. Previsualiza los cambios y luego aplícalos:
 
 ```bash
 python -m tools.studio_install detect
-python -m tools.studio_install install --host both --target ../my-game
-python -m tools.studio_install install --host both --target ../my-game --apply
+python -m tools.studio_install install --host all --target ../my-game
+python -m tools.studio_install install --host all --target ../my-game --apply
 ```
 
 Abre el proyecto de destino y solicita al cliente leer `STUDIO_START.md` y actuar como Studio Director. El instalador no modifica permisos ni ejecuta modelos.
@@ -109,7 +109,7 @@ game-studio-pro-max/
 
 ## Documentación
 
-[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Optimización de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Optimización de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Antigravity](docs/ANTIGRAVITY.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuciones y licencia
 
