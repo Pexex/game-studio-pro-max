@@ -28,7 +28,8 @@
 - [x] Twelve original advanced design skills; fourteen specialized role contracts
 - [x] Remaining 27 role contracts specialized; all 41 roles have domain-specific guidance
 - [x] 45 explicit routes covering 40 task owners; five director fixture tests passed
-- [ ] Full end-to-end design pilot and genre templates
+- [x] Eight genre templates and 24 reusable mechanic patterns with explicit routes, tests and suggested teams
+- [ ] Full end-to-end design pilot, real mechanic implementations and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
 - [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed
