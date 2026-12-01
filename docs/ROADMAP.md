@@ -29,6 +29,7 @@
 - [x] Remaining 27 role contracts specialized; all 41 roles have domain-specific guidance
 - [x] 45 explicit routes covering 40 task owners; five director fixture tests passed
 - [x] Eight genre templates and 24 reusable mechanic patterns with explicit routes, tests and suggested teams
+- [x] Mechanics Composer: explicit selection, reference dependency closure, review prompts and GDD outline; eight fixture tests
 - [ ] Full end-to-end design pilot, real mechanic implementations and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
