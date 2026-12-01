@@ -9,7 +9,9 @@
 - [x] Deterministic director routing (17 domains)
 - [x] Local Markdown task lifecycle and seven unit tests
 - [x] Local task queue, priorities, dependency gates and limited cancellation (implementation)
-- [ ] Execute scheduler tests and validate recovery/checkpoints
+- [x] Scheduler regression tests: 8/8 passed on verified local copies
+- [x] Local session checkpoints, freshness checks and 7/7 checkpoint tests
+- [ ] Lock recovery and full repository integration tests
 - [ ] End-to-end test in a repository checkout
 - [ ] Native orchestration adapter and permission validation
 - [ ] Full local retrieval/index CLI and structured handoff validator
