@@ -10,7 +10,9 @@ Organize especialistas com cargos definidos, skills reutilizáveis, memória per
 
 ## Estado atual
 
-MVP inicial: 41 contratos de agentes (não são agentes em execução), 28 skills e roteamento determinístico em 17 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento.
+MVP inicial: 41 contratos de agentes (não são agentes em execução), 28 skills e roteamento determinístico em 17 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento. A fila local ordena prioridades e bloqueia tarefas com dependências pendentes. Os checkpoints locais preservam resumos, decisões e evidências; a retomada detecta mudanças na tarefa e consulta os bloqueios atuais. O motor de contexto adiciona catálogo leve de skills, orçamento em caracteres, manifesto de fontes, deduplicação e comparação de versões. O instalador gera agentes nativos e skills selecionadas por projeto para Codex e Claude Code; a execução nos clientes ainda precisa ser validada.
+
+O framework usa a inteligência e os subagentes nativos do cliente escolhido. Não faz chamadas diretas a APIs de inferência, não solicita chaves de modelos e não inclui servidor de IA próprio. O suporte ao Antigravity será desenvolvido após validar seus formatos nativos.
 
 ## Como funciona
 
@@ -31,11 +33,7 @@ cd game-studio-pro-max
 
 No Windows, use `py -3` no lugar de `python` se necessário. No Linux/macOS, use `python3` quando `python` não estiver disponível. Execute os comandos na raiz do repositório.
 
-Enquanto o PR #2 estiver em revisão, o roteador está na branch de desenvolvimento; para experimentar antes do merge:
-
-```bash
-git switch feat/studio-director-routing
-```
+Clone o repositório e utilize a branch principal. O instalador funciona localmente, sem chamadas a modelos.
 
 Verifique se o SQLite do Python suporta FTS5:
 
@@ -65,6 +63,16 @@ python tools/studio_director.py "Prototipar o saque de beach tennis" --domain 3d
 4. **Execute com supervisão.** Revise o plano, aprove mudanças relevantes, abra apenas os arquivos indicados, execute a tarefa e registre os testes. Use `vault/08-Templates/Handoff.md` e `Decision.md` para compartilhar decisões.
 
 ## Uso em Codex, Claude Code e outros ambientes
+
+Para instalar no seu jogo, substitua `../my-game` pela pasta existente do projeto. Primeiro visualize as alterações, depois aplique:
+
+```bash
+python -m tools.studio_install detect
+python -m tools.studio_install install --host both --target ../my-game
+python -m tools.studio_install install --host both --target ../my-game --apply
+```
+
+Abra o projeto de destino e solicite: leia `STUDIO_START.md` e atue como Studio Director. O instalador não modifica suas permissões nem executa modelos.
 
 Abra o repositório no cliente, peça que leia `AGENTS.md` (Codex) ou `CLAUDE.md` (Claude Code), a visão do jogo e o estado atual. Use o roteador e carregue os contratos e skills indicados. O arquivo de instruções não instala nem inicia subagentes automaticamente. Em ambientes cloud, clone ou sincronize somente o cofre autorizado e use handoffs manuais se não houver suporte nativo.
 
@@ -101,7 +109,7 @@ game-studio-pro-max/
 
 ## Documentação
 
-[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Fila de tarefas](docs/TASK_SCHEDULER.md) · [Checkpoints de sessão](docs/SESSION_CHECKPOINT.md) · [Otimização de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuições e licença
 

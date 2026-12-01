@@ -34,7 +34,7 @@ A reviewer can reject a submission back to in_progress with evidence. A plan wit
 
 Records reside at `03-Projects/<project>/Tasks/TASK-<uuid>.md` under the selected vault. YAML properties expose status, owner and reviewer; canonical JSON stores the plan and timestamped events. Open records in Obsidian, but modify them through the CLI. Writes are atomic, with an exclusive local lock; a crash can leave a lock that requires manual removal after confirming no writer is active. Do not treat Git/Obsidian Sync as a distributed lock. Resolve conflicting edits manually.
 
-The CLI enforces a local transition protocol, **not authentication, tamper-proof history or authorization**. Actor IDs are asserted by the caller; only trusted local writers may access the vault. It does not independently verify the truth of evidence, that role IDs are in the registry, that plans originate from the director, or that QA actually ran. Do not treat a reviewer field as real independent review. Native agent execution, dependency queues, task listing, cancellation and cross-device concurrency remain future work.
+The CLI enforces a local transition protocol, **not authentication, tamper-proof history or authorization**. Actor IDs are asserted by the caller; only trusted local writers may access the vault. It does not independently verify the truth of evidence, that role IDs are in the registry, that plans originate from the director, or that QA actually ran. Do not treat a reviewer field as real independent review. Local priorities, dependency queues, listing and limited cancellation are described in [TASK_SCHEDULER.md](TASK_SCHEDULER.md). Native execution and cross-device concurrency remain future work.
 
 ## Testing
 

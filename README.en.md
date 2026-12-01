@@ -10,7 +10,9 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development.
+Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation.
+
+The framework uses the selected client's native intelligence and subagents. It makes no direct inference API calls, requires no model API keys, and includes no separate AI server. Antigravity support will follow verification of its native formats.
 
 ## How it works
 
@@ -31,11 +33,7 @@ cd game-studio-pro-max
 
 On Windows use `py -3` instead of `python` if needed. On Linux/macOS use `python3` when `python` is unavailable. Run commands from the repository root.
 
-While PR #2 is under review, the router lives on the development branch; to try it before merging:
-
-```bash
-git switch feat/studio-director-routing
-```
+Clone the repository and use the main branch. The installer runs locally without model calls.
 
 Check that your Python SQLite build supports FTS5:
 
@@ -65,6 +63,16 @@ python tools/studio_director.py "Prototype a beach tennis serve" --domain 3d --a
 4. **Execute under supervision.** Review the plan, approve material changes, load only the listed files, perform the task and record tests. Use `vault/08-Templates/Handoff.md` and `Decision.md` to share decisions.
 
 ## Using Codex, Claude Code and other environments
+
+To install in your game, replace `../my-game` with the existing project directory. Preview changes first, then apply:
+
+```bash
+python -m tools.studio_install detect
+python -m tools.studio_install install --host both --target ../my-game
+python -m tools.studio_install install --host both --target ../my-game --apply
+```
+
+Open the target project and ask the client to read `STUDIO_START.md` and act as Studio Director. The installer does not modify permissions or run models.
 
 Open the repository in your client and ask it to read `AGENTS.md` (Codex) or `CLAUDE.md` (Claude Code), the game vision and current state. Use the router and load the selected contracts and skills. The instruction file does not install or launch subagents automatically. In cloud environments, clone or sync only the authorized vault and use manual handoffs when native support is unavailable.
 
@@ -101,7 +109,7 @@ game-studio-pro-max/
 
 ## Documentation
 
-[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Task scheduler](docs/TASK_SCHEDULER.md) · [Session checkpoints](docs/SESSION_CHECKPOINT.md) · [Context optimization](docs/CONTEXT_OPTIMIZATION.md) · [Native adapters](docs/NATIVE_ADAPTERS.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
 
 ## Contributing and license
 

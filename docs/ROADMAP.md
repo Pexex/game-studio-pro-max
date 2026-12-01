@@ -8,13 +8,23 @@
 ## Milestone 1 — Working MVP
 - [x] Deterministic director routing (17 domains)
 - [x] Local Markdown task lifecycle and seven unit tests
-- [ ] Task discovery, dependencies, cancellation and recovery
+- [x] Local task queue, priorities, dependency gates and limited cancellation (implementation)
+- [x] Scheduler regression tests: 8/8 passed on verified local copies
+- [x] Local session checkpoints, freshness checks and 7/7 checkpoint tests
+- [ ] Lock recovery and full repository integration tests
 - [ ] End-to-end test in a repository checkout
-- [ ] Native orchestration adapter and permission validation
+- [x] Project-scoped Codex and Claude Code definition generator and selective installer
+- [x] Seven installer fixture tests; published blobs match tested files
+- [ ] Native client execution, actual permission and orchestration validation
+- [x] Native-host-only architecture; remove experimental direct inference adapter
+- [ ] Verify Antigravity native agent, skill and workflow formats
+- [ ] Antigravity project adapter, with no direct model API calls
 - [ ] Full local retrieval/index CLI and structured handoff validator
-- [ ] Benchmark context use and retrieval accuracy
+- [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
+- [x] Synthetic character-volume benchmark and eight new unit tests
+- [ ] Real-project token benchmarks and automatic retrieval relevance evaluation
 - [ ] Pilot Aroeira (narrative) and sports simulator
 ## Milestone 2 — Integrations
 - [ ] Review optional, zero-cost MCP providers
-- [ ] Validate native Claude/Codex/cloud subagent support
+- [ ] Validate native Claude/Codex/Antigravity subagent support
 - [ ] CI and release after cost/safety review
