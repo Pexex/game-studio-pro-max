@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.cache/
+*.sqlite*
+vault/.obsidian/workspace*
+vault/.obsidian/cache/
+vault/.trash/
