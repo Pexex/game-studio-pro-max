@@ -10,7 +10,7 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 ## Estado actual
 
-MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales.
+MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones.
 
 ## Cómo funciona
 
@@ -101,7 +101,7 @@ game-studio-pro-max/
 
 ## Documentación
 
-[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Optimización de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuciones y licencia
 

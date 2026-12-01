@@ -15,7 +15,9 @@
 - [ ] End-to-end test in a repository checkout
 - [ ] Native orchestration adapter and permission validation
 - [ ] Full local retrieval/index CLI and structured handoff validator
-- [ ] Benchmark context use and retrieval accuracy
+- [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
+- [x] Synthetic character-volume benchmark and eight new unit tests
+- [ ] Real-project token benchmarks and automatic retrieval relevance evaluation
 - [ ] Pilot Aroeira (narrative) and sports simulator
 ## Milestone 2 — Integrations
 - [ ] Review optional, zero-cost MCP providers
