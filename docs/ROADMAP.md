@@ -36,7 +36,10 @@
 - [x] Hybrid Composer: multi-genre union, selection provenance, style principles and five style review prompts
 - [x] 23 Atlas/Composer/Hybrid fixture tests (13 regression, 10 new)
 - [ ] Expose library queries through local MCP after scoped validation
-- [ ] Mechanics Simulation Lab and full end-to-end design pilot, real mechanic implementations and playtest evidence
+- [x] Sixteen original design anti-pattern review cards and metadata index
+- [x] Simulation Lab MVP: combat, stamina and resource-ledger models; eight unit tests
+- [ ] Seeded loot, progression, cooldowns and sports physics simulations
+- [ ] Full end-to-end design pilot, real mechanic implementations and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
 - [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed
