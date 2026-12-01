@@ -1,35 +1,110 @@
 # Game Studio Pro Max
 
-**Free-first, local-first game development studio framework.** Agent job definitions, reusable game design skills, Obsidian-compatible memory and selective context retrieval.
+**Português (Brasil)** · [English](README.en.md) · [Español](README.es.md)
 
-**Repository:** https://github.com/Pexex/game-studio-pro-max
+![Identidade visual Game Studio Pro Max](docs/assets/studio-banner.svg)
 
-## Current release stage
-Foundation — portable **41 agent role contracts** (not yet live subagents), **28 skills**, governance, local Markdown vault, deterministic offline search tool and 4 Python tests. Real Codex/Claude/cloud orchestration and optional MCP plugins are on the roadmap, not guaranteed.
+**Um estúdio de desenvolvimento de jogos assistido por IA, local-first e com ferramentas gratuitas.**
 
-## Core design
-Human Executive Producer → Studio Director → eight department directors and specialists. Chief Knowledge Officer manages the Obsidian vault; Context Architect selects minimum relevant context; QA independently reviews material implementation work.
+Organize especialistas com cargos definidos, skills reutilizáveis, memória persistente compatível com Obsidian e recuperação seletiva de contexto. O produtor humano mantém o controle das decisões.
 
-- Free local dependencies: Python 3 (stdlib), Git and Markdown.
-- Obsidian optional, no plugin necessary to open the vault.
-- No required paid API, cloud subscription, hidden costs or trial credits.
-- Only selected `SKILL.md` files are read on demand.
-- External sources are cited; do not run imported scripts without review.
+## Estado atual
 
-## Quickstart
+MVP inicial: 41 contratos de agentes (não são agentes em execução), 28 skills e roteamento determinístico em 17 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento.
+
+## Como funciona
+
+![Arquitetura pretendida do estúdio](docs/assets/studio-architecture.svg)
+
+O Studio Director seleciona um especialista, suas skills e, para tarefas materiais, um revisor distinto. O Context Architect e o Chief Knowledge Officer são funções previstas de suporte à memória e ao contexto; o fluxo automatizado completo ainda não existe.
+
+## Pré-requisitos
+
+Git; Python 3 (recomendado 3.10 ou superior) com SQLite FTS5; terminal. Obsidian é opcional, assim como Codex ou Claude Code. O núcleo não exige pip, chave de API, Docker nem serviço pago. Clientes de IA externos podem ter limites ou custos próprios: não são necessários para executar os scripts locais.
+
+## Instalação
+
 ```bash
-python -m unittest discover -s tests -v
-python tools/studio_context.py index vault
-python tools/studio_context.py search "contexto"
-python tools/studio_context.py pack "project" --char-budget 1600
+git clone https://github.com/Pexex/game-studio-pro-max.git
+cd game-studio-pro-max
 ```
 
-See [docs/QUICKSTART.md](docs/QUICKSTART.md), [PRD](docs/PRD.md), [architecture](docs/ARCHITECTURE.md), [free tools](docs/FREE_TOOLS.md), [Obsidian](docs/OBSIDIAN.md) and [roadmap](docs/ROADMAP.md).
+No Windows, use `py -3` no lugar de `python` se necessário. No Linux/macOS, use `python3` quando `python` não estiver disponível. Execute os comandos na raiz do repositório.
 
-## Inspiration and license
-Game-design skills build on the prior CandleSan study as an evolving design exercise; no claim of full video transcription analysis. The routing architecture also adapts ideas from [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/game-development) (MIT license), detailed in [upstream provenance](docs/UPSTREAM_SKILLS.md).
+Enquanto o PR #2 estiver em revisão, o roteador está na branch de desenvolvimento; para experimentar antes do merge:
 
-Game Studio Pro Max content: MIT, see LICENSE. Source material under other licenses must be independently audited before importing.
+```bash
+git switch feat/studio-director-routing
+```
 
-## Status disclaimer
-A role file is a specification, not a deployed agent. Retrieval is offline keyword FTS5, not cloud RAG or paid vector search. Context budgets are approximations until model-specific token instrumentation is integrated.
+Verifique se o SQLite do Python suporta FTS5:
+
+```bash
+python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE t USING fts5(content)'); print('FTS5 OK')"
+python -m unittest discover -s tests -v
+```
+
+## Primeiros passos
+
+1. **Prepare o cofre.** Abra a pasta `vault/` como cofre no Obsidian (opcional). Para um jogo privado, crie um cofre separado e copie `vault/08-Templates/Project-State.md` e os demais templates. Nunca envie dados privados ao repositório público.
+
+2. **Indexe e recupere contexto.** Os exemplos usam o cofre de demonstração do repositório; o índice local fica em `.cache/`.
+
+```bash
+python tools/studio_context.py index vault
+python tools/studio_context.py search "project"
+python tools/studio_context.py pack "project" --char-budget 1800
+```
+
+3. **Planeje uma tarefa.** O roteador gera JSON com responsável, skills, caminhos, revisor (quando solicitado) e status `proposed`.
+
+```bash
+python tools/studio_director.py "Prototipar o saque de beach tennis" --domain 3d --acceptance "Movimento e colisão reproduzíveis" --material
+```
+
+4. **Execute com supervisão.** Revise o plano, aprove mudanças relevantes, abra apenas os arquivos indicados, execute a tarefa e registre os testes. Use `vault/08-Templates/Handoff.md` e `Decision.md` para compartilhar decisões.
+
+## Uso em Codex, Claude Code e outros ambientes
+
+Abra o repositório no cliente, peça que leia `AGENTS.md` (Codex) ou `CLAUDE.md` (Claude Code), a visão do jogo e o estado atual. Use o roteador e carregue os contratos e skills indicados. O arquivo de instruções não instala nem inicia subagentes automaticamente. Em ambientes cloud, clone ou sincronize somente o cofre autorizado e use handoffs manuais se não houver suporte nativo.
+
+```text
+Atue como Studio Director. Leia AGENTS.md e o estado do projeto. Selecione o domínio e o menor conjunto de skills. Proponha um plano com critérios de aceitação, aguarde minha aprovação antes de mudanças relevantes e registre as evidências de QA. Use apenas ferramentas gratuitas.
+```
+
+## Fluxo supervisionado
+
+![Fluxo de trabalho supervisionado](docs/assets/studio-workflow.svg)
+
+O diagrama representa o processo desejado; hoje o roteamento e a recuperação local são scripts separados, e os handoffs são manuais.
+
+## Economia de contexto e privacidade
+
+Comece pelo índice e estado do jogo. Consulte apenas as notas relevantes, selecione skills sob demanda e compartilhe handoffs curtos. `--char-budget` limita caracteres, não tokens reais. Não há embeddings pagos nem promessa de redução percentual medida. Mantenha o cofre privado e o índice local; não coloque segredos em prompts ou no Git.
+
+## Estrutura do projeto
+
+```text
+game-studio-pro-max/
+├── AGENTS.md
+├── CLAUDE.md
+├── core/agents/         # 41 role contracts + registry
+├── .agents/skills/      # 28 SKILL.md files
+├── vault/              # Markdown / Obsidian
+├── tools/              # Offline Python CLI
+├── tests/              # unittest
+├── docs/               # Architecture, governance, diagrams
+├── README.md           # PT-BR
+├── README.en.md        # EN
+└── README.es.md        # ES
+```
+
+## Documentação
+
+[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
+
+## Contribuições e licença
+
+Abra uma issue ou pull request com escopo, evidências de testes e fontes. O código e os documentos originais usam licença MIT. As skills de design partem de uma pesquisa parcial sobre CandleSan, sem alegar análise integral de transcrições. A arquitetura de roteamento incorpora conceitos de Agentic Awesome Skills, com atribuição documentada.
+
+[CandleSan](https://www.youtube.com/@candlesan) · [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/game-development) · [MIT LICENSE](LICENSE)

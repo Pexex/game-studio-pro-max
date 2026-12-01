@@ -1,0 +1,18 @@
+# Director workflow — MVP
+
+The offline planner produces a proposed delegation contract, not a running agent. The director selects an explicit domain after interpreting the user request. No keyword guessing or automatic paid inference.
+
+```bash
+python tools/studio_director.py "Prototype a tennis swing" --domain 3d --acceptance "Repeatable swing and collision test" --material
+python -m unittest discover -s tests -v
+```
+
+1. Read AGENTS.md and the current project state.
+2. Run planner; inspect owner, reporting line, selected skills and acceptance criteria.
+3. Obtain producer approval before consequential changes.
+4. Load only listed context paths plus relevant project excerpts.
+5. In a host with native subagents, delegate using the selected role contract; otherwise use a serialized handoff.
+6. For material tasks, send evidence to the distinct reviewer. A reviewer ID alone is not independent QA.
+7. Record actual test results and decisions in the private project vault.
+
+No model calls, network access or paid dependencies in the planner. It never writes to the vault or executes code on behalf of an agent. Cross-domain tasks require separate explicit plans. Use the [local task lifecycle CLI](TASK_LIFECYCLE.md) to persist approved transitions and evidence in a private vault. Native adapters and automatic scheduling remain pending.

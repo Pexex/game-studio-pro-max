@@ -10,3 +10,5 @@ __pycache__/
 vault/.obsidian/workspace*
 vault/.obsidian/cache/
 vault/.trash/
+*.lock
+plan.json

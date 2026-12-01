@@ -6,6 +6,10 @@
 - [x] Obsidian vault and context templates
 - [ ] Smoke test repository checkout and execute local search in a Codex environment
 ## Milestone 1 — Working MVP
+- [x] Deterministic director routing (17 domains)
+- [x] Local Markdown task lifecycle and seven unit tests
+- [ ] Task discovery, dependencies, cancellation and recovery
+- [ ] End-to-end test in a repository checkout
 - [ ] Native orchestration adapter and permission validation
 - [ ] Full local retrieval/index CLI and structured handoff validator
 - [ ] Benchmark context use and retrieval accuracy
