@@ -43,7 +43,9 @@
 - [x] Seeded stationary-target combat, build comparison and analytical projectile/net clearance model
 - [x] 29 simulation tests passed (18 regression, 11 new); two example CLIs executed
 - [ ] Equal-time combat comparisons, dynamic encounters, drag/spin and three-dimensional sports physics, multi-variable experiments
-- [ ] Full end-to-end design pilot, real mechanic implementations and playtest evidence
+- [x] First Godot implementation candidate pack: five components, integrated training demo and headless test script
+- [ ] Run Godot headless checks and scene smoke; validate inputs and rendering in the editor
+- [ ] Full end-to-end design pilot and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
 - [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed
