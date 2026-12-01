@@ -21,7 +21,7 @@ python -m tools.studio_install install --host all --target ../my-game
 python -m tools.studio_install install --host all --target ../my-game --apply
 ```
 
-Choose host codex, claude, antigravity, both (Codex + Claude), or all (all three). Default pilot profile installs eight role definitions per chosen host: director, knowledge officer, context architect, design director, technical director, gameplay programmer, QA director and QA engineer. The associated registry and route skills are copied, not preloaded. For all 41 roles and 28 skills use --profile all. For a minimal custom team:
+Choose host codex, claude, antigravity, both (Codex + Claude), or all (all three). Default pilot profile installs eight role definitions per chosen host: director, knowledge officer, context architect, design director, technical director, gameplay programmer, QA director and QA engineer. The associated registry and route skills are copied, not preloaded. For all 41 roles and 40 skills use --profile all. For a minimal custom team:
 
 ```bash
 python -m tools.studio_install install --host codex --target ../my-game --profile custom --role gameplay-programmer --role qa-engineer --skill balance-math --apply

@@ -12,6 +12,8 @@ Organize especialistas com cargos definidos, skills reutilizáveis, memória per
 
 MVP inicial: 41 contratos de agentes (não são agentes em execução), 40 skills e roteamento determinístico em 26 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento. A fila local ordena prioridades e bloqueia tarefas com dependências pendentes. Os checkpoints locais preservam resumos, decisões e evidências; a retomada detecta mudanças na tarefa e consulta os bloqueios atuais. O motor de contexto adiciona catálogo leve de skills, orçamento em caracteres, manifesto de fontes, deduplicação e comparação de versões. O instalador gera agentes nativos e skills selecionadas por projeto para Codex e Claude Code; a execução nos clientes ainda precisa ser validada. O Studio MCP Hub permite consultar tarefas, checkpoints, skills e notas de um projeto por ferramentas locais de somente leitura. Não faz chamadas de inferência. O Studio Plugin Registry recomenda ferramentas por cargo e capacidade, verifica sua disponibilidade local e mantém integrações externas desabilitadas por padrão.
 
+Para testar as novas funcionalidades deste PR antes do merge, utilize `git switch feat/antigravity-native`.
+
 O framework usa a inteligência e os subagentes nativos do cliente escolhido. Não faz chamadas diretas a APIs de inferência, não solicita chaves de modelos e não inclui servidor de IA próprio. O instalador agora também gera configurações nativas para Antigravity, sem iniciar o cliente. A execução real nos três ambientes ainda precisa ser validada.
 
 ## Como funciona
@@ -109,7 +111,7 @@ game-studio-pro-max/
 
 ## Documentação
 
-[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Fila de tarefas](docs/TASK_SCHEDULER.md) · [Checkpoints de sessão](docs/SESSION_CHECKPOINT.md) · [Otimização de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Antigravity](docs/ANTIGRAVITY.md) · [Studio MCP Hub](docs/STUDIO_MCP.md) · [Catálogo de ferramentas](docs/PLUGIN_REGISTRY.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Fila de tarefas](docs/TASK_SCHEDULER.md) · [Checkpoints de sessão](docs/SESSION_CHECKPOINT.md) · [Otimização de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Antigravity](docs/ANTIGRAVITY.md) · [Studio MCP Hub](docs/STUDIO_MCP.md) · [Catálogo de ferramentas](docs/PLUGIN_REGISTRY.md) · [Advanced Game Design](docs/DESIGN_SKILLS.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuições e licença
 

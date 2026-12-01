@@ -44,3 +44,7 @@ Linux / Python 3.13.5: `python -m unittest discover -s tests -v` in a local copy
 ## Plugin registry validation — 2026-12-01
 
 Linux, Python 3.13.5: the local regression directory ran 49 tests successfully, including seven new registry tests and the previous 42 task/context/checkpoint/MCP tests. The two new published blobs matched the tested local files: `tools/studio_plugins.py` `4601e14c63dbe1ba83b966470eabb5af067f7829`; `tests/test_studio_plugins.py` `6aec977b123391a1dd5f7963e6da79c245b09e52`. Doctor found Git, SQLite FTS5, ripgrep, Inkscape and Playwright in the local test environment. Presence does not establish working integrations. Full checkout, director/installer tests in this run, Windows/macOS, actual external plugin invocations and live AI clients remain outside this validation.
+
+## Advanced game design expansion
+
+Structural review of the new registry and director route table: 41 role records, 40 skills, 26 routes and 14 specialized contracts. All role and skill paths referenced by the registry and route table resolved in the prospective Git tree. The 49 existing local regression tests passed again (task lifecycle, scheduler, checkpoints, search, context packs, MCP and plugin registry). Their source and test blob hashes are unchanged from the preceding validated commits. This run does not execute the changed director or assess the effectiveness of the new skills, native agent behavior or the installer against the full expanded tree. Full checkout and native integration remain pending.
