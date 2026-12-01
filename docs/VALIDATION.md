@@ -124,3 +124,7 @@ Re-ran the existing 29 Python simulation tests in the local simulation directory
 ## Platformer and Inventory candidate extension
 
 Added four scripts, two demo scenes and 25 explicit headless check statements. Verified mechanic IDs and all new res:// references against the prospective file tree. Engine unavailable: no Godot parsing, test execution, collision, or rendering evidence. Existing Python suites not rerun; no changes to Python modules. All nine implementation entries remain candidate-unexecuted. No new dependency or inference API.
+
+## Narrative candidate extension
+
+Three components, original example graph, dialogue scene and 23 written checks. Catalog IDs and resource references checked structurally. No engine or Python tests executed in this stage. All twelve implementations remain candidate-unexecuted.

@@ -44,3 +44,7 @@ The 29 existing Python simulation tests were rerun successfully in a local direc
 ## Platformer and Inventory extension
 
 See [Platformer & Inventory Kit](GODOT_PLATFORMER_INVENTORY.md) for four additional candidate components, two demo scenes and 25 new headless check statements. The catalog now contains nine candidate implementations. No Godot tests have been executed.
+
+## Narrative extension
+
+[Godot Narrative Kit](GODOT_NARRATIVE.md): three candidate components, one dialogue demo and 23 written checks. Quest state is not wired into the demo. Twelve candidate implementations total.

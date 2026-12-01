@@ -81,6 +81,33 @@
       "demo": "examples/godot/mechanics-lab/demo/inventory_lab.tscn",
       "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
       "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "relationship",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/story_state.gd",
+      "demo": "examples/godot/mechanics-lab/demo/narrative_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_narrative.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "quest-state",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/quest_state.gd",
+      "demo": null,
+      "test": "examples/godot/mechanics-lab/tests/test_narrative.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "dialogue-choice",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/dialogue.gd",
+      "demo": "examples/godot/mechanics-lab/demo/narrative_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_narrative.gd",
+      "status": "candidate-unexecuted"
     }
   ]
 }

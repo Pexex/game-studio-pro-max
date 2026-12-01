@@ -56,3 +56,6 @@
 - [ ] Audit and validate specific external tool/MCP adapters
 - [ ] Validate native Claude/Codex/Antigravity subagent support
 - [ ] CI and release after cost/safety review
+
+- [x] Narrative candidates: dialogue, relationships, quest lifecycle and example scene
+- [ ] Narrative save/load, localization and integrated quest rewards
