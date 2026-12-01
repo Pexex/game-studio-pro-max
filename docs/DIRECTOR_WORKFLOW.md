@@ -15,4 +15,4 @@ python -m unittest discover -s tests -v
 6. For material tasks, send evidence to the distinct reviewer. A reviewer ID alone is not independent QA.
 7. Record actual test results and decisions in the private project vault.
 
-No model calls, network access or paid dependencies in the planner. It never writes to the vault or executes code on behalf of an agent. Cross-domain tasks require separate explicit plans. Use the [local task lifecycle CLI](TASK_LIFECYCLE.md) to persist approved transitions and evidence in a private vault. Native adapters and automatic scheduling remain pending.
+No model calls, network access or paid dependencies in the planner. It never writes to the vault or executes code on behalf of an agent. Cross-domain tasks require separate explicit plans. Use the [local task lifecycle CLI](TASK_LIFECYCLE.md) to persist approved transitions and evidence in a private vault. Native configuration adapters and local scheduling are implemented; actual native execution remains unverified. 45 explicit domains cover the 40 non-coordinator roles. See [Professional roles](PROFESSIONAL_ROLES.md).

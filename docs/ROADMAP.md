@@ -6,7 +6,7 @@
 - [x] Obsidian vault and context templates
 - [ ] Smoke test repository checkout and execute local search in a Codex environment
 ## Milestone 1 — Working MVP
-- [x] Deterministic director routing (17 domains)
+- [x] Deterministic director routing (45 domains; all non-coordinator roles routable)
 - [x] Local Markdown task lifecycle and seven unit tests
 - [x] Local task queue, priorities, dependency gates and limited cancellation (implementation)
 - [x] Scheduler regression tests: 8/8 passed on verified local copies
@@ -17,14 +17,41 @@
 - [x] Seven installer fixture tests; published blobs match tested files
 - [ ] Native client execution, actual permission and orchestration validation
 - [x] Native-host-only architecture; remove experimental direct inference adapter
-- [ ] Verify Antigravity native agent, skill and workflow formats
-- [ ] Antigravity project adapter, with no direct model API calls
+- [x] Verify Antigravity native agent and skill formats against official documentation
+- [x] Antigravity project definition generator and installer fixture tests
+- [ ] Native Antigravity execution and permission smoke test
 - [ ] Full local retrieval/index CLI and structured handoff validator
 - [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
 - [x] Synthetic character-volume benchmark and eight new unit tests
 - [ ] Real-project token benchmarks and automatic retrieval relevance evaluation
 - [ ] Pilot Aroeira (narrative) and sports simulator
+- [x] Twelve original advanced design skills; fourteen specialized role contracts
+- [x] Remaining 27 role contracts specialized; all 41 roles have domain-specific guidance
+- [x] 45 explicit routes covering 40 task owners; five director fixture tests passed
+- [x] Eight genre templates and 24 reusable mechanic patterns with explicit routes, tests and suggested teams
+- [x] Mechanics Composer: explicit selection, reference dependency closure, review prompts and GDD outline; eight fixture tests
+- [x] Expanded library: 73 mechanics, 32 genre templates, 16 experience styles; catalog-defined composition rules
+- [x] 13 Composer tests passed (eight regression and five catalog-rule tests)
+- [x] Game Design Atlas: metadata search, genre/category filters and pagination
+- [x] Hybrid Composer: multi-genre union, selection provenance, style principles and five style review prompts
+- [x] 23 Atlas/Composer/Hybrid fixture tests (13 regression, 10 new)
+- [ ] Expose library queries through local MCP after scoped validation
+- [x] Sixteen original design anti-pattern review cards and metadata index
+- [x] Simulation Lab MVP: combat, stamina and resource-ledger models; eight unit tests
+- [x] Seeded weighted loot/hard pity, cumulative progression, cooldown models and one-variable sensitivity sweeps
+- [x] 18 Simulation Lab tests passed (8 regression, 10 new); CLI loot example reproduced
+- [x] Seeded stationary-target combat, build comparison and analytical projectile/net clearance model
+- [x] 29 simulation tests passed (18 regression, 11 new); two example CLIs executed
+- [ ] Equal-time combat comparisons, dynamic encounters, drag/spin and three-dimensional sports physics, multi-variable experiments
+- [x] First Godot implementation candidate pack: five components, integrated training demo and headless test script
+- [ ] Run Godot headless checks and scene smoke; validate inputs and rendering in the editor
+- [ ] Full end-to-end design pilot and playtest evidence
 ## Milestone 2 — Integrations
-- [ ] Review optional, zero-cost MCP providers
+- [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
+- [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed
+- [ ] Live MCP discovery and invocation in Codex, Claude Code and Antigravity
+- [x] Advisory tool registry: eleven candidates, capability and role selection, local diagnostics
+- [x] Seven registry tests; 49 local regression tests passed
+- [ ] Audit and validate specific external tool/MCP adapters
 - [ ] Validate native Claude/Codex/Antigravity subagent support
 - [ ] CI and release after cost/safety review

@@ -1,0 +1,86 @@
+# Studio MCP Hub — local read-only MVP
+
+The MCP Hub gives native AI clients direct access to deterministic studio tools. It is **not an inference API**. It never invokes a language model, requires no API keys, does not listen on a network port and needs only Python's standard library. Tool responses may be sent to the selected client's model by that client: review the vault and client privacy settings first.
+
+## Before connecting
+
+- Use Python 3.10+ and an existing private vault with the selected project directory `03-Projects/<slug>/`.
+- Keep only notes that are appropriate to expose to your chosen client in that project. Task and checkpoint records are available through dedicated tools.
+- Use the existing task CLI to create plans/tasks and obtain actual producer approval. The MCP server does not create or change records.
+- Replace every example absolute path and project slug with your own. Use forward slashes for Windows paths in JSON/TOML, or escape backslashes. Do not commit personal paths or private vault data to a public repo.
+
+## Configure the native client manually
+
+Use a trusted local Python executable and the absolute path to the framework's `tools/studio_mcp.py`. The process accepts `--vault` and `--project` only at launch, not from a tool call.
+
+### Codex
+
+Merge the following new entry into your existing trusted project's `.codex/config.toml` or the appropriate client configuration. Do not replace the file.
+
+```toml
+[mcp_servers.game_studio]
+command = "/absolute/path/to/python"
+args = ["/absolute/path/to/game-studio-pro-max/tools/studio_mcp.py", "--vault", "/absolute/path/to/private-vault", "--project", "demo"]
+```
+
+### Claude Code
+
+From the game project's working directory, register a local-scoped server (not shared in Git):
+
+```bash
+claude mcp add --transport stdio --scope local game-studio -- /absolute/path/to/python /absolute/path/to/game-studio-pro-max/tools/studio_mcp.py --vault /absolute/path/to/private-vault --project demo
+```
+
+Quote actual paths that contain spaces. Check `claude mcp list` and approve only trusted tools. Alternatively use the `mcpServers` JSON entry below in a private client configuration.
+
+### Antigravity
+
+In the CLI workspace, merge the following entry under `mcpServers` in `.agents/mcp_config.json`. For the App/IDE use its MCP configuration interface and the same local stdio server command/arguments. Do not overwrite existing entries. Exclude machine-specific config from public Git.
+
+```json
+{
+  "mcpServers": {
+    "game-studio": {
+      "command": "/absolute/path/to/python",
+      "args": [
+        "/absolute/path/to/game-studio-pro-max/tools/studio_mcp.py",
+        "--vault", "/absolute/path/to/private-vault",
+        "--project", "demo"
+      ]
+    }
+  }
+}
+```
+
+Restart or refresh the native client's MCP discovery as appropriate. Ask its main session to read STUDIO_START.md and use only the relevant read-only Studio tools. The framework installer does not alter MCP configuration or enable the server automatically.
+
+## Six tools
+
+| Tool | Purpose |
+|---|---|
+| studio_queue | Paginated task list; optional ready-only filter |
+| studio_task | Task plan, current blockers, last three events and total event count |
+| studio_resume | Checkpoint plus current state, live blockers and stale indicator |
+| studio_catalog | Paginated skill descriptions without full skill bodies |
+| studio_search | Literal-word matching in ordinary project Markdown notes |
+| studio_context | Budgeted context pack from a saved task plan and explicit project notes |
+
+For studio_context, use an actual task_id and required_notes paths relative to the selected project directory, e.g. PROJECT_STATE.md. Optional notes use optional_notes; the character budget is 1,000–16,000 (default 12,000). Required content is not silently truncated. The pack is not an approval.
+
+Search is deliberately simple: up to 12 unique case-folded query words, substring matching ranked by number of matched words, up to 10 excerpts of 600 characters; no semantic retrieval or model embeddings. At most 250 Markdown candidates are scanned; notes above 65,536 bytes are skipped with a count. Explicit context notes above this limit are refused. Hidden paths, Tasks and Checkpoints are excluded from ordinary note search. The task queue and catalog use pages of up to 30 items. The tool result JSON text is capped at 32,000 UTF-8 bytes; excessive results return an error rather than a partial authorization. The character budget does not count the entire MCP envelope or actual model tokens.
+
+## Security and compatibility
+
+The server uses newline-delimited JSON-RPC over stdin/stdout, with initialize/initialized, ping, tools/list and tools/call. It negotiates the legacy MCP revisions 2024-11-05 through 2025-11-25. It does not implement the 2026 stateless lifecycle or all optional features. There is no remote HTTP server, resources, sampling, shell tool, approval, task mutation, or generic filesystem tool. Host support for legacy negotiation must be verified.
+
+Path checks reject traversal and symlinks in ordinary notes and project task/checkpoint paths. This is a trusted-local-writer design, not a sandbox or authentication system. Do not allow untrusted concurrent filesystem changes, keep secrets out of project notes, and configure operating-system and host permissions independently. Read-only annotations do not prevent the host from having other tools with write access. The framework's human approval workflow still relies on honest actor assertions at the separate CLI boundary.
+
+Run `python -m unittest discover -s tests -p "test_studio_mcp.py" -v`. Tests include a real stdio subprocess exchange with a fixture client, not live Codex/Claude/Antigravity verification.
+
+References consulted 2026-12-01:
+- https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
+- https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle
+- https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+- https://developers.openai.com/codex/mcp
+- https://code.claude.com/docs/en/mcp
+- https://antigravity.google/docs/mcp

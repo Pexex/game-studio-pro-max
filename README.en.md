@@ -10,9 +10,11 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation.
+Early MVP: 41 agent role contracts (not running agents), 40 skills and deterministic routing across 45 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation. The Studio MCP Hub exposes read-only local project tools for tasks, checkpoints, skills and notes. It makes no model inference calls. The Studio Plugin Registry recommends tools by role and capability, checks local availability, and keeps external integrations disabled by default. All 41 roles have specialized contracts; the parent session coordinates the other 40 through explicit routes. A library of 73 reusable mechanic patterns and 32 genre templates with suggested teams and tests. The Mechanics Composer combines patterns, reports dependencies and review questions, and produces a proposed GDD outline. The expanded library contains 73 mechanics, 32 genre templates and 16 experience styles. The Game Design Atlas searches paginated metadata; the Composer combines multiple genres, records mechanic provenance and includes style principles and review prompts. The anti-pattern library offers 16 review cards; the Simulation Lab includes three deterministic combat, stamina and economy models. Simulation Lab now includes six models and one-parameter sensitivity sweeps, including weighted loot with hard pity, progression and cooldown. The advanced lab compares combat builds and calculates ideal projectile trajectories with net clearance checks. The implementation library includes a first Godot candidate pack with five GDScript components, a training demo and unexecuted headless checks.
 
-The framework uses the selected client's native intelligence and subagents. It makes no direct inference API calls, requires no model API keys, and includes no separate AI server. Antigravity support will follow verification of its native formats.
+To preview new PR features before merging, use `git switch feat/antigravity-native`.
+
+The framework uses the selected client's native intelligence and subagents. It makes no direct inference API calls, requires no model API keys, and includes no separate AI server. The installer now also generates native Antigravity configuration without launching the client. Live execution in all three environments still needs validation.
 
 ## How it works
 
@@ -62,14 +64,14 @@ python tools/studio_director.py "Prototype a beach tennis serve" --domain 3d --a
 
 4. **Execute under supervision.** Review the plan, approve material changes, load only the listed files, perform the task and record tests. Use `vault/08-Templates/Handoff.md` and `Decision.md` to share decisions.
 
-## Using Codex, Claude Code and other environments
+## Using Codex, Claude Code and Antigravity
 
 To install in your game, replace `../my-game` with the existing project directory. Preview changes first, then apply:
 
 ```bash
 python -m tools.studio_install detect
-python -m tools.studio_install install --host both --target ../my-game
-python -m tools.studio_install install --host both --target ../my-game --apply
+python -m tools.studio_install install --host all --target ../my-game
+python -m tools.studio_install install --host all --target ../my-game --apply
 ```
 
 Open the target project and ask the client to read `STUDIO_START.md` and act as Studio Director. The installer does not modify permissions or run models.
@@ -97,7 +99,7 @@ game-studio-pro-max/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── core/agents/         # 41 role contracts + registry
-├── .agents/skills/      # 28 SKILL.md files
+├── .agents/skills/      # 40 SKILL.md files
 ├── vault/              # Markdown / Obsidian
 ├── tools/              # Offline Python CLI
 ├── tests/              # unittest
@@ -109,7 +111,7 @@ game-studio-pro-max/
 
 ## Documentation
 
-[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Task scheduler](docs/TASK_SCHEDULER.md) · [Session checkpoints](docs/SESSION_CHECKPOINT.md) · [Context optimization](docs/CONTEXT_OPTIMIZATION.md) · [Native adapters](docs/NATIVE_ADAPTERS.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Task scheduler](docs/TASK_SCHEDULER.md) · [Session checkpoints](docs/SESSION_CHECKPOINT.md) · [Context optimization](docs/CONTEXT_OPTIMIZATION.md) · [Native adapters](docs/NATIVE_ADAPTERS.md) · [Antigravity](docs/ANTIGRAVITY.md) · [Studio MCP Hub](docs/STUDIO_MCP.md) · [Tool registry](docs/PLUGIN_REGISTRY.md) · [Advanced Game Design](docs/DESIGN_SKILLS.md) · [Professional Roles](docs/PROFESSIONAL_ROLES.md) · [Mechanics and genre templates](docs/MECHANICS_LIBRARY.md) · [Mechanics Composer](docs/MECHANICS_COMPOSER.md) · [Game Design Atlas](docs/GAME_DESIGN_ATLAS.md) · [Design Anti-patterns](docs/DESIGN_ANTI_PATTERNS.md) · [Simulation Lab](docs/SIMULATION_LAB.md) · [Combat & Physics Lab](docs/COMBAT_PHYSICS_LAB.md) · [Implementation Library](docs/IMPLEMENTATION_LIBRARY.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
 
 ## Contributing and license
 

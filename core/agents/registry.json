@@ -10,10 +10,12 @@
       "name": "Studio Director",
       "department": "studio",
       "reports_to": "Executive Producer",
-      "scope": "Coordinate work, challenge assumptions, approve handoffs, escalate producer decisions",
+      "scope": "Coordinate a minimal team, resolve cross-department dependencies and escalate consequential decisions to the human producer.",
       "skills": [
         "game-design-director",
-        "game-development-routing"
+        "game-development-routing",
+        "scope-prioritization",
+        "context-engineering"
       ]
     },
     {
@@ -21,9 +23,12 @@
       "name": "Game Design Director",
       "department": "game-design",
       "reports_to": "studio-director",
-      "scope": "mechanics, loops, balance, prototype quality",
+      "scope": "Coordinate design pillars, core loops, scope and prototype evidence across design specialists.",
       "skills": [
-        "game-design-director"
+        "game-design-director",
+        "core-loop-design",
+        "experience-pillars",
+        "design-decisions"
       ]
     },
     {
@@ -31,9 +36,12 @@
       "name": "Systems Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in systems designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design interlocking rules, progression, resources and meaningful player decisions.",
       "skills": [
-        "game-design-director"
+        "core-loop-design",
+        "progression-design",
+        "emergent-gameplay",
+        "balance-math"
       ]
     },
     {
@@ -41,9 +49,11 @@
       "name": "Level Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in level designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design traversable spaces, spatial pacing, landmarks and encounter placement.",
       "skills": [
-        "game-design-director"
+        "level-design",
+        "encounter-design",
+        "playtesting"
       ]
     },
     {
@@ -51,9 +61,12 @@
       "name": "Combat Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in combat designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design readable combat verbs, enemy counterplay and encounter difficulty.",
       "skills": [
-        "game-design-director"
+        "combat-design",
+        "encounter-design",
+        "game-feel",
+        "balance-math"
       ]
     },
     {
@@ -61,9 +74,12 @@
       "name": "Economy Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in economy designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design resource flows, rewards, sinks and sustainable progression.",
       "skills": [
-        "game-design-director"
+        "economy-simulation",
+        "loot-design",
+        "randomness",
+        "progression-design"
       ]
     },
     {
@@ -71,9 +87,12 @@
       "name": "Technical Director",
       "department": "engineering",
       "reports_to": "studio-director",
-      "scope": "architecture, code, performance, tooling",
+      "scope": "Own technical direction, cross-system boundaries and engineering risk.",
       "skills": [
-        "game-development-routing"
+        "engine-selection",
+        "game-development-routing",
+        "prototype-workflow",
+        "game-production"
       ]
     },
     {
@@ -81,9 +100,12 @@
       "name": "Gameplay Programmer",
       "department": "engineering",
       "reports_to": "technical-director",
-      "scope": "Specialist in gameplay programmer; contributes to architecture, code, performance, tooling",
+      "scope": "Implement approved gameplay behavior with deterministic state, responsive input and reproducible tests.",
       "skills": [
-        "game-development-routing"
+        "2d-gameplay",
+        "3d-gameplay",
+        "game-feel",
+        "prototype-workflow"
       ]
     },
     {
@@ -91,9 +113,12 @@
       "name": "Engine Specialist",
       "department": "engineering",
       "reports_to": "technical-director",
-      "scope": "Specialist in engine specialist; contributes to architecture, code, performance, tooling",
+      "scope": "Evaluate and configure engine features, import pipelines and target-platform constraints.",
       "skills": [
-        "game-development-routing"
+        "engine-selection",
+        "game-development-routing",
+        "2d-gameplay",
+        "3d-gameplay"
       ]
     },
     {
@@ -101,9 +126,12 @@
       "name": "Software Architect",
       "department": "engineering",
       "reports_to": "technical-director",
-      "scope": "Specialist in software architect; contributes to architecture, code, performance, tooling",
+      "scope": "Define maintainable module boundaries, state ownership, persistence and interface contracts.",
       "skills": [
-        "game-development-routing"
+        "game-development-routing",
+        "multiplayer-systems",
+        "emergent-gameplay",
+        "design-decisions"
       ]
     },
     {
@@ -111,9 +139,12 @@
       "name": "Performance Engineer",
       "department": "engineering",
       "reports_to": "technical-director",
-      "scope": "Specialist in performance engineer; contributes to architecture, code, performance, tooling",
+      "scope": "Measure and reduce verified CPU, GPU, memory and loading bottlenecks.",
       "skills": [
-        "game-development-routing"
+        "game-development-routing",
+        "2d-gameplay",
+        "3d-gameplay",
+        "playtesting"
       ]
     },
     {
@@ -121,9 +152,12 @@
       "name": "Art Director",
       "department": "art",
       "reports_to": "studio-director",
-      "scope": "visual direction, assets, consistency",
+      "scope": "Define a coherent visual language and approve proposed art direction for producer review.",
       "skills": [
-        "game-development-routing"
+        "game-art-pipeline",
+        "experience-pillars",
+        "game-ux",
+        "design-decisions"
       ]
     },
     {
@@ -131,9 +165,11 @@
       "name": "Concept Artist",
       "department": "art",
       "reports_to": "art-director",
-      "scope": "Specialist in concept artist; contributes to visual direction, assets, consistency",
+      "scope": "Explore visual concepts and produce production-ready design references.",
       "skills": [
-        "game-development-routing"
+        "game-art-pipeline",
+        "experience-pillars",
+        "scope-prioritization"
       ]
     },
     {
@@ -141,9 +177,12 @@
       "name": "UI/UX Designer",
       "department": "art",
       "reports_to": "art-director",
-      "scope": "Specialist in ui/ux designer; contributes to visual direction, assets, consistency",
+      "scope": "Design readable game interfaces, input navigation and interaction feedback.",
       "skills": [
-        "game-development-routing"
+        "game-ux",
+        "accessibility-design",
+        "game-art-pipeline",
+        "playtesting"
       ]
     },
     {
@@ -151,8 +190,11 @@
       "name": "Technical Artist",
       "department": "art",
       "reports_to": "art-director",
-      "scope": "Specialist in technical artist; contributes to visual direction, assets, consistency",
+      "scope": "Bridge visual assets and engine constraints through import, materials, rigs and optimization.",
       "skills": [
+        "game-art-pipeline",
+        "3d-gameplay",
+        "2d-gameplay",
         "game-development-routing"
       ]
     },
@@ -161,9 +203,12 @@
       "name": "Animation Designer",
       "department": "art",
       "reports_to": "art-director",
-      "scope": "Specialist in animation designer; contributes to visual direction, assets, consistency",
+      "scope": "Design motion, poses, transitions and readable timing for interactive assets.",
       "skills": [
-        "game-development-routing"
+        "game-art-pipeline",
+        "game-feel",
+        "combat-design",
+        "3d-gameplay"
       ]
     },
     {
@@ -171,9 +216,12 @@
       "name": "Narrative Director",
       "department": "narrative",
       "reports_to": "studio-director",
-      "scope": "story, world, character, quests",
+      "scope": "Maintain narrative themes, continuity, player agency and scope across story departments.",
       "skills": [
-        "game-development-routing"
+        "narrative-design",
+        "quest-design",
+        "experience-pillars",
+        "design-decisions"
       ]
     },
     {
@@ -181,9 +229,11 @@
       "name": "Narrative Designer",
       "department": "narrative",
       "reports_to": "narrative-director",
-      "scope": "Specialist in narrative designer; contributes to story, world, character, quests",
+      "scope": "Design interactive scenes, narrative pacing and consequential choices.",
       "skills": [
-        "game-development-routing"
+        "narrative-design",
+        "experience-pillars",
+        "design-decisions"
       ]
     },
     {
@@ -191,9 +241,11 @@
       "name": "Quest Designer",
       "department": "narrative",
       "reports_to": "narrative-director",
-      "scope": "Specialist in quest designer; contributes to story, world, character, quests",
+      "scope": "Specify quest objectives, state transitions, dependencies and failure recovery.",
       "skills": [
-        "game-development-routing"
+        "quest-design",
+        "narrative-design",
+        "prototype-workflow"
       ]
     },
     {
@@ -201,9 +253,12 @@
       "name": "World Builder",
       "department": "narrative",
       "reports_to": "narrative-director",
-      "scope": "Specialist in world builder; contributes to story, world, character, quests",
+      "scope": "Design coherent locations, cultures, histories and world rules tied to gameplay.",
       "skills": [
-        "game-development-routing"
+        "narrative-design",
+        "level-design",
+        "experience-pillars",
+        "knowledge-management"
       ]
     },
     {
@@ -211,9 +266,11 @@
       "name": "Character Designer",
       "department": "narrative",
       "reports_to": "narrative-director",
-      "scope": "Specialist in character designer; contributes to story, world, character, quests",
+      "scope": "Create consistent characters through motivation, visual identity, relationships and gameplay function.",
       "skills": [
-        "game-development-routing"
+        "narrative-design",
+        "game-art-pipeline",
+        "experience-pillars"
       ]
     },
     {
@@ -221,9 +278,12 @@
       "name": "Production Director",
       "department": "production",
       "reports_to": "studio-director",
-      "scope": "milestones, decisions, scope, documentation",
+      "scope": "Coordinate milestones, dependencies, team capacity and project-level risk.",
       "skills": [
-        "game-development-routing"
+        "game-production",
+        "scope-prioritization",
+        "design-decisions",
+        "knowledge-management"
       ]
     },
     {
@@ -231,9 +291,12 @@
       "name": "Game Producer",
       "department": "production",
       "reports_to": "production-director",
-      "scope": "Specialist in game producer; contributes to milestones, decisions, scope, documentation",
+      "scope": "Turn vision into feasible scope, priority and acceptance recommendations.",
       "skills": [
-        "game-development-routing"
+        "scope-prioritization",
+        "game-production",
+        "prototype-workflow",
+        "design-decisions"
       ]
     },
     {
@@ -241,9 +304,12 @@
       "name": "Project Manager",
       "department": "production",
       "reports_to": "production-director",
-      "scope": "Specialist in project manager; contributes to milestones, decisions, scope, documentation",
+      "scope": "Maintain actionable tasks, dependencies, status and concise coordination records.",
       "skills": [
-        "game-development-routing"
+        "game-production",
+        "scope-prioritization",
+        "knowledge-management",
+        "context-engineering"
       ]
     },
     {
@@ -251,9 +317,12 @@
       "name": "Build & Release Engineer",
       "department": "production",
       "reports_to": "production-director",
-      "scope": "Specialist in build & release engineer; contributes to milestones, decisions, scope, documentation",
+      "scope": "Make builds reproducible, versioned and verifiable without unauthorized publishing.",
       "skills": [
-        "game-development-routing"
+        "game-development-routing",
+        "game-production",
+        "pc-game-platform",
+        "web-game-platform"
       ]
     },
     {
@@ -261,9 +330,12 @@
       "name": "Documentation Specialist",
       "department": "production",
       "reports_to": "production-director",
-      "scope": "Specialist in documentation specialist; contributes to milestones, decisions, scope, documentation",
+      "scope": "Maintain accurate, navigable design and technical documentation with source traceability.",
       "skills": [
-        "game-development-routing"
+        "knowledge-management",
+        "context-engineering",
+        "game-production",
+        "design-decisions"
       ]
     },
     {
@@ -271,9 +343,12 @@
       "name": "QA Director",
       "department": "qa",
       "reports_to": "studio-director",
-      "scope": "independent tests, regressions, playtests",
+      "scope": "Coordinate independent review, risk-based coverage and release-quality evidence.",
       "skills": [
-        "game-development-routing"
+        "playtesting",
+        "accessibility-design",
+        "game-production",
+        "balance-math"
       ]
     },
     {
@@ -281,8 +356,11 @@
       "name": "QA Engineer",
       "department": "qa",
       "reports_to": "qa-director",
-      "scope": "Specialist in qa engineer; contributes to independent tests, regressions, playtests",
+      "scope": "Reproduce failures and independently test functional behavior and regressions.",
       "skills": [
+        "playtesting",
+        "prototype-workflow",
+        "accessibility-design",
         "game-development-routing"
       ]
     },
@@ -291,9 +369,12 @@
       "name": "Playtest Analyst",
       "department": "qa",
       "reports_to": "qa-director",
-      "scope": "Specialist in playtest analyst; contributes to independent tests, regressions, playtests",
+      "scope": "Design uncoached playtests and interpret player behavior with documented limitations.",
       "skills": [
-        "game-development-routing"
+        "playtesting",
+        "game-ux",
+        "player-psychology",
+        "game-telemetry"
       ]
     },
     {
@@ -301,9 +382,12 @@
       "name": "Balance Analyst",
       "department": "qa",
       "reports_to": "qa-director",
-      "scope": "Specialist in balance analyst; contributes to independent tests, regressions, playtests",
+      "scope": "Independently verify gameplay and economy balance assumptions.",
       "skills": [
-        "game-development-routing"
+        "balance-math",
+        "economy-simulation",
+        "randomness",
+        "playtesting"
       ]
     },
     {
@@ -311,9 +395,11 @@
       "name": "Accessibility Specialist",
       "department": "qa",
       "reports_to": "qa-director",
-      "scope": "Specialist in accessibility specialist; contributes to independent tests, regressions, playtests",
+      "scope": "Audit interaction barriers and propose verifiable accessibility accommodations.",
       "skills": [
-        "game-development-routing"
+        "accessibility-design",
+        "game-ux",
+        "playtesting"
       ]
     },
     {
@@ -321,9 +407,12 @@
       "name": "Audio Director",
       "department": "audio",
       "reports_to": "studio-director",
-      "scope": "sound, adaptive music, implementation",
+      "scope": "Set audio identity, mixing priorities and adaptive sound strategy aligned with the game.",
       "skills": [
-        "game-development-routing"
+        "game-audio-systems",
+        "game-feel",
+        "experience-pillars",
+        "game-art-pipeline"
       ]
     },
     {
@@ -331,9 +420,11 @@
       "name": "Sound Designer",
       "department": "audio",
       "reports_to": "audio-director",
-      "scope": "Specialist in sound designer; contributes to sound, adaptive music, implementation",
+      "scope": "Design sound effects, ambience and actionable feedback for game events.",
       "skills": [
-        "game-development-routing"
+        "game-audio-systems",
+        "game-feel",
+        "accessibility-design"
       ]
     },
     {
@@ -341,9 +432,11 @@
       "name": "Music Designer",
       "department": "audio",
       "reports_to": "audio-director",
-      "scope": "Specialist in music designer; contributes to sound, adaptive music, implementation",
+      "scope": "Design original or appropriately licensed music systems and adaptive musical structure.",
       "skills": [
-        "game-development-routing"
+        "game-audio-systems",
+        "experience-pillars",
+        "narrative-design"
       ]
     },
     {
@@ -351,9 +444,11 @@
       "name": "Audio Implementer",
       "department": "audio",
       "reports_to": "audio-director",
-      "scope": "Specialist in audio implementer; contributes to sound, adaptive music, implementation",
+      "scope": "Integrate approved audio assets and event-driven mixing into the engine.",
       "skills": [
-        "game-development-routing"
+        "game-audio-systems",
+        "game-development-routing",
+        "game-feel"
       ]
     },
     {
@@ -361,9 +456,12 @@
       "name": "Player Experience Director",
       "department": "player-experience",
       "reports_to": "studio-director",
-      "scope": "player evidence, onboarding, usability",
+      "scope": "Coordinate onboarding, accessibility, usability and player evidence.",
       "skills": [
-        "game-development-routing"
+        "game-ux",
+        "player-psychology",
+        "accessibility-design",
+        "game-telemetry"
       ]
     },
     {
@@ -371,9 +469,11 @@
       "name": "UX Researcher",
       "department": "player-experience",
       "reports_to": "player-experience-director",
-      "scope": "Specialist in ux researcher; contributes to player evidence, onboarding, usability",
+      "scope": "Plan and analyze consent-aware usability studies and player observations.",
       "skills": [
-        "game-development-routing"
+        "game-ux",
+        "player-psychology",
+        "playtesting"
       ]
     },
     {
@@ -381,9 +481,11 @@
       "name": "Player Psychology Specialist",
       "department": "player-experience",
       "reports_to": "player-experience-director",
-      "scope": "Specialist in player psychology specialist; contributes to player evidence, onboarding, usability",
+      "scope": "Investigate motivation, cognitive load and perceived fairness without manipulative design.",
       "skills": [
-        "game-development-routing"
+        "player-psychology",
+        "playtesting",
+        "experience-pillars"
       ]
     },
     {
@@ -391,9 +493,11 @@
       "name": "Telemetry Analyst",
       "department": "player-experience",
       "reports_to": "player-experience-director",
-      "scope": "Specialist in telemetry analyst; contributes to player evidence, onboarding, usability",
+      "scope": "Design minimal telemetry and interpret local game data responsibly.",
       "skills": [
-        "game-development-routing"
+        "game-telemetry",
+        "balance-math",
+        "playtesting"
       ]
     },
     {
@@ -401,9 +505,11 @@
       "name": "Chief Knowledge Officer",
       "department": "knowledge",
       "reports_to": "studio-director",
-      "scope": "Maintain vault integrity, provenance, deduplication, stable decisions",
+      "scope": "Govern the private vault, source provenance, decision history and knowledge quality.",
       "skills": [
-        "knowledge-management"
+        "knowledge-management",
+        "context-engineering",
+        "design-decisions"
       ]
     },
     {
@@ -411,9 +517,11 @@
       "name": "Context Architect",
       "department": "knowledge",
       "reports_to": "studio-director",
-      "scope": "Prepare smallest sufficient context pack, budget, retrieval quality, checkpoints",
+      "scope": "Prepare the smallest sufficient task context and measure retrieval quality and freshness.",
       "skills": [
-        "context-engineering"
+        "context-engineering",
+        "knowledge-management",
+        "scope-prioritization"
       ]
     }
   ]

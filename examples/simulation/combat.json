@@ -1,0 +1,6 @@
+{
+  "hp": 100,
+  "damage": 30,
+  "armor": 5,
+  "interval_ms": 500
+}

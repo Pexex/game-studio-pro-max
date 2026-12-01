@@ -1,0 +1,11 @@
+{
+  "weights": {
+    "common": 95,
+    "rare": 5
+  },
+  "target": "rare",
+  "sessions": 1000,
+  "rolls": 20,
+  "seed": 42,
+  "pity": 0
+}

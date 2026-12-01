@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "implementations": [
+    {
+      "mechanic": "health-damage",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/health.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "stamina",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/stamina.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "cooldown",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/cooldown.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "aim-and-charge",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/charge.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "objective-score",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/round_score.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
+      "status": "candidate-unexecuted"
+    }
+  ]
+}

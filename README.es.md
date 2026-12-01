@@ -10,9 +10,11 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 ## Estado actual
 
-MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones. El instalador genera agentes nativos y skills seleccionadas por proyecto para Codex y Claude Code; la ejecución en los clientes aún requiere validación.
+MVP inicial: 41 contratos de roles (no son agentes en ejecución), 40 skills y enrutamiento determinista en 45 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones. El instalador genera agentes nativos y skills seleccionadas por proyecto para Codex y Claude Code; la ejecución en los clientes aún requiere validación. Studio MCP Hub ofrece herramientas locales de solo lectura para consultar tareas, checkpoints, skills y notas de un proyecto. No realiza llamadas de inferencia. Studio Plugin Registry recomienda herramientas por cargo y capacidad, comprueba su disponibilidad local y mantiene las integraciones externas deshabilitadas por defecto. Los 41 cargos tienen contratos especializados; la sesión principal coordina los otros 40 mediante rutas explícitas. Biblioteca de 73 mecánicas reutilizables y 32 plantillas por género, con equipos y pruebas sugeridas. Mechanics Composer combina patrones, señala dependencias y preguntas de revisión, y genera un borrador de GDD. La biblioteca ampliada contiene 73 mecánicas, 32 plantillas de género y 16 estilos de experiencia. Game Design Atlas consulta metadatos paginados; el Composer combina varios géneros, registra el origen de las mecánicas e incluye principios y alertas de estilos. La biblioteca de anti-patrones ofrece 16 fichas de revisión; Simulation Lab incluye tres modelos deterministas de combate, resistencia y economía. Simulation Lab incluye seis modelos y análisis de sensibilidad de un parámetro, con loot ponderado y pity, progresión y cooldown. El laboratorio avanzado compara configuraciones de combate y calcula trayectorias ideales con comprobación de paso sobre la red. La biblioteca de implementación incluye un primer paquete candidato para Godot con cinco componentes GDScript, demo de entrenamiento y verificaciones headless aún no ejecutadas.
 
-El framework usa la inteligencia y los subagentes nativos del cliente elegido. No realiza llamadas directas a APIs de inferencia, no requiere claves de modelos ni incluye un servidor de IA propio. El soporte de Antigravity se desarrollará tras verificar sus formatos nativos.
+Para probar las novedades de este PR antes de integrarlo, utiliza `git switch feat/antigravity-native`.
+
+El framework usa la inteligencia y los subagentes nativos del cliente elegido. No realiza llamadas directas a APIs de inferencia, no requiere claves de modelos ni incluye un servidor de IA propio. El instalador también genera configuraciones nativas de Antigravity sin iniciar el cliente. La ejecución real en los tres entornos aún requiere validación.
 
 ## Cómo funciona
 
@@ -62,14 +64,14 @@ python tools/studio_director.py "Prototipar el saque de tenis playa" --domain 3d
 
 4. **Ejecuta con supervisión.** Revisa el plan, aprueba los cambios relevantes, carga solo los archivos indicados, realiza la tarea y registra las pruebas. Utiliza `vault/08-Templates/Handoff.md` y `Decision.md` para compartir decisiones.
 
-## Uso en Codex, Claude Code y otros entornos
+## Uso en Codex, Claude Code y Antigravity
 
 Para instalar en tu juego, sustituye `../my-game` por la carpeta existente del proyecto. Previsualiza los cambios y luego aplícalos:
 
 ```bash
 python -m tools.studio_install detect
-python -m tools.studio_install install --host both --target ../my-game
-python -m tools.studio_install install --host both --target ../my-game --apply
+python -m tools.studio_install install --host all --target ../my-game
+python -m tools.studio_install install --host all --target ../my-game --apply
 ```
 
 Abre el proyecto de destino y solicita al cliente leer `STUDIO_START.md` y actuar como Studio Director. El instalador no modifica permisos ni ejecuta modelos.
@@ -97,7 +99,7 @@ game-studio-pro-max/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── core/agents/         # 41 role contracts + registry
-├── .agents/skills/      # 28 SKILL.md files
+├── .agents/skills/      # 40 SKILL.md files
 ├── vault/              # Markdown / Obsidian
 ├── tools/              # Offline Python CLI
 ├── tests/              # unittest
@@ -109,7 +111,7 @@ game-studio-pro-max/
 
 ## Documentación
 
-[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Optimización de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Optimización de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Antigravity](docs/ANTIGRAVITY.md) · [Studio MCP Hub](docs/STUDIO_MCP.md) · [Catálogo de herramientas](docs/PLUGIN_REGISTRY.md) · [Advanced Game Design](docs/DESIGN_SKILLS.md) · [Professional Roles](docs/PROFESSIONAL_ROLES.md) · [Biblioteca de mecánicas y géneros](docs/MECHANICS_LIBRARY.md) · [Compositor de mecánicas](docs/MECHANICS_COMPOSER.md) · [Game Design Atlas](docs/GAME_DESIGN_ATLAS.md) · [Design Anti-patterns](docs/DESIGN_ANTI_PATTERNS.md) · [Simulation Lab](docs/SIMULATION_LAB.md) · [Combat & Physics Lab](docs/COMBAT_PHYSICS_LAB.md) · [Implementation Library](docs/IMPLEMENTATION_LIBRARY.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuciones y licencia
 

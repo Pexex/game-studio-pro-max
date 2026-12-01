@@ -1,0 +1,8 @@
+{
+  "capacity": 10,
+  "initial": 10,
+  "cost": 4,
+  "recovery": 1,
+  "ticks": 6,
+  "action_every": 1
+}

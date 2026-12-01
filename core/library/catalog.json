@@ -1,0 +1,2204 @@
+{
+  "schema_version": 1,
+  "mechanics": [
+    {
+      "id": "movement",
+      "title": "Movement and acceleration",
+      "category": "control",
+      "route": "2d",
+      "skill": "game-feel",
+      "path": "vault/04-Patterns/Mechanics/movement.md"
+    },
+    {
+      "id": "camera-follow",
+      "title": "Camera follow",
+      "category": "control",
+      "route": "3d",
+      "skill": "game-feel",
+      "path": "vault/04-Patterns/Mechanics/camera-follow.md"
+    },
+    {
+      "id": "collision-response",
+      "title": "Collision and impact response",
+      "category": "control",
+      "route": "3d",
+      "skill": "3d-gameplay",
+      "path": "vault/04-Patterns/Mechanics/collision-response.md"
+    },
+    {
+      "id": "aim-and-charge",
+      "title": "Aim and charged action",
+      "category": "control",
+      "route": "3d",
+      "skill": "game-feel",
+      "path": "vault/04-Patterns/Mechanics/aim-and-charge.md"
+    },
+    {
+      "id": "health-damage",
+      "title": "Health and damage",
+      "category": "combat",
+      "route": "combat",
+      "skill": "combat-design",
+      "path": "vault/04-Patterns/Mechanics/health-damage.md"
+    },
+    {
+      "id": "cooldown",
+      "title": "Cooldown and ability readiness",
+      "category": "combat",
+      "route": "combat",
+      "skill": "combat-design",
+      "path": "vault/04-Patterns/Mechanics/cooldown.md"
+    },
+    {
+      "id": "stamina",
+      "title": "Stamina and recovery",
+      "category": "combat",
+      "route": "combat",
+      "skill": "balance-math",
+      "path": "vault/04-Patterns/Mechanics/stamina.md"
+    },
+    {
+      "id": "status-effects",
+      "title": "Timed and stacking effects",
+      "category": "combat",
+      "route": "combat",
+      "skill": "combat-design",
+      "path": "vault/04-Patterns/Mechanics/status-effects.md"
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory and capacity",
+      "category": "economy",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/inventory.md"
+    },
+    {
+      "id": "crafting",
+      "title": "Recipe crafting",
+      "category": "economy",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/crafting.md"
+    },
+    {
+      "id": "gathering",
+      "title": "Gathering and resource nodes",
+      "category": "economy",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/gathering.md"
+    },
+    {
+      "id": "loot-table",
+      "title": "Weighted loot and pity",
+      "category": "economy",
+      "route": "loot",
+      "skill": "loot-design",
+      "path": "vault/04-Patterns/Mechanics/loot-table.md"
+    },
+    {
+      "id": "shop",
+      "title": "Shop and trade transaction",
+      "category": "economy",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/shop.md"
+    },
+    {
+      "id": "economy-sinks",
+      "title": "Resource sources and sinks",
+      "category": "economy",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/economy-sinks.md"
+    },
+    {
+      "id": "progression",
+      "title": "Experience and milestone unlocks",
+      "category": "progression",
+      "route": "progression",
+      "skill": "progression-design",
+      "path": "vault/04-Patterns/Mechanics/progression.md"
+    },
+    {
+      "id": "quest-state",
+      "title": "Quest state machine",
+      "category": "narrative",
+      "route": "quest",
+      "skill": "quest-design",
+      "path": "vault/04-Patterns/Mechanics/quest-state.md"
+    },
+    {
+      "id": "dialogue-choice",
+      "title": "Branching dialogue and consequences",
+      "category": "narrative",
+      "route": "narrative",
+      "skill": "narrative-design",
+      "path": "vault/04-Patterns/Mechanics/dialogue-choice.md"
+    },
+    {
+      "id": "relationship",
+      "title": "Relationship and reputation",
+      "category": "narrative",
+      "route": "narrative",
+      "skill": "narrative-design",
+      "path": "vault/04-Patterns/Mechanics/relationship.md"
+    },
+    {
+      "id": "day-night",
+      "title": "Day cycle and schedule",
+      "category": "simulation",
+      "route": "emergent",
+      "skill": "emergent-gameplay",
+      "path": "vault/04-Patterns/Mechanics/day-night.md"
+    },
+    {
+      "id": "procedural-layout",
+      "title": "Seeded procedural layout",
+      "category": "simulation",
+      "route": "level",
+      "skill": "level-design",
+      "path": "vault/04-Patterns/Mechanics/procedural-layout.md"
+    },
+    {
+      "id": "encounter-waves",
+      "title": "Encounter waves and spawning",
+      "category": "simulation",
+      "route": "combat",
+      "skill": "encounter-design",
+      "path": "vault/04-Patterns/Mechanics/encounter-waves.md"
+    },
+    {
+      "id": "objective-score",
+      "title": "Score and round objectives",
+      "category": "simulation",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/objective-score.md"
+    },
+    {
+      "id": "save-checkpoint",
+      "title": "Save and checkpoint recovery",
+      "category": "infrastructure",
+      "route": "technical-director",
+      "skill": "game-development-routing",
+      "path": "vault/04-Patterns/Mechanics/save-checkpoint.md"
+    },
+    {
+      "id": "tutorial-feedback",
+      "title": "Tutorial and contextual feedback",
+      "category": "experience",
+      "route": "ui",
+      "skill": "game-ux",
+      "path": "vault/04-Patterns/Mechanics/tutorial-feedback.md"
+    },
+    {
+      "id": "jump-platforming",
+      "title": "Jump and platforming",
+      "category": "traversal",
+      "route": "2d",
+      "skill": "2d-gameplay",
+      "path": "vault/04-Patterns/Mechanics/jump-platforming.md"
+    },
+    {
+      "id": "dash-dodge",
+      "title": "Dash and dodge",
+      "category": "traversal",
+      "route": "combat",
+      "skill": "game-feel",
+      "path": "vault/04-Patterns/Mechanics/dash-dodge.md"
+    },
+    {
+      "id": "climb-grapple",
+      "title": "Climbing and grappling",
+      "category": "traversal",
+      "route": "3d",
+      "skill": "3d-gameplay",
+      "path": "vault/04-Patterns/Mechanics/climb-grapple.md"
+    },
+    {
+      "id": "ability-gates",
+      "title": "Ability-gated exploration",
+      "category": "traversal",
+      "route": "level",
+      "skill": "level-design",
+      "path": "vault/04-Patterns/Mechanics/ability-gates.md"
+    },
+    {
+      "id": "fast-travel",
+      "title": "Fast travel and landmarks",
+      "category": "traversal",
+      "route": "level",
+      "skill": "level-design",
+      "path": "vault/04-Patterns/Mechanics/fast-travel.md"
+    },
+    {
+      "id": "stealth-detection",
+      "title": "Stealth detection",
+      "category": "stealth",
+      "route": "combat",
+      "skill": "encounter-design",
+      "path": "vault/04-Patterns/Mechanics/stealth-detection.md"
+    },
+    {
+      "id": "alarm-investigation",
+      "title": "Alarm and investigation",
+      "category": "stealth",
+      "route": "combat",
+      "skill": "encounter-design",
+      "path": "vault/04-Patterns/Mechanics/alarm-investigation.md"
+    },
+    {
+      "id": "enemy-ai",
+      "title": "Enemy state machine",
+      "category": "combat",
+      "route": "combat",
+      "skill": "combat-design",
+      "path": "vault/04-Patterns/Mechanics/enemy-ai.md"
+    },
+    {
+      "id": "parry-block",
+      "title": "Block and parry",
+      "category": "combat",
+      "route": "combat",
+      "skill": "combat-design",
+      "path": "vault/04-Patterns/Mechanics/parry-block.md"
+    },
+    {
+      "id": "combo-chain",
+      "title": "Combo chains",
+      "category": "combat",
+      "route": "combat",
+      "skill": "combat-design",
+      "path": "vault/04-Patterns/Mechanics/combo-chain.md"
+    },
+    {
+      "id": "target-lock",
+      "title": "Target lock and switching",
+      "category": "combat",
+      "route": "3d",
+      "skill": "game-feel",
+      "path": "vault/04-Patterns/Mechanics/target-lock.md"
+    },
+    {
+      "id": "projectile-ballistics",
+      "title": "Projectile ballistics",
+      "category": "combat",
+      "route": "3d",
+      "skill": "3d-gameplay",
+      "path": "vault/04-Patterns/Mechanics/projectile-ballistics.md"
+    },
+    {
+      "id": "cover-line-of-sight",
+      "title": "Cover and line of sight",
+      "category": "tactics",
+      "route": "level",
+      "skill": "level-design",
+      "path": "vault/04-Patterns/Mechanics/cover-line-of-sight.md"
+    },
+    {
+      "id": "turn-order",
+      "title": "Turn and initiative order",
+      "category": "tactics",
+      "route": "balance",
+      "skill": "balance-math",
+      "path": "vault/04-Patterns/Mechanics/turn-order.md"
+    },
+    {
+      "id": "action-points",
+      "title": "Action point budget",
+      "category": "tactics",
+      "route": "balance",
+      "skill": "balance-math",
+      "path": "vault/04-Patterns/Mechanics/action-points.md"
+    },
+    {
+      "id": "grid-movement",
+      "title": "Grid movement and pathfinding",
+      "category": "tactics",
+      "route": "level",
+      "skill": "level-design",
+      "path": "vault/04-Patterns/Mechanics/grid-movement.md"
+    },
+    {
+      "id": "fog-of-war",
+      "title": "Fog of war",
+      "category": "tactics",
+      "route": "level",
+      "skill": "level-design",
+      "path": "vault/04-Patterns/Mechanics/fog-of-war.md"
+    },
+    {
+      "id": "unit-commands",
+      "title": "Unit selection and orders",
+      "category": "tactics",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/unit-commands.md"
+    },
+    {
+      "id": "path-routing",
+      "title": "Path routing and reservations",
+      "category": "simulation",
+      "route": "emergent",
+      "skill": "emergent-gameplay",
+      "path": "vault/04-Patterns/Mechanics/path-routing.md"
+    },
+    {
+      "id": "construction",
+      "title": "Grid or freeform construction",
+      "category": "building",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/construction.md"
+    },
+    {
+      "id": "production-chain",
+      "title": "Production chains",
+      "category": "building",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/production-chain.md"
+    },
+    {
+      "id": "power-network",
+      "title": "Power or utility networks",
+      "category": "building",
+      "route": "emergent",
+      "skill": "emergent-gameplay",
+      "path": "vault/04-Patterns/Mechanics/power-network.md"
+    },
+    {
+      "id": "crop-growth",
+      "title": "Crop growth and harvest",
+      "category": "life-sim",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/crop-growth.md"
+    },
+    {
+      "id": "fishing",
+      "title": "Fishing bite and reel",
+      "category": "life-sim",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/fishing.md"
+    },
+    {
+      "id": "weather",
+      "title": "Weather and seasonal states",
+      "category": "life-sim",
+      "route": "emergent",
+      "skill": "emergent-gameplay",
+      "path": "vault/04-Patterns/Mechanics/weather.md"
+    },
+    {
+      "id": "survival-needs",
+      "title": "Survival needs",
+      "category": "survival",
+      "route": "balance",
+      "skill": "balance-math",
+      "path": "vault/04-Patterns/Mechanics/survival-needs.md"
+    },
+    {
+      "id": "durability",
+      "title": "Equipment durability and repair",
+      "category": "survival",
+      "route": "economy",
+      "skill": "economy-simulation",
+      "path": "vault/04-Patterns/Mechanics/durability.md"
+    },
+    {
+      "id": "base-defense",
+      "title": "Base defense threats",
+      "category": "survival",
+      "route": "combat",
+      "skill": "encounter-design",
+      "path": "vault/04-Patterns/Mechanics/base-defense.md"
+    },
+    {
+      "id": "deck-zones",
+      "title": "Deck, hand and card zones",
+      "category": "cards",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/deck-zones.md"
+    },
+    {
+      "id": "card-costs",
+      "title": "Card costs and legal plays",
+      "category": "cards",
+      "route": "balance",
+      "skill": "balance-math",
+      "path": "vault/04-Patterns/Mechanics/card-costs.md"
+    },
+    {
+      "id": "effect-resolution",
+      "title": "Effect queue and resolution",
+      "category": "cards",
+      "route": "emergent",
+      "skill": "emergent-gameplay",
+      "path": "vault/04-Patterns/Mechanics/effect-resolution.md"
+    },
+    {
+      "id": "deck-construction",
+      "title": "Deck construction and drafting",
+      "category": "cards",
+      "route": "progression",
+      "skill": "progression-design",
+      "path": "vault/04-Patterns/Mechanics/deck-construction.md"
+    },
+    {
+      "id": "puzzle-state",
+      "title": "Puzzle state and reset",
+      "category": "puzzle",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/puzzle-state.md"
+    },
+    {
+      "id": "match-tiles",
+      "title": "Tile matching and cascades",
+      "category": "puzzle",
+      "route": "balance",
+      "skill": "balance-math",
+      "path": "vault/04-Patterns/Mechanics/match-tiles.md"
+    },
+    {
+      "id": "physics-puzzle",
+      "title": "Physics puzzle constraints",
+      "category": "puzzle",
+      "route": "3d",
+      "skill": "3d-gameplay",
+      "path": "vault/04-Patterns/Mechanics/physics-puzzle.md"
+    },
+    {
+      "id": "rhythm-timing",
+      "title": "Rhythm timing judgment",
+      "category": "rhythm",
+      "route": "core-loop",
+      "skill": "game-feel",
+      "path": "vault/04-Patterns/Mechanics/rhythm-timing.md"
+    },
+    {
+      "id": "vehicle-handling",
+      "title": "Vehicle handling",
+      "category": "vehicle",
+      "route": "3d",
+      "skill": "3d-gameplay",
+      "path": "vault/04-Patterns/Mechanics/vehicle-handling.md"
+    },
+    {
+      "id": "race-checkpoints",
+      "title": "Race checkpoints and laps",
+      "category": "vehicle",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/race-checkpoints.md"
+    },
+    {
+      "id": "fear-pressure",
+      "title": "Fear and tension pacing",
+      "category": "horror",
+      "route": "player-psychology",
+      "skill": "player-psychology",
+      "path": "vault/04-Patterns/Mechanics/fear-pressure.md"
+    },
+    {
+      "id": "limited-light",
+      "title": "Limited light and visibility",
+      "category": "horror",
+      "route": "level",
+      "skill": "level-design",
+      "path": "vault/04-Patterns/Mechanics/limited-light.md"
+    },
+    {
+      "id": "evidence-deduction",
+      "title": "Evidence and deduction",
+      "category": "narrative",
+      "route": "quest",
+      "skill": "quest-design",
+      "path": "vault/04-Patterns/Mechanics/evidence-deduction.md"
+    },
+    {
+      "id": "faction-reputation",
+      "title": "Faction reputation",
+      "category": "narrative",
+      "route": "narrative",
+      "skill": "narrative-design",
+      "path": "vault/04-Patterns/Mechanics/faction-reputation.md"
+    },
+    {
+      "id": "skill-tree",
+      "title": "Skill tree and prerequisites",
+      "category": "progression",
+      "route": "progression",
+      "skill": "progression-design",
+      "path": "vault/04-Patterns/Mechanics/skill-tree.md"
+    },
+    {
+      "id": "equipment-loadout",
+      "title": "Equipment and loadouts",
+      "category": "progression",
+      "route": "balance",
+      "skill": "balance-math",
+      "path": "vault/04-Patterns/Mechanics/equipment-loadout.md"
+    },
+    {
+      "id": "run-reset",
+      "title": "Run reset and meta progression",
+      "category": "progression",
+      "route": "progression",
+      "skill": "progression-design",
+      "path": "vault/04-Patterns/Mechanics/run-reset.md"
+    },
+    {
+      "id": "cooperative-revive",
+      "title": "Cooperative revive",
+      "category": "multiplayer",
+      "route": "multiplayer",
+      "skill": "multiplayer-systems",
+      "path": "vault/04-Patterns/Mechanics/cooperative-revive.md"
+    },
+    {
+      "id": "network-state-sync",
+      "title": "Authoritative state synchronization",
+      "category": "multiplayer",
+      "route": "multiplayer",
+      "skill": "multiplayer-systems",
+      "path": "vault/04-Patterns/Mechanics/network-state-sync.md"
+    },
+    {
+      "id": "team-objectives",
+      "title": "Team objectives and scoring",
+      "category": "multiplayer",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/team-objectives.md"
+    },
+    {
+      "id": "photo-discovery",
+      "title": "Photography and discovery",
+      "category": "experience",
+      "route": "core-loop",
+      "skill": "core-loop-design",
+      "path": "vault/04-Patterns/Mechanics/photo-discovery.md"
+    }
+  ],
+  "genres": [
+    {
+      "id": "cozy-farming",
+      "title": "Cozy & Farming",
+      "mechanics": [
+        "gathering",
+        "inventory",
+        "crafting",
+        "day-night",
+        "relationship",
+        "shop",
+        "progression"
+      ],
+      "domains": [
+        "core-loop",
+        "economy",
+        "narrative",
+        "3d",
+        "ui"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "economy-designer",
+        "narrative-designer",
+        "gameplay-programmer",
+        "ui-ux-designer",
+        "game-design-director",
+        "art-director",
+        "audio-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "core-loop-design",
+        "game-feel",
+        "economy-simulation",
+        "progression-design",
+        "narrative-design",
+        "experience-pillars",
+        "3d-gameplay",
+        "game-ux",
+        "accessibility-design",
+        "emergent-gameplay",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/cozy-farming.md"
+    },
+    {
+      "id": "narrative-adventure",
+      "title": "Narrative Adventure",
+      "mechanics": [
+        "dialogue-choice",
+        "quest-state",
+        "relationship",
+        "save-checkpoint",
+        "tutorial-feedback"
+      ],
+      "domains": [
+        "narrative",
+        "quest",
+        "character-designer",
+        "ui",
+        "2d"
+      ],
+      "roles": [
+        "studio-director",
+        "narrative-designer",
+        "quest-designer",
+        "character-designer",
+        "ui-ux-designer",
+        "gameplay-programmer",
+        "narrative-director",
+        "art-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "narrative-design",
+        "experience-pillars",
+        "quest-design",
+        "game-art-pipeline",
+        "game-ux",
+        "accessibility-design",
+        "2d-gameplay",
+        "game-feel",
+        "game-development-routing",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/narrative-adventure.md"
+    },
+    {
+      "id": "action-rpg",
+      "title": "Action RPG",
+      "mechanics": [
+        "movement",
+        "health-damage",
+        "cooldown",
+        "stamina",
+        "status-effects",
+        "loot-table",
+        "progression"
+      ],
+      "domains": [
+        "combat",
+        "balance",
+        "loot",
+        "3d",
+        "performance"
+      ],
+      "roles": [
+        "studio-director",
+        "combat-designer",
+        "systems-designer",
+        "economy-designer",
+        "gameplay-programmer",
+        "performance-engineer",
+        "game-design-director",
+        "animation-designer",
+        "sound-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "combat-design",
+        "encounter-design",
+        "game-feel",
+        "balance-math",
+        "playtesting",
+        "loot-design",
+        "randomness",
+        "3d-gameplay",
+        "game-development-routing",
+        "progression-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/action-rpg.md"
+    },
+    {
+      "id": "sports-simulator",
+      "title": "Sports Simulator",
+      "mechanics": [
+        "movement",
+        "camera-follow",
+        "collision-response",
+        "aim-and-charge",
+        "objective-score",
+        "tutorial-feedback"
+      ],
+      "domains": [
+        "3d",
+        "core-loop",
+        "balance",
+        "performance",
+        "playtest"
+      ],
+      "roles": [
+        "studio-director",
+        "gameplay-programmer",
+        "systems-designer",
+        "performance-engineer",
+        "playtest-analyst",
+        "technical-director",
+        "animation-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "3d-gameplay",
+        "game-feel",
+        "core-loop-design",
+        "balance-math",
+        "playtesting",
+        "game-development-routing",
+        "game-ux",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/sports-simulator.md"
+    },
+    {
+      "id": "roguelike",
+      "title": "Roguelike",
+      "mechanics": [
+        "procedural-layout",
+        "encounter-waves",
+        "health-damage",
+        "loot-table",
+        "progression",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "level",
+        "emergent",
+        "combat",
+        "loot",
+        "2d"
+      ],
+      "roles": [
+        "studio-director",
+        "level-designer",
+        "systems-designer",
+        "combat-designer",
+        "economy-designer",
+        "gameplay-programmer",
+        "game-design-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "level-design",
+        "encounter-design",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "combat-design",
+        "game-feel",
+        "loot-design",
+        "randomness",
+        "2d-gameplay",
+        "progression-design",
+        "game-development-routing",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/roguelike.md"
+    },
+    {
+      "id": "strategy-management",
+      "title": "Strategy & Management",
+      "mechanics": [
+        "economy-sinks",
+        "inventory",
+        "shop",
+        "crafting",
+        "day-night",
+        "objective-score",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "economy",
+        "emergent",
+        "core-loop",
+        "ui",
+        "telemetry",
+        "2d"
+      ],
+      "roles": [
+        "studio-director",
+        "economy-designer",
+        "systems-designer",
+        "ui-ux-designer",
+        "telemetry-analyst",
+        "gameplay-programmer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "economy-simulation",
+        "progression-design",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "core-loop-design",
+        "game-feel",
+        "game-ux",
+        "accessibility-design",
+        "game-telemetry",
+        "playtesting",
+        "2d-gameplay",
+        "game-development-routing",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/strategy-management.md"
+    },
+    {
+      "id": "educational-game",
+      "title": "Educational Game",
+      "mechanics": [
+        "tutorial-feedback",
+        "objective-score",
+        "progression",
+        "quest-state"
+      ],
+      "domains": [
+        "core-loop",
+        "ui",
+        "accessibility",
+        "playtest",
+        "2d"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "ui-ux-designer",
+        "accessibility-specialist",
+        "playtest-analyst",
+        "gameplay-programmer",
+        "game-design-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "core-loop-design",
+        "game-feel",
+        "game-ux",
+        "accessibility-design",
+        "playtesting",
+        "2d-gameplay",
+        "progression-design",
+        "quest-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/educational-game.md"
+    },
+    {
+      "id": "game-jam",
+      "title": "Game Jam",
+      "mechanics": [
+        "movement",
+        "objective-score",
+        "tutorial-feedback"
+      ],
+      "domains": [
+        "scope",
+        "core-loop",
+        "2d",
+        "playtest"
+      ],
+      "roles": [
+        "studio-director",
+        "game-producer",
+        "systems-designer",
+        "gameplay-programmer",
+        "playtest-analyst",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "scope-prioritization",
+        "core-loop-design",
+        "game-feel",
+        "2d-gameplay",
+        "playtesting",
+        "game-ux"
+      ],
+      "path": "vault/08-Templates/Genres/game-jam.md"
+    },
+    {
+      "id": "platformer",
+      "title": "Platformer",
+      "mechanics": [
+        "movement",
+        "jump-platforming",
+        "collision-response",
+        "camera-follow",
+        "dash-dodge",
+        "tutorial-feedback"
+      ],
+      "domains": [
+        "2d",
+        "level",
+        "core-loop",
+        "playtest",
+        "3d",
+        "combat",
+        "ui"
+      ],
+      "roles": [
+        "studio-director",
+        "gameplay-programmer",
+        "level-designer",
+        "systems-designer",
+        "playtest-analyst",
+        "combat-designer",
+        "ui-ux-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "2d-gameplay",
+        "game-feel",
+        "level-design",
+        "encounter-design",
+        "core-loop-design",
+        "playtesting",
+        "3d-gameplay",
+        "combat-design",
+        "game-ux",
+        "accessibility-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/platformer.md"
+    },
+    {
+      "id": "metroidvania",
+      "title": "Metroidvania",
+      "mechanics": [
+        "movement",
+        "jump-platforming",
+        "ability-gates",
+        "progression",
+        "fast-travel",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "level",
+        "2d",
+        "progression",
+        "narrative",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "level-designer",
+        "gameplay-programmer",
+        "systems-designer",
+        "narrative-designer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "level-design",
+        "encounter-design",
+        "2d-gameplay",
+        "game-feel",
+        "progression-design",
+        "balance-math",
+        "narrative-design",
+        "experience-pillars",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/metroidvania.md"
+    },
+    {
+      "id": "survival-crafting",
+      "title": "Survival & Crafting",
+      "mechanics": [
+        "gathering",
+        "inventory",
+        "crafting",
+        "survival-needs",
+        "durability",
+        "construction",
+        "weather",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "economy",
+        "emergent",
+        "3d",
+        "balance",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "economy-designer",
+        "systems-designer",
+        "gameplay-programmer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "economy-simulation",
+        "progression-design",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "3d-gameplay",
+        "game-feel",
+        "balance-math",
+        "playtesting",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/survival-crafting.md"
+    },
+    {
+      "id": "horror",
+      "title": "Survival Horror",
+      "mechanics": [
+        "fear-pressure",
+        "limited-light",
+        "stealth-detection",
+        "enemy-ai",
+        "survival-needs",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "level",
+        "player-psychology",
+        "combat",
+        "accessibility",
+        "balance",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "level-designer",
+        "player-psychology-specialist",
+        "combat-designer",
+        "accessibility-specialist",
+        "systems-designer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "level-design",
+        "encounter-design",
+        "player-psychology",
+        "playtesting",
+        "combat-design",
+        "game-feel",
+        "accessibility-design",
+        "game-ux",
+        "balance-math",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/horror.md"
+    },
+    {
+      "id": "stealth",
+      "title": "Stealth",
+      "mechanics": [
+        "movement",
+        "stealth-detection",
+        "alarm-investigation",
+        "enemy-ai",
+        "cover-line-of-sight"
+      ],
+      "domains": [
+        "level",
+        "combat",
+        "3d",
+        "playtest",
+        "2d"
+      ],
+      "roles": [
+        "studio-director",
+        "level-designer",
+        "combat-designer",
+        "gameplay-programmer",
+        "playtest-analyst",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "level-design",
+        "encounter-design",
+        "combat-design",
+        "game-feel",
+        "3d-gameplay",
+        "playtesting",
+        "2d-gameplay",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/stealth.md"
+    },
+    {
+      "id": "turn-based-tactics",
+      "title": "Turn-Based Tactics",
+      "mechanics": [
+        "turn-order",
+        "action-points",
+        "grid-movement",
+        "cover-line-of-sight",
+        "health-damage",
+        "status-effects"
+      ],
+      "domains": [
+        "balance",
+        "level",
+        "combat",
+        "ui"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "level-designer",
+        "combat-designer",
+        "ui-ux-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "balance-math",
+        "playtesting",
+        "level-design",
+        "encounter-design",
+        "combat-design",
+        "game-feel",
+        "game-ux",
+        "accessibility-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/turn-based-tactics.md"
+    },
+    {
+      "id": "real-time-strategy",
+      "title": "Real-Time Strategy",
+      "mechanics": [
+        "unit-commands",
+        "path-routing",
+        "fog-of-war",
+        "construction",
+        "production-chain",
+        "team-objectives"
+      ],
+      "domains": [
+        "economy",
+        "emergent",
+        "level",
+        "core-loop",
+        "ui"
+      ],
+      "roles": [
+        "studio-director",
+        "economy-designer",
+        "systems-designer",
+        "level-designer",
+        "ui-ux-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "economy-simulation",
+        "progression-design",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "level-design",
+        "encounter-design",
+        "core-loop-design",
+        "game-feel",
+        "game-ux",
+        "accessibility-design",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/real-time-strategy.md"
+    },
+    {
+      "id": "city-builder",
+      "title": "City Builder & Colony Sim",
+      "mechanics": [
+        "construction",
+        "production-chain",
+        "power-network",
+        "path-routing",
+        "economy-sinks",
+        "day-night",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "economy",
+        "emergent",
+        "ui",
+        "telemetry",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "economy-designer",
+        "systems-designer",
+        "ui-ux-designer",
+        "telemetry-analyst",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "economy-simulation",
+        "progression-design",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "game-ux",
+        "accessibility-design",
+        "game-telemetry",
+        "playtesting",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/city-builder.md"
+    },
+    {
+      "id": "factory-automation",
+      "title": "Factory & Automation",
+      "mechanics": [
+        "construction",
+        "production-chain",
+        "path-routing",
+        "power-network",
+        "crafting",
+        "inventory"
+      ],
+      "domains": [
+        "economy",
+        "emergent",
+        "ui"
+      ],
+      "roles": [
+        "studio-director",
+        "economy-designer",
+        "systems-designer",
+        "ui-ux-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "economy-simulation",
+        "progression-design",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "game-ux",
+        "accessibility-design",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/factory-automation.md"
+    },
+    {
+      "id": "deckbuilder",
+      "title": "Deckbuilder",
+      "mechanics": [
+        "deck-zones",
+        "card-costs",
+        "effect-resolution",
+        "deck-construction",
+        "turn-order",
+        "loot-table"
+      ],
+      "domains": [
+        "core-loop",
+        "balance",
+        "emergent",
+        "progression",
+        "loot"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "economy-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "core-loop-design",
+        "game-feel",
+        "balance-math",
+        "playtesting",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "progression-design",
+        "loot-design",
+        "randomness",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/deckbuilder.md"
+    },
+    {
+      "id": "collectible-card-game",
+      "title": "Collectible / Trading Card Game",
+      "mechanics": [
+        "deck-zones",
+        "card-costs",
+        "effect-resolution",
+        "deck-construction",
+        "turn-order"
+      ],
+      "domains": [
+        "core-loop",
+        "balance",
+        "emergent",
+        "multiplayer",
+        "progression"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "software-architect",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "core-loop-design",
+        "game-feel",
+        "balance-math",
+        "playtesting",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "multiplayer-systems",
+        "progression-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/collectible-card-game.md"
+    },
+    {
+      "id": "puzzle",
+      "title": "Logic Puzzle",
+      "mechanics": [
+        "puzzle-state",
+        "tutorial-feedback",
+        "objective-score",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "core-loop",
+        "ui",
+        "accessibility",
+        "playtest",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "ui-ux-designer",
+        "accessibility-specialist",
+        "playtest-analyst",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "core-loop-design",
+        "game-feel",
+        "game-ux",
+        "accessibility-design",
+        "playtesting",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/puzzle.md"
+    },
+    {
+      "id": "match-three",
+      "title": "Match-3 & Tile Puzzle",
+      "mechanics": [
+        "match-tiles",
+        "puzzle-state",
+        "objective-score",
+        "progression"
+      ],
+      "domains": [
+        "balance",
+        "core-loop",
+        "ui",
+        "progression"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "ui-ux-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "balance-math",
+        "playtesting",
+        "core-loop-design",
+        "game-feel",
+        "game-ux",
+        "accessibility-design",
+        "progression-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/match-three.md"
+    },
+    {
+      "id": "rhythm",
+      "title": "Rhythm & Music",
+      "mechanics": [
+        "rhythm-timing",
+        "objective-score",
+        "progression",
+        "tutorial-feedback"
+      ],
+      "domains": [
+        "core-loop",
+        "audio",
+        "ui",
+        "accessibility",
+        "progression"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "audio-implementer",
+        "ui-ux-designer",
+        "accessibility-specialist",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "core-loop-design",
+        "game-feel",
+        "game-audio-systems",
+        "game-ux",
+        "accessibility-design",
+        "progression-design",
+        "balance-math",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/rhythm.md"
+    },
+    {
+      "id": "racing",
+      "title": "Racing & Driving",
+      "mechanics": [
+        "vehicle-handling",
+        "race-checkpoints",
+        "collision-response",
+        "camera-follow",
+        "objective-score"
+      ],
+      "domains": [
+        "3d",
+        "core-loop",
+        "performance",
+        "playtest"
+      ],
+      "roles": [
+        "studio-director",
+        "gameplay-programmer",
+        "systems-designer",
+        "performance-engineer",
+        "playtest-analyst",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "3d-gameplay",
+        "game-feel",
+        "core-loop-design",
+        "game-development-routing",
+        "playtesting",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/racing.md"
+    },
+    {
+      "id": "life-simulation",
+      "title": "Life & Social Simulation",
+      "mechanics": [
+        "day-night",
+        "relationship",
+        "dialogue-choice",
+        "crop-growth",
+        "fishing",
+        "weather",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "narrative",
+        "economy",
+        "emergent",
+        "ui",
+        "core-loop",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "narrative-designer",
+        "economy-designer",
+        "systems-designer",
+        "ui-ux-designer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "narrative-design",
+        "experience-pillars",
+        "economy-simulation",
+        "progression-design",
+        "emergent-gameplay",
+        "prototype-workflow",
+        "game-ux",
+        "accessibility-design",
+        "core-loop-design",
+        "game-feel",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/life-simulation.md"
+    },
+    {
+      "id": "detective-adventure",
+      "title": "Detective & Mystery",
+      "mechanics": [
+        "evidence-deduction",
+        "dialogue-choice",
+        "quest-state",
+        "relationship",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "quest",
+        "narrative",
+        "level",
+        "ui",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "quest-designer",
+        "narrative-designer",
+        "level-designer",
+        "ui-ux-designer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "quest-design",
+        "narrative-design",
+        "experience-pillars",
+        "level-design",
+        "encounter-design",
+        "game-ux",
+        "accessibility-design",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/detective-adventure.md"
+    },
+    {
+      "id": "visual-novel",
+      "title": "Visual Novel",
+      "mechanics": [
+        "dialogue-choice",
+        "relationship",
+        "quest-state",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "narrative",
+        "character-designer",
+        "ui",
+        "quest",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "narrative-designer",
+        "character-designer",
+        "ui-ux-designer",
+        "quest-designer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "narrative-design",
+        "experience-pillars",
+        "game-art-pipeline",
+        "game-ux",
+        "accessibility-design",
+        "quest-design",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/visual-novel.md"
+    },
+    {
+      "id": "cooperative-action",
+      "title": "Cooperative Action",
+      "mechanics": [
+        "network-state-sync",
+        "cooperative-revive",
+        "health-damage",
+        "movement",
+        "team-objectives"
+      ],
+      "domains": [
+        "multiplayer",
+        "combat",
+        "3d",
+        "playtest",
+        "2d",
+        "core-loop"
+      ],
+      "roles": [
+        "studio-director",
+        "software-architect",
+        "combat-designer",
+        "gameplay-programmer",
+        "playtest-analyst",
+        "systems-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "multiplayer-systems",
+        "combat-design",
+        "encounter-design",
+        "game-feel",
+        "3d-gameplay",
+        "playtesting",
+        "2d-gameplay",
+        "core-loop-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/cooperative-action.md"
+    },
+    {
+      "id": "arena-shooter",
+      "title": "Arena Shooter",
+      "mechanics": [
+        "movement",
+        "dash-dodge",
+        "projectile-ballistics",
+        "health-damage",
+        "objective-score",
+        "enemy-ai"
+      ],
+      "domains": [
+        "combat",
+        "3d",
+        "core-loop",
+        "performance",
+        "2d"
+      ],
+      "roles": [
+        "studio-director",
+        "combat-designer",
+        "gameplay-programmer",
+        "systems-designer",
+        "performance-engineer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "combat-design",
+        "encounter-design",
+        "game-feel",
+        "3d-gameplay",
+        "core-loop-design",
+        "game-development-routing",
+        "2d-gameplay",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/arena-shooter.md"
+    },
+    {
+      "id": "exploration-adventure",
+      "title": "Exploration Adventure",
+      "mechanics": [
+        "movement",
+        "camera-follow",
+        "climb-grapple",
+        "photo-discovery",
+        "ability-gates",
+        "quest-state"
+      ],
+      "domains": [
+        "level",
+        "3d",
+        "narrative",
+        "core-loop",
+        "2d",
+        "quest"
+      ],
+      "roles": [
+        "studio-director",
+        "level-designer",
+        "gameplay-programmer",
+        "narrative-designer",
+        "systems-designer",
+        "quest-designer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "level-design",
+        "encounter-design",
+        "3d-gameplay",
+        "game-feel",
+        "narrative-design",
+        "experience-pillars",
+        "core-loop-design",
+        "2d-gameplay",
+        "quest-design",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/exploration-adventure.md"
+    },
+    {
+      "id": "tower-defense",
+      "title": "Tower Defense",
+      "mechanics": [
+        "construction",
+        "encounter-waves",
+        "base-defense",
+        "projectile-ballistics",
+        "economy-sinks",
+        "objective-score"
+      ],
+      "domains": [
+        "combat",
+        "economy",
+        "level",
+        "balance",
+        "3d",
+        "core-loop"
+      ],
+      "roles": [
+        "studio-director",
+        "combat-designer",
+        "economy-designer",
+        "level-designer",
+        "systems-designer",
+        "gameplay-programmer",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "combat-design",
+        "encounter-design",
+        "game-feel",
+        "economy-simulation",
+        "progression-design",
+        "level-design",
+        "balance-math",
+        "playtesting",
+        "3d-gameplay",
+        "core-loop-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/tower-defense.md"
+    },
+    {
+      "id": "fighting-game",
+      "title": "Fighting Game",
+      "mechanics": [
+        "health-damage",
+        "parry-block",
+        "combo-chain",
+        "dash-dodge",
+        "stamina",
+        "objective-score"
+      ],
+      "domains": [
+        "combat",
+        "balance",
+        "2d",
+        "playtest",
+        "core-loop"
+      ],
+      "roles": [
+        "studio-director",
+        "combat-designer",
+        "systems-designer",
+        "gameplay-programmer",
+        "playtest-analyst",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "combat-design",
+        "encounter-design",
+        "game-feel",
+        "balance-math",
+        "playtesting",
+        "2d-gameplay",
+        "core-loop-design",
+        "scope-prioritization"
+      ],
+      "path": "vault/08-Templates/Genres/fighting-game.md"
+    },
+    {
+      "id": "sandbox-building",
+      "title": "Sandbox & Creative Building",
+      "mechanics": [
+        "construction",
+        "inventory",
+        "crafting",
+        "power-network",
+        "production-chain",
+        "save-checkpoint"
+      ],
+      "domains": [
+        "emergent",
+        "economy",
+        "3d",
+        "ui",
+        "technical-director"
+      ],
+      "roles": [
+        "studio-director",
+        "systems-designer",
+        "economy-designer",
+        "gameplay-programmer",
+        "ui-ux-designer",
+        "technical-director",
+        "qa-engineer",
+        "qa-director"
+      ],
+      "skills": [
+        "emergent-gameplay",
+        "prototype-workflow",
+        "economy-simulation",
+        "progression-design",
+        "3d-gameplay",
+        "game-feel",
+        "game-ux",
+        "accessibility-design",
+        "engine-selection",
+        "game-development-routing",
+        "scope-prioritization",
+        "playtesting"
+      ],
+      "path": "vault/08-Templates/Genres/sandbox-building.md"
+    }
+  ],
+  "styles": [
+    {
+      "id": "cozy",
+      "title": "Cozy / Low Pressure",
+      "principle": "Reduce punitive failure, provide generous recovery and optional pacing.",
+      "gate": "Test missed daily events and recovery; avoid mandatory grind.",
+      "path": "vault/08-Templates/Styles/cozy.md"
+    },
+    {
+      "id": "hardcore",
+      "title": "High Challenge / Hardcore",
+      "principle": "Demand mastery through clear rules and learnable consequences, not arbitrary opacity.",
+      "gate": "Test failure feedback, consistent rules and adjustable access options.",
+      "path": "vault/08-Templates/Styles/hardcore.md"
+    },
+    {
+      "id": "arcade",
+      "title": "Arcade / Immediate",
+      "principle": "Prioritize fast readable input, concise rounds and restart.",
+      "gate": "Measure time to first meaningful action, restart and scoring clarity.",
+      "path": "vault/08-Templates/Styles/arcade.md"
+    },
+    {
+      "id": "simulation",
+      "title": "Realistic Simulation",
+      "principle": "Use stated units, plausible constraints and repeatable model assumptions.",
+      "gate": "Compare representative outcomes with chosen reference measurements and tolerances.",
+      "path": "vault/08-Templates/Styles/simulation.md"
+    },
+    {
+      "id": "stylized",
+      "title": "Stylized / Abstract",
+      "principle": "Communicate through consistent visual and interaction language rather than realism.",
+      "gate": "Test readability at target scale and comprehension without explanation.",
+      "path": "vault/08-Templates/Styles/stylized.md"
+    },
+    {
+      "id": "immersive",
+      "title": "Immersive Systems",
+      "principle": "Allow multiple solutions from consistent interacting rules.",
+      "gate": "Test combinations, systemic invariants and unexpected but valid approaches.",
+      "path": "vault/08-Templates/Styles/immersive.md"
+    },
+    {
+      "id": "story-driven",
+      "title": "Story-driven",
+      "principle": "Prioritize character motivations, pacing and narrative consequences.",
+      "gate": "Trace each major choice and test continuity and comprehension.",
+      "path": "vault/08-Templates/Styles/story-driven.md"
+    },
+    {
+      "id": "sandbox",
+      "title": "Open-ended Sandbox",
+      "principle": "Offer player-authored goals and composable tools with bounded state.",
+      "gate": "Test creation, reversal, persistence and resource invariants.",
+      "path": "vault/08-Templates/Styles/sandbox.md"
+    },
+    {
+      "id": "competitive",
+      "title": "Competitive",
+      "principle": "Favor clear rules, fair information and reproducible outcomes.",
+      "gate": "Test ties, latency where applicable, asymmetric starts and dominant strategies.",
+      "path": "vault/08-Templates/Styles/competitive.md"
+    },
+    {
+      "id": "cooperative",
+      "title": "Cooperative",
+      "principle": "Design mutual contribution, shared goals and recoverable errors.",
+      "gate": "Test communication alternatives, disconnected participants and role imbalance.",
+      "path": "vault/08-Templates/Styles/cooperative.md"
+    },
+    {
+      "id": "exploratory",
+      "title": "Exploratory / Discovery",
+      "principle": "Reward curiosity with legible landmarks and optional routes.",
+      "gate": "Test navigation, recovery and discovery without compulsory markers.",
+      "path": "vault/08-Templates/Styles/exploratory.md"
+    },
+    {
+      "id": "procedural",
+      "title": "Procedural / Replayable",
+      "principle": "Vary situations under explicit seeded constraints and bounded retries.",
+      "gate": "Run seed corpus; verify reachability, diversity and fallback behavior.",
+      "path": "vault/08-Templates/Styles/procedural.md"
+    },
+    {
+      "id": "minimalist",
+      "title": "Minimalist",
+      "principle": "One strong verb, low visual noise and tight content scope.",
+      "gate": "Remove nonessential actions and test whether intended depth survives.",
+      "path": "vault/08-Templates/Styles/minimalist.md"
+    },
+    {
+      "id": "educational",
+      "title": "Learning-centered",
+      "principle": "Align play actions with observable learning objectives, separate engagement from learning.",
+      "gate": "Test transfer and explain evidence limitations; protect learner privacy.",
+      "path": "vault/08-Templates/Styles/educational.md"
+    },
+    {
+      "id": "accessible-first",
+      "title": "Accessibility-first",
+      "principle": "Offer equivalent information channels, configurable input and clear recovery.",
+      "gate": "Test representative keyboard/controller, text, audio alternatives and settings persistence.",
+      "path": "vault/08-Templates/Styles/accessible-first.md"
+    },
+    {
+      "id": "atmospheric",
+      "title": "Atmospheric / Slow Burn",
+      "principle": "Use coherent sensory pacing, anticipation and breathing room.",
+      "gate": "Test scene transitions, cue readability and reduced intensity preferences.",
+      "path": "vault/08-Templates/Styles/atmospheric.md"
+    }
+  ],
+  "composition_rules": {
+    "dependencies": {
+      "card-costs": [
+        "deck-zones"
+      ],
+      "deck-construction": [
+        "deck-zones"
+      ],
+      "base-defense": [
+        "construction",
+        "encounter-waves"
+      ],
+      "production-chain": [
+        "inventory"
+      ],
+      "power-network": [
+        "construction"
+      ],
+      "race-checkpoints": [
+        "objective-score"
+      ],
+      "cooperative-revive": [
+        "health-damage"
+      ],
+      "ability-gates": [
+        "progression"
+      ],
+      "skill-tree": [
+        "progression"
+      ],
+      "equipment-loadout": [
+        "inventory"
+      ],
+      "match-tiles": [
+        "puzzle-state"
+      ],
+      "faction-reputation": [
+        "relationship"
+      ],
+      "run-reset": [
+        "progression"
+      ],
+      "action-points": [
+        "turn-order"
+      ]
+    },
+    "tensions": [
+      [
+        "jump-platforming",
+        "dash-dodge",
+        "Define air-action priority, reset and cancellation."
+      ],
+      [
+        "ability-gates",
+        "procedural-layout",
+        "Validate reachability for every required unlock across seeds."
+      ],
+      [
+        "stealth-detection",
+        "alarm-investigation",
+        "Share last known evidence, not omniscient location."
+      ],
+      [
+        "parry-block",
+        "combo-chain",
+        "Define cancel windows, hit resolution and simultaneous defense."
+      ],
+      [
+        "turn-order",
+        "status-effects",
+        "Specify tick timing at start/end of turn."
+      ],
+      [
+        "action-points",
+        "grid-movement",
+        "Charge legal path cost once; handle interruption."
+      ],
+      [
+        "fog-of-war",
+        "network-state-sync",
+        "Never replicate hidden live information to unauthorized clients."
+      ],
+      [
+        "construction",
+        "power-network",
+        "Define connection updates and demolition effects."
+      ],
+      [
+        "production-chain",
+        "path-routing",
+        "Define backpressure, queue reservations and deadlock recovery."
+      ],
+      [
+        "crop-growth",
+        "weather",
+        "Define growth modifiers and season boundary."
+      ],
+      [
+        "survival-needs",
+        "day-night",
+        "Specify time skip, pause and offline consequences."
+      ],
+      [
+        "durability",
+        "equipment-loadout",
+        "Recompute effects when equipped item breaks."
+      ],
+      [
+        "deck-zones",
+        "effect-resolution",
+        "Define zone moves and nested trigger ordering."
+      ],
+      [
+        "card-costs",
+        "effect-resolution",
+        "Define payment, target revalidation and cancellation."
+      ],
+      [
+        "match-tiles",
+        "objective-score",
+        "Count overlapping matches and cascades without duplicate rewards."
+      ],
+      [
+        "rhythm-timing",
+        "save-checkpoint",
+        "Define pause, seek and calibrated clock restoration."
+      ],
+      [
+        "vehicle-handling",
+        "race-checkpoints",
+        "Define legal gate crossing and reset penalties."
+      ],
+      [
+        "fear-pressure",
+        "limited-light",
+        "Provide alternative cues and intensity settings."
+      ],
+      [
+        "evidence-deduction",
+        "procedural-layout",
+        "Guarantee required clues remain obtainable."
+      ],
+      [
+        "run-reset",
+        "save-checkpoint",
+        "Persist meta reward transaction exactly once."
+      ],
+      [
+        "cooperative-revive",
+        "network-state-sync",
+        "Define authoritative simultaneous revive and disconnect behavior."
+      ],
+      [
+        "team-objectives",
+        "network-state-sync",
+        "Validate scoring at authority and handle stale events."
+      ],
+      [
+        "skill-tree",
+        "equipment-loadout",
+        "Define stat modifier precedence and respec effects."
+      ],
+      [
+        "fishing",
+        "loot-table",
+        "Specify RNG and reward transaction boundaries."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "anti_patterns": [
+    {
+      "id": "artificial-grind",
+      "title": "Artificial grind",
+      "category": "progression",
+      "mechanics": [
+        "progression",
+        "skill-tree",
+        "gathering"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/artificial-grind.md"
+    },
+    {
+      "id": "dominant-strategy",
+      "title": "Dominant strategy",
+      "category": "balance",
+      "mechanics": [
+        "health-damage",
+        "card-costs",
+        "equipment-loadout"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/dominant-strategy.md"
+    },
+    {
+      "id": "false-choice",
+      "title": "Illusory choice",
+      "category": "agency",
+      "mechanics": [
+        "dialogue-choice",
+        "quest-state",
+        "skill-tree"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/false-choice.md"
+    },
+    {
+      "id": "runaway-economy",
+      "title": "Runaway resource accumulation",
+      "category": "economy",
+      "mechanics": [
+        "economy-sinks",
+        "shop",
+        "production-chain"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/runaway-economy.md"
+    },
+    {
+      "id": "scarcity-trap",
+      "title": "Scarcity trap",
+      "category": "economy",
+      "mechanics": [
+        "stamina",
+        "survival-needs",
+        "durability"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/scarcity-trap.md"
+    },
+    {
+      "id": "snowball",
+      "title": "Unbounded positive feedback",
+      "category": "balance",
+      "mechanics": [
+        "progression",
+        "team-objectives",
+        "economy-sinks"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/snowball.md"
+    },
+    {
+      "id": "complexity-without-depth",
+      "title": "Complexity without depth",
+      "category": "usability",
+      "mechanics": [
+        "crafting",
+        "skill-tree",
+        "card-costs"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/complexity-without-depth.md"
+    },
+    {
+      "id": "opaque-feedback",
+      "title": "Opaque feedback",
+      "category": "usability",
+      "mechanics": [
+        "tutorial-feedback",
+        "health-damage",
+        "objective-score"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/opaque-feedback.md"
+    },
+    {
+      "id": "softlock",
+      "title": "Unintended softlock",
+      "category": "state",
+      "mechanics": [
+        "ability-gates",
+        "procedural-layout",
+        "quest-state",
+        "puzzle-state"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/softlock.md"
+    },
+    {
+      "id": "reward-duplication",
+      "title": "Duplicate reward transaction",
+      "category": "state",
+      "mechanics": [
+        "loot-table",
+        "crafting",
+        "quest-state",
+        "save-checkpoint"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/reward-duplication.md"
+    },
+    {
+      "id": "timing-ambiguity",
+      "title": "Ambiguous timing and order",
+      "category": "state",
+      "mechanics": [
+        "turn-order",
+        "effect-resolution",
+        "cooldown",
+        "parry-block"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/timing-ambiguity.md"
+    },
+    {
+      "id": "tutorial-overload",
+      "title": "Tutorial overload",
+      "category": "usability",
+      "mechanics": [
+        "tutorial-feedback",
+        "card-costs",
+        "construction"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/tutorial-overload.md"
+    },
+    {
+      "id": "scope-bloat",
+      "title": "Feature scope bloat",
+      "category": "production",
+      "mechanics": [
+        "progression",
+        "construction",
+        "procedural-layout"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/scope-bloat.md"
+    },
+    {
+      "id": "accessibility-single-channel",
+      "title": "Single-channel critical information",
+      "category": "accessibility",
+      "mechanics": [
+        "tutorial-feedback",
+        "rhythm-timing",
+        "limited-light"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/accessibility-single-channel.md"
+    },
+    {
+      "id": "network-trust",
+      "title": "Client-authoritative competitive state",
+      "category": "multiplayer",
+      "mechanics": [
+        "network-state-sync",
+        "team-objectives",
+        "card-costs"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/network-trust.md"
+    },
+    {
+      "id": "unearned-randomness",
+      "title": "Uncommunicated randomness",
+      "category": "balance",
+      "mechanics": [
+        "loot-table",
+        "procedural-layout",
+        "match-tiles"
+      ],
+      "path": "vault/04-Patterns/AntiPatterns/unearned-randomness.md"
+    }
+  ]
+}

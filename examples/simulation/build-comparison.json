@@ -1,0 +1,1 @@
+{"scenario":{"hp":100,"armor":5,"resistance_bp":2500,"attempts":10,"sessions":1000,"seed":42},"builds":{"steady":{"physical":25,"magical":20,"hit_bp":10000,"crit_bp":0,"crit_multiplier_bp":20000,"interval_ms":500},"burst":{"physical":50,"magical":0,"hit_bp":7000,"crit_bp":4000,"crit_multiplier_bp":20000,"interval_ms":750}}}

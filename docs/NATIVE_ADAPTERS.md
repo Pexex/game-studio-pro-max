@@ -10,18 +10,18 @@ From the framework checkout:
 python -m tools.studio_install detect
 ```
 
-Detection checks PATH for codex and claude. An executable being present does not establish support for subagents or credentials. No executable is launched.
+Detection checks PATH for codex, claude and Antigravity (agy or antigravity). An executable being present does not establish support for subagents or credentials. No executable is launched.
 
 ## Install in an existing game project
 
 Preview first. Replace ../my-game with an existing project directory.
 
 ```bash
-python -m tools.studio_install install --host both --target ../my-game
-python -m tools.studio_install install --host both --target ../my-game --apply
+python -m tools.studio_install install --host all --target ../my-game
+python -m tools.studio_install install --host all --target ../my-game --apply
 ```
 
-Choose host codex, claude or both. Default pilot profile installs eight role definitions per chosen host: director, knowledge officer, context architect, design director, technical director, gameplay programmer, QA director and QA engineer. The associated registry and route skills are copied, not preloaded. For all 41 roles and 28 skills use --profile all. For a minimal custom team:
+Choose host codex, claude, antigravity, both (Codex + Claude), or all (all three). Default pilot profile installs eight role definitions per chosen host: director, knowledge officer, context architect, design director, technical director, gameplay programmer, QA director and QA engineer. The associated registry and route skills are copied, not preloaded. For all 41 roles and 40 skills use --profile all. For a minimal custom team:
 
 ```bash
 python -m tools.studio_install install --host codex --target ../my-game --profile custom --role gameplay-programmer --role qa-engineer --skill balance-math --apply
@@ -43,10 +43,11 @@ Native names use gspm- prefixes, e.g. gspm-gameplay-programmer. The planner stil
 |---|---|---|
 | Codex | .codex/agents/gspm-*.toml | .agents/skills/ |
 | Claude Code | .claude/agents/gspm-*.md | .claude/skills/ |
+| Antigravity | .agents/agents/gspm-*.md | .agents/skills/ |
 
 Codex agents use name, description and developer_instructions. They inherit the session's sandbox and approval policy; instructions asking for read-only behavior do NOT create an isolated sandbox. Configure the parent host with appropriate approvals and least privilege. Claude agents default to Read, Grep and Glob and manually read selected skill files (no automatic skills preload). --enable-write explicitly adds Edit, Write and Bash to the implementation role allowlist and changes Codex role guidance; it does not alter parent settings. Bash is broad capability, not a filesystem boundary. Review agents remain read-only and can review supplied test evidence; independently rerun tests using a separately authorized environment. Do not use bypass permission modes.
 
-No MCP servers, paid providers, model overrides or background workers are enabled. The framework delegates intelligence to the native host. No direct model inference API, local model server or model API key is required or provided. Always inspect current host support before delegating; this is configuration generation, not proof of real subagent execution.
+No MCP servers are automatically enabled by the installer; no paid providers, model overrides or background workers are enabled. To configure the optional local read-only server manually, see [STUDIO_MCP.md](STUDIO_MCP.md). The framework delegates intelligence to the native host. No direct model inference API, local model server or model API key is required or provided. Always inspect current host support before delegating; this is configuration generation, not proof of real subagent execution.
 
 ## Official references (checked 2026-12-01)
 
@@ -59,3 +60,5 @@ No MCP servers, paid providers, model overrides or background workers are enable
 `python -m unittest discover -s tests -v`
 
 Seven fixture-based tests exercise native file generation, TOML parsing on Python 3.11+, selected skills, advisory defaults, opt-in writing, QA separation, idempotence, conflicts, invalid role names, symlinks and conservative detection. Native client execution and complete repository integration are separate validation steps.
+
+For Antigravity-specific permissions and startup, see [ANTIGRAVITY.md](ANTIGRAVITY.md). The Antigravity generator adds four fixture tests; native execution has not been verified.

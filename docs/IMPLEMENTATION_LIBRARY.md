@@ -1,0 +1,42 @@
+# Mechanics Implementation Library — Godot candidate pack
+
+Five reusable GDScript RefCounted components, a training model, a Control-based interactive demo and a headless test script. Target: Godot 4.3 or newer (compatibility renderer). No external assets, packages, inference APIs, network services or global engine settings. The implementation examples are separate from the engine-neutral pattern catalog.
+
+**Status: candidate, not executed in Godot.** Godot and GDScript linters are unavailable in the authoring container. File and resource references were inspected structurally; runtime parsing, tests, rendering, input and behavior have not been verified. Treat the code as a starting point, not a certified implementation.
+
+## Open and test
+
+From the repository root, use your installed Godot 4 executable (name/path may vary):
+
+```bash
+godot --path examples/godot/mechanics-lab --editor
+godot --headless --path examples/godot/mechanics-lab --script res://tests/test_mechanics.gd
+godot --headless --path examples/godot/mechanics-lab --quit-after 5
+godot --path examples/godot/mechanics-lab
+```
+
+Run the headless test script and check its exit status and failure messages. The scene smoke command is separate from the component tests. Inspect the visual demo manually. Official CLI documentation: https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html
+
+## Components
+
+| Pattern | Script | Contract |
+|---|---|---|
+| Health and damage | health.gd | Bounded integer HP; strictly increasing event IDs; reject stale/duplicate events; no implicit revival. |
+| Stamina | stamina.gd | All-or-nothing positive cost, bounded recovery. |
+| Cooldown | cooldown.gd | Caller-owned monotonic integer tick; exact ready boundary. |
+| Aim and charge | charge.gd | Start, advance, bounded charge, single release, cancel; aiming direction intentionally omitted. |
+| Round score | round_score.gd | Single-player target score, monotonic events, no post-finish awards. |
+
+The event-ID policy assumes a single ordered producer per target/round. It is not suitable unchanged for concurrent producers or multiplayer; no persistence or replay ledger is implemented. Constructors normalize capacity/duration to positive values; application code should validate designer data separately. Components are mutable local objects, not authorization or security boundaries.
+
+## Demo
+
+Hold Space to charge, release to attack, Esc cancels, R restarts. The training model integrates five components: target HP 100, attacks 20–60 damage, stamina cost 25, recovery 1 per six simulation ticks, cooldown 30 ticks, full charge 60 ticks, three target defeats to finish. At a configured 60 physics ticks/s these are illustrative timing choices, not validated balance. A fresh target follows each defeat until the round ends. No actual character movement, physics collision, multiplayer, mouse aim or save system is included. Keyboard-only demo; remapping and controller support remain future work.
+
+## Reuse
+
+Review the corresponding pattern card, copy the selected component and its contract tests into the intended project, and adapt units, signals, timing, ownership and input. Preserve the existing project's code conventions. Use the metadata in core/library/implementations.json to discover candidates. Do not promote a candidate to engine-verified until its headless checks and manual scene smoke pass in a real Godot runtime. Playtested status additionally needs actual player evidence.
+
+The headless script contains 27 explicit check statements covering component behavior and an integrated round. The integrated round uses illustrative values. These checks are written, **not passed**, until executed. No automatic CI workflow or engine installation is enabled.
+
+The 29 existing Python simulation tests were rerun successfully in a local directory containing the six verified Python source/test files. They do not execute GDScript; all 27 written engine checks are still pending.
