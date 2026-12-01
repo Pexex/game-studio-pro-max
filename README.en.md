@@ -10,7 +10,7 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation. The Studio MCP Hub exposes read-only local project tools for tasks, checkpoints, skills and notes. It makes no model inference calls. The Studio Plugin Registry recommends tools by role and capability, checks local availability, and keeps external integrations disabled by default.
+Early MVP: 41 agent role contracts (not running agents), 40 skills and deterministic routing across 26 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation. The Studio MCP Hub exposes read-only local project tools for tasks, checkpoints, skills and notes. It makes no model inference calls. The Studio Plugin Registry recommends tools by role and capability, checks local availability, and keeps external integrations disabled by default.
 
 The framework uses the selected client's native intelligence and subagents. It makes no direct inference API calls, requires no model API keys, and includes no separate AI server. The installer now also generates native Antigravity configuration without launching the client. Live execution in all three environments still needs validation.
 
@@ -97,7 +97,7 @@ game-studio-pro-max/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── core/agents/         # 41 role contracts + registry
-├── .agents/skills/      # 28 SKILL.md files
+├── .agents/skills/      # 40 SKILL.md files
 ├── vault/              # Markdown / Obsidian
 ├── tools/              # Offline Python CLI
 ├── tests/              # unittest

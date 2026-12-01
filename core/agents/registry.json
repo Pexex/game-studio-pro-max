@@ -21,9 +21,12 @@
       "name": "Game Design Director",
       "department": "game-design",
       "reports_to": "studio-director",
-      "scope": "mechanics, loops, balance, prototype quality",
+      "scope": "Coordinate design pillars, core loops, scope and prototype evidence across design specialists.",
       "skills": [
-        "game-design-director"
+        "game-design-director",
+        "core-loop-design",
+        "experience-pillars",
+        "design-decisions"
       ]
     },
     {
@@ -31,9 +34,12 @@
       "name": "Systems Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in systems designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design interlocking rules, progression, resources and meaningful player decisions.",
       "skills": [
-        "game-design-director"
+        "core-loop-design",
+        "progression-design",
+        "emergent-gameplay",
+        "balance-math"
       ]
     },
     {
@@ -41,9 +47,11 @@
       "name": "Level Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in level designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design traversable spaces, spatial pacing, landmarks and encounter placement.",
       "skills": [
-        "game-design-director"
+        "level-design",
+        "encounter-design",
+        "playtesting"
       ]
     },
     {
@@ -51,9 +59,12 @@
       "name": "Combat Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in combat designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design readable combat verbs, enemy counterplay and encounter difficulty.",
       "skills": [
-        "game-design-director"
+        "combat-design",
+        "encounter-design",
+        "game-feel",
+        "balance-math"
       ]
     },
     {
@@ -61,9 +72,12 @@
       "name": "Economy Designer",
       "department": "game-design",
       "reports_to": "game-design-director",
-      "scope": "Specialist in economy designer; contributes to mechanics, loops, balance, prototype quality",
+      "scope": "Design resource flows, rewards, sinks and sustainable progression.",
       "skills": [
-        "game-design-director"
+        "economy-simulation",
+        "loot-design",
+        "randomness",
+        "progression-design"
       ]
     },
     {
@@ -141,9 +155,12 @@
       "name": "UI/UX Designer",
       "department": "art",
       "reports_to": "art-director",
-      "scope": "Specialist in ui/ux designer; contributes to visual direction, assets, consistency",
+      "scope": "Design readable game interfaces, input navigation and interaction feedback.",
       "skills": [
-        "game-development-routing"
+        "game-ux",
+        "accessibility-design",
+        "game-art-pipeline",
+        "playtesting"
       ]
     },
     {
@@ -181,9 +198,11 @@
       "name": "Narrative Designer",
       "department": "narrative",
       "reports_to": "narrative-director",
-      "scope": "Specialist in narrative designer; contributes to story, world, character, quests",
+      "scope": "Design interactive scenes, narrative pacing and consequential choices.",
       "skills": [
-        "game-development-routing"
+        "narrative-design",
+        "experience-pillars",
+        "design-decisions"
       ]
     },
     {
@@ -191,9 +210,11 @@
       "name": "Quest Designer",
       "department": "narrative",
       "reports_to": "narrative-director",
-      "scope": "Specialist in quest designer; contributes to story, world, character, quests",
+      "scope": "Specify quest objectives, state transitions, dependencies and failure recovery.",
       "skills": [
-        "game-development-routing"
+        "quest-design",
+        "narrative-design",
+        "prototype-workflow"
       ]
     },
     {
@@ -301,9 +322,12 @@
       "name": "Balance Analyst",
       "department": "qa",
       "reports_to": "qa-director",
-      "scope": "Specialist in balance analyst; contributes to independent tests, regressions, playtests",
+      "scope": "Independently verify gameplay and economy balance assumptions.",
       "skills": [
-        "game-development-routing"
+        "balance-math",
+        "economy-simulation",
+        "randomness",
+        "playtesting"
       ]
     },
     {
@@ -311,9 +335,11 @@
       "name": "Accessibility Specialist",
       "department": "qa",
       "reports_to": "qa-director",
-      "scope": "Specialist in accessibility specialist; contributes to independent tests, regressions, playtests",
+      "scope": "Audit interaction barriers and propose verifiable accessibility accommodations.",
       "skills": [
-        "game-development-routing"
+        "accessibility-design",
+        "game-ux",
+        "playtesting"
       ]
     },
     {
@@ -361,9 +387,12 @@
       "name": "Player Experience Director",
       "department": "player-experience",
       "reports_to": "studio-director",
-      "scope": "player evidence, onboarding, usability",
+      "scope": "Coordinate onboarding, accessibility, usability and player evidence.",
       "skills": [
-        "game-development-routing"
+        "game-ux",
+        "player-psychology",
+        "accessibility-design",
+        "game-telemetry"
       ]
     },
     {
@@ -371,9 +400,11 @@
       "name": "UX Researcher",
       "department": "player-experience",
       "reports_to": "player-experience-director",
-      "scope": "Specialist in ux researcher; contributes to player evidence, onboarding, usability",
+      "scope": "Plan and analyze consent-aware usability studies and player observations.",
       "skills": [
-        "game-development-routing"
+        "game-ux",
+        "player-psychology",
+        "playtesting"
       ]
     },
     {
@@ -381,9 +412,11 @@
       "name": "Player Psychology Specialist",
       "department": "player-experience",
       "reports_to": "player-experience-director",
-      "scope": "Specialist in player psychology specialist; contributes to player evidence, onboarding, usability",
+      "scope": "Investigate motivation, cognitive load and perceived fairness without manipulative design.",
       "skills": [
-        "game-development-routing"
+        "player-psychology",
+        "playtesting",
+        "experience-pillars"
       ]
     },
     {
@@ -391,9 +424,11 @@
       "name": "Telemetry Analyst",
       "department": "player-experience",
       "reports_to": "player-experience-director",
-      "scope": "Specialist in telemetry analyst; contributes to player evidence, onboarding, usability",
+      "scope": "Design minimal telemetry and interpret local game data responsibly.",
       "skills": [
-        "game-development-routing"
+        "game-telemetry",
+        "balance-math",
+        "playtesting"
       ]
     },
     {

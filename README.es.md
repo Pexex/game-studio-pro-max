@@ -10,7 +10,7 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 ## Estado actual
 
-MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones. El instalador genera agentes nativos y skills seleccionadas por proyecto para Codex y Claude Code; la ejecución en los clientes aún requiere validación. Studio MCP Hub ofrece herramientas locales de solo lectura para consultar tareas, checkpoints, skills y notas de un proyecto. No realiza llamadas de inferencia. Studio Plugin Registry recomienda herramientas por cargo y capacidad, comprueba su disponibilidad local y mantiene las integraciones externas deshabilitadas por defecto.
+MVP inicial: 41 contratos de roles (no son agentes en ejecución), 40 skills y enrutamiento determinista en 26 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones. El instalador genera agentes nativos y skills seleccionadas por proyecto para Codex y Claude Code; la ejecución en los clientes aún requiere validación. Studio MCP Hub ofrece herramientas locales de solo lectura para consultar tareas, checkpoints, skills y notas de un proyecto. No realiza llamadas de inferencia. Studio Plugin Registry recomienda herramientas por cargo y capacidad, comprueba su disponibilidad local y mantiene las integraciones externas deshabilitadas por defecto.
 
 El framework usa la inteligencia y los subagentes nativos del cliente elegido. No realiza llamadas directas a APIs de inferencia, no requiere claves de modelos ni incluye un servidor de IA propio. El instalador también genera configuraciones nativas de Antigravity sin iniciar el cliente. La ejecución real en los tres entornos aún requiere validación.
 
@@ -97,7 +97,7 @@ game-studio-pro-max/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── core/agents/         # 41 role contracts + registry
-├── .agents/skills/      # 28 SKILL.md files
+├── .agents/skills/      # 40 SKILL.md files
 ├── vault/              # Markdown / Obsidian
 ├── tools/              # Offline Python CLI
 ├── tests/              # unittest

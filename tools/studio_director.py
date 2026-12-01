@@ -5,12 +5,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = {
-    "combat": ("combat-designer", "encounter-design", "game-feel"),
+    "combat": ("combat-designer", "combat-design", "encounter-design", "game-feel"),
     "balance": ("systems-designer", "balance-math", "playtesting"),
     "loot": ("economy-designer", "loot-design", "randomness"),
-    "ui": ("ui-ux-designer", "game-art-pipeline", "playtesting"),
-    "narrative": ("narrative-designer", "experience-pillars", "design-decisions"),
-    "quest": ("quest-designer", "experience-pillars", "prototype-workflow"),
+    "ui": ("ui-ux-designer", "game-ux", "accessibility-design"),
+    "narrative": ("narrative-designer", "narrative-design", "experience-pillars"),
+    "quest": ("quest-designer", "quest-design", "narrative-design"),
     "engine": ("engine-specialist", "engine-selection", "game-development-routing"),
     "2d": ("gameplay-programmer", "2d-gameplay", "game-feel"),
     "3d": ("gameplay-programmer", "3d-gameplay", "game-feel"),
@@ -22,6 +22,15 @@ ROUTES = {
     "context": ("context-architect", "context-engineering"),
     "knowledge": ("chief-knowledge-officer", "knowledge-management"),
     "scope": ("game-producer", "scope-prioritization"),
+    "core-loop": ("systems-designer", "core-loop-design", "game-feel"),
+    "progression": ("systems-designer", "progression-design", "balance-math"),
+    "level": ("level-designer", "level-design", "encounter-design"),
+    "emergent": ("systems-designer", "emergent-gameplay", "prototype-workflow"),
+    "economy": ("economy-designer", "economy-simulation", "progression-design"),
+    "accessibility": ("accessibility-specialist", "accessibility-design", "game-ux"),
+    "telemetry": ("telemetry-analyst", "game-telemetry", "playtesting"),
+    "player-psychology": ("player-psychology-specialist", "player-psychology", "playtesting"),
+    "ux-research": ("ux-researcher", "game-ux", "playtesting"),
 }
 def plan(task, domain, acceptance, material=False):
     if not task.strip() or not acceptance.strip():
