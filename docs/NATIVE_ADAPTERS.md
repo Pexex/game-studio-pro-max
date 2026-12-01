@@ -47,7 +47,7 @@ Native names use gspm- prefixes, e.g. gspm-gameplay-programmer. The planner stil
 
 Codex agents use name, description and developer_instructions. They inherit the session's sandbox and approval policy; instructions asking for read-only behavior do NOT create an isolated sandbox. Configure the parent host with appropriate approvals and least privilege. Claude agents default to Read, Grep and Glob and manually read selected skill files (no automatic skills preload). --enable-write explicitly adds Edit, Write and Bash to the implementation role allowlist and changes Codex role guidance; it does not alter parent settings. Bash is broad capability, not a filesystem boundary. Review agents remain read-only and can review supplied test evidence; independently rerun tests using a separately authorized environment. Do not use bypass permission modes.
 
-No MCP servers, paid providers, model overrides or background workers are enabled. The framework delegates intelligence to the native host. No direct model inference API, local model server or model API key is required or provided. Always inspect current host support before delegating; this is configuration generation, not proof of real subagent execution.
+No MCP servers are automatically enabled by the installer; no paid providers, model overrides or background workers are enabled. To configure the optional local read-only server manually, see [STUDIO_MCP.md](STUDIO_MCP.md). The framework delegates intelligence to the native host. No direct model inference API, local model server or model API key is required or provided. Always inspect current host support before delegating; this is configuration generation, not proof of real subagent execution.
 
 ## Official references (checked 2026-12-01)
 

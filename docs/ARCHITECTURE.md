@@ -7,3 +7,6 @@ Codex, Claude Code and cloud orchestration support are not identical; portable r
 
 ## Native-host inference boundary
 The human chooses Codex, Claude Code or a supported native environment such as Antigravity. The host alone owns model selection, inference, execution and account billing. The framework contains role contracts, skills, deterministic CLI, Markdown memory and optional local tool interfaces. It does not implement an inference client, direct model API calls, API key handling, model downloads or fallback to paid inference. MCP, if added, exposes deterministic tools, not a model provider. Antigravity workspace agent and skill generation is implemented using official native formats; live execution and permission behavior remain unverified.
+
+## Local MCP tool boundary
+The Studio MCP Hub exposes six read-only tools through local subprocess stdio. The server is bound to one explicitly configured project; task and checkpoint records use dedicated tools, ordinary project notes are scoped and hidden directories and symlinks excluded. The server does not make network requests, execute commands, alter task states or grant approval. It is a minimal legacy MCP implementation through revision 2025-11-25, not full 2026 protocol coverage. See [STUDIO_MCP.md](STUDIO_MCP.md).
