@@ -10,3 +10,6 @@ The human chooses Codex, Claude Code or a supported native environment such as A
 
 ## Local MCP tool boundary
 The Studio MCP Hub exposes six read-only tools through local subprocess stdio. The server is bound to one explicitly configured project; task and checkpoint records use dedicated tools, ordinary project notes are scoped and hidden directories and symlinks excluded. The server does not make network requests, execute commands, alter task states or grant approval. It is a minimal legacy MCP implementation through revision 2025-11-25, not full 2026 protocol coverage. See [STUDIO_MCP.md](STUDIO_MCP.md).
+
+## Advisory plugin registry
+The registry maps explicit capabilities to departments using the canonical role registry. Local tools are preferred; hosted and terms-dependent candidates are excluded by default. CLI diagnostics are non-launching except for an in-memory SQLite probe. The registry never activates tools or grants access and is not yet exposed by the MCP Hub. See [PLUGIN_REGISTRY.md](PLUGIN_REGISTRY.md).

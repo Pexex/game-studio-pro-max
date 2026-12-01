@@ -29,6 +29,8 @@
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
 - [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed
 - [ ] Live MCP discovery and invocation in Codex, Claude Code and Antigravity
-- [ ] Review optional, zero-cost MCP providers
+- [x] Advisory tool registry: eleven candidates, capability and role selection, local diagnostics
+- [x] Seven registry tests; 49 local regression tests passed
+- [ ] Audit and validate specific external tool/MCP adapters
 - [ ] Validate native Claude/Codex/Antigravity subagent support
 - [ ] CI and release after cost/safety review
