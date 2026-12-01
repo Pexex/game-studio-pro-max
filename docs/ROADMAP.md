@@ -8,7 +8,8 @@
 ## Milestone 1 — Working MVP
 - [x] Deterministic director routing (17 domains)
 - [x] Local Markdown task lifecycle and seven unit tests
-- [ ] Task discovery, dependencies, cancellation and recovery
+- [x] Local task queue, priorities, dependency gates and limited cancellation (implementation)
+- [ ] Execute scheduler tests and validate recovery/checkpoints
 - [ ] End-to-end test in a repository checkout
 - [ ] Native orchestration adapter and permission validation
 - [ ] Full local retrieval/index CLI and structured handoff validator

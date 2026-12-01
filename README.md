@@ -10,7 +10,7 @@ Organize especialistas com cargos definidos, skills reutilizáveis, memória per
 
 ## Estado atual
 
-MVP inicial: 41 contratos de agentes (não são agentes em execução), 28 skills e roteamento determinístico em 17 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento.
+MVP inicial: 41 contratos de agentes (não são agentes em execução), 28 skills e roteamento determinístico em 17 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento. A fila local ordena prioridades e bloqueia tarefas com dependências pendentes.
 
 ## Como funciona
 
@@ -31,10 +31,10 @@ cd game-studio-pro-max
 
 No Windows, use `py -3` no lugar de `python` se necessário. No Linux/macOS, use `python3` quando `python` não estiver disponível. Execute os comandos na raiz do repositório.
 
-Enquanto o PR #2 estiver em revisão, o roteador está na branch de desenvolvimento; para experimentar antes do merge:
+O roteador e o ciclo de tarefas já estão na main. Para experimentar o scheduler em desenvolvimento antes do merge do PR correspondente:
 
 ```bash
-git switch feat/studio-director-routing
+git switch feat/task-scheduler
 ```
 
 Verifique se o SQLite do Python suporta FTS5:
@@ -101,7 +101,7 @@ game-studio-pro-max/
 
 ## Documentação
 
-[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Fila de tarefas](docs/TASK_SCHEDULER.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuições e licença
 

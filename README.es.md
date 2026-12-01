@@ -10,7 +10,7 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 ## Estado actual
 
-MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo.
+MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes.
 
 ## Cómo funciona
 
@@ -31,10 +31,10 @@ cd game-studio-pro-max
 
 En Windows utiliza `py -3` en lugar de `python` si es necesario. En Linux/macOS utiliza `python3` si `python` no está disponible. Ejecuta los comandos desde la raíz del repositorio.
 
-Mientras se revisa el PR #2, el enrutador está en la rama de desarrollo; para probarlo antes de la integración:
+El enrutador y el ciclo de tareas ya están en main. Para probar el scheduler en desarrollo antes de integrar su PR:
 
 ```bash
-git switch feat/studio-director-routing
+git switch feat/task-scheduler
 ```
 
 Comprueba que la versión de SQLite de Python admite FTS5:
@@ -101,7 +101,7 @@ game-studio-pro-max/
 
 ## Documentación
 
-[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuciones y licencia
 

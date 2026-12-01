@@ -10,7 +10,7 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development.
+Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies.
 
 ## How it works
 
@@ -31,10 +31,10 @@ cd game-studio-pro-max
 
 On Windows use `py -3` instead of `python` if needed. On Linux/macOS use `python3` when `python` is unavailable. Run commands from the repository root.
 
-While PR #2 is under review, the router lives on the development branch; to try it before merging:
+Routing and task lifecycle are already on main. To try the scheduler development branch before its PR is merged:
 
 ```bash
-git switch feat/studio-director-routing
+git switch feat/task-scheduler
 ```
 
 Check that your Python SQLite build supports FTS5:
@@ -101,7 +101,7 @@ game-studio-pro-max/
 
 ## Documentation
 
-[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Task scheduler](docs/TASK_SCHEDULER.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
 
 ## Contributing and license
 
