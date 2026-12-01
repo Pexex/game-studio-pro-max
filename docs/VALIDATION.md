@@ -48,3 +48,14 @@ Linux, Python 3.13.5: the local regression directory ran 49 tests successfully, 
 ## Advanced game design expansion
 
 Structural review of the new registry and director route table: 41 role records, 40 skills, 26 routes and 14 specialized contracts. All role and skill paths referenced by the registry and route table resolved in the prospective Git tree. The 49 existing local regression tests passed again (task lifecycle, scheduler, checkpoints, search, context packs, MCP and plugin registry). Their source and test blob hashes are unchanged from the preceding validated commits. This run does not execute the changed director or assess the effectiveness of the new skills, native agent behavior or the installer against the full expanded tree. Full checkout and native integration remain pending.
+
+## Professional role specialization — 2026-12-01
+
+All 41 role contracts now have role-specific guidance. Structural validation against the prospective Git tree resolved every registry role, reporting-line ID, recommended skill and route skill. The 45 explicit routes cover all 40 roles other than the coordinating Studio Director.
+
+Python 3.13.5 / Linux: three separate local runs passed (49 prior regression tests, 11 installer fixture tests, 5 director tests), totaling 65 passed tests. The director suite used a metadata-only registry fixture mirroring published role IDs and departments plus placeholder Markdown files, because a complete GitHub checkout still fails DNS resolution. It exercised all 45 routes, verified distinct QA reviewer selection and checked coverage of all non-coordinator roles. The changed Python source and tests have Git blobs:
+
+- `tools/studio_director.py`: `e0a38ade104fdc0919e9bdf37ad85fb4c402425e`
+- `tests/test_studio_director.py`: `84117b1cb20aacc6544bc874b5e3d3db619d284a`
+
+The 13 previous regression source/test blobs and two installer blobs remain unchanged and matched their local hashes. Structural checks are not a behavioral evaluation of agent prompts. Full checkout, end-to-end installation with actual expanded contracts, real client execution, permissions and skill efficacy remain pending. No model inference was performed.
