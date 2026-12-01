@@ -1,6 +1,6 @@
 # Game mechanics and genre library
 
-24 engine-neutral mechanic patterns and 8 genre templates. Browse [mechanics](../vault/04-Patterns/Mechanics/INDEX.md) or [genres](../vault/08-Templates/Genres/INDEX.md). Machine-readable metadata: [catalog.json](../core/library/catalog.json). These are original proposals; no engine code, balance claims, model calls or paid services.
+73 engine-neutral mechanic patterns and 32 genre templates. Browse [mechanics](../vault/04-Patterns/Mechanics/INDEX.md) or [genres](../vault/08-Templates/Genres/INDEX.md). Machine-readable metadata: [catalog.json](../core/library/catalog.json). These are original proposals; no engine code, balance claims, model calls or paid services.
 
 ## Workflow
 
@@ -15,3 +15,7 @@ The installed profiles and routes are advisory; verify target engine, native cli
 Use [Mechanic.md](../vault/08-Templates/Mechanic.md) to contribute a new original pattern or document a project-specific variant. When copying a card to another vault, its repository-relative links may no longer resolve; keep the canonical source path or link, and copy only needed related patterns. Genre teams are starting suggestions: optional mechanic adoption can require adding a specialist. Use the listed director route to confirm ownership.
 
 For deterministic selection, dependency checks and GDD outline generation, see [Mechanics Composer](MECHANICS_COMPOSER.md).
+
+## Experience overlays
+
+16 [style references](../vault/08-Templates/Styles/INDEX.md) distinguish the desired experience from genre and mechanic. Combine them manually and resolve tradeoffs; the Composer does not automatically apply style overlays. The extended catalog contains 19 reference dependency edges and 34 pairwise review prompts (including the original built-in rules). New patterns remain specifications, not engine implementations.

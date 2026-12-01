@@ -1,6 +1,6 @@
 # Genre templates
 
-Choose or combine templates; do not preload them all. Every template is a proposal and requires explicit project adoption.
+Choose a suggested starting set; customize through the Composer. See [experience styles](../Styles/INDEX.md) for optional overlays.
 
 - [Cozy & Farming](cozy-farming.md)
 - [Narrative Adventure](narrative-adventure.md)
@@ -10,3 +10,27 @@ Choose or combine templates; do not preload them all. Every template is a propos
 - [Strategy & Management](strategy-management.md)
 - [Educational Game](educational-game.md)
 - [Game Jam](game-jam.md)
+- [Platformer](platformer.md)
+- [Metroidvania](metroidvania.md)
+- [Survival & Crafting](survival-crafting.md)
+- [Survival Horror](horror.md)
+- [Stealth](stealth.md)
+- [Turn-Based Tactics](turn-based-tactics.md)
+- [Real-Time Strategy](real-time-strategy.md)
+- [City Builder & Colony Sim](city-builder.md)
+- [Factory & Automation](factory-automation.md)
+- [Deckbuilder](deckbuilder.md)
+- [Collectible / Trading Card Game](collectible-card-game.md)
+- [Logic Puzzle](puzzle.md)
+- [Match-3 & Tile Puzzle](match-three.md)
+- [Rhythm & Music](rhythm.md)
+- [Racing & Driving](racing.md)
+- [Life & Social Simulation](life-simulation.md)
+- [Detective & Mystery](detective-adventure.md)
+- [Visual Novel](visual-novel.md)
+- [Cooperative Action](cooperative-action.md)
+- [Arena Shooter](arena-shooter.md)
+- [Exploration Adventure](exploration-adventure.md)
+- [Tower Defense](tower-defense.md)
+- [Fighting Game](fighting-game.md)
+- [Sandbox & Creative Building](sandbox-building.md)

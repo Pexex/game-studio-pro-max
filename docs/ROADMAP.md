@@ -30,7 +30,8 @@
 - [x] 45 explicit routes covering 40 task owners; five director fixture tests passed
 - [x] Eight genre templates and 24 reusable mechanic patterns with explicit routes, tests and suggested teams
 - [x] Mechanics Composer: explicit selection, reference dependency closure, review prompts and GDD outline; eight fixture tests
-- [ ] Full end-to-end design pilot, real mechanic implementations and playtest evidence
+- [x] Expanded library: 73 mechanics, 32 genre templates, 16 experience styles; catalog-defined composition rules
+- [ ] Mechanics Simulation Lab and full end-to-end design pilot, real mechanic implementations and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
 - [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed

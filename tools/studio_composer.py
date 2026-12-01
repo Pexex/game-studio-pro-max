@@ -40,10 +40,17 @@ def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependenci
     requested -= set(exclude)
     if not requested or not requested <= mechanics.keys():
         raise ValueError('Select at least one known mechanic')
+    rules = catalog.get('composition_rules', {})
+    dependencies = dict(DEPENDENCIES)
+    for item, required in rules.get('dependencies', {}).items():
+        if item in dependencies or not isinstance(required, list) or len(set(required)) != len(required):
+            raise ValueError('Invalid or duplicate dependency rule')
+        dependencies[item] = tuple(required)
+    tensions = (*TENSIONS, *rules.get('tensions', []))
     active = set(requested)
     excluded = set(exclude)
     # Validate the whole reference graph before computing closure.
-    for item, deps in DEPENDENCIES.items():
+    for item, deps in dependencies.items():
         if item not in mechanics or any(d not in mechanics for d in deps):
             raise ValueError('Dependency rule references unknown mechanic')
     visiting, visited, order = set(), set(), []
@@ -54,7 +61,7 @@ def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependenci
         if item in visited:
             return
         visiting.add(item)
-        for dep in sorted(DEPENDENCIES.get(item, ())):
+        for dep in sorted(dependencies.get(item, ())):
             visit(dep)
         visiting.remove(item)
         visited.add(item)
@@ -65,10 +72,10 @@ def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependenci
     if add_dependencies:
         for item in reversed(order):
             if item in active:
-                active.update(d for d in DEPENDENCIES.get(item, ()) if d not in excluded)
+                active.update(d for d in dependencies.get(item, ()) if d not in excluded)
     missing = [{'mechanic': item, 'requires': dep, 'excluded': dep in excluded}
-               for item in sorted(active) for dep in DEPENDENCIES.get(item, ()) if dep not in active]
-    warnings = [{'mechanics': [a, b], 'review': note} for a, b, note in TENSIONS if {a, b} <= active]
+               for item in sorted(active) for dep in dependencies.get(item, ()) if dep not in active]
+    warnings = [{'mechanics': [a, b], 'review': note} for a, b, note in tensions if {a, b} <= active]
     tasks, skills, roles = [], set(), {'studio-director', 'qa-engineer'}
     for item in order:
         if item not in active:
@@ -76,7 +83,7 @@ def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependenci
         m = mechanics[item]
         owner, *route_skills = routes[m['route']]
         tasks.append({'id': item, 'title': m['title'], 'route': m['route'], 'owner': owner,
-                      'pattern': m['path'], 'requires': list(DEPENDENCIES.get(item, ()))})
+                      'pattern': m['path'], 'requires': list(dependencies.get(item, ()))})
         roles.add(owner)
         skills.update([m['skill'], *route_skills])
     return {'schema_version': 1, 'status': 'proposal', 'authorization': 'none',
