@@ -40,3 +40,7 @@ Review the corresponding pattern card, copy the selected component and its contr
 The headless script contains 27 explicit check statements covering component behavior and an integrated round. The integrated round uses illustrative values. These checks are written, **not passed**, until executed. No automatic CI workflow or engine installation is enabled.
 
 The 29 existing Python simulation tests were rerun successfully in a local directory containing the six verified Python source/test files. They do not execute GDScript; all 27 written engine checks are still pending.
+
+## Platformer and Inventory extension
+
+See [Platformer & Inventory Kit](GODOT_PLATFORMER_INVENTORY.md) for four additional candidate components, two demo scenes and 25 new headless check statements. The catalog now contains nine candidate implementations. No Godot tests have been executed.

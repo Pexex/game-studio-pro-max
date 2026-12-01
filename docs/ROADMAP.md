@@ -44,7 +44,8 @@
 - [x] 29 simulation tests passed (18 regression, 11 new); two example CLIs executed
 - [ ] Equal-time combat comparisons, dynamic encounters, drag/spin and three-dimensional sports physics, multi-variable experiments
 - [x] First Godot implementation candidate pack: five components, integrated training demo and headless test script
-- [ ] Run Godot headless checks and scene smoke; validate inputs and rendering in the editor
+- [x] Platformer and Inventory candidates: four components, two scenes, 25 additional written checks
+- [ ] Run all Godot headless checks and scene smoke; validate inputs and rendering in the editor
 - [ ] Full end-to-end design pilot and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses

@@ -45,6 +45,42 @@
       "demo": "examples/godot/mechanics-lab/demo/training.tscn",
       "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
       "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "movement",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/platform_controller.gd",
+      "demo": "examples/godot/mechanics-lab/demo/platformer.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "jump-platforming",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/jump_window.gd",
+      "demo": "examples/godot/mechanics-lab/demo/platformer.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "inventory",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/inventory.gd",
+      "demo": "examples/godot/mechanics-lab/demo/inventory_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "crafting",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/recipe.gd",
+      "demo": "examples/godot/mechanics-lab/demo/inventory_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
+      "status": "candidate-unexecuted"
     }
   ]
 }
