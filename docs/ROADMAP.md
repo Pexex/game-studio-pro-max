@@ -32,7 +32,10 @@
 - [x] Mechanics Composer: explicit selection, reference dependency closure, review prompts and GDD outline; eight fixture tests
 - [x] Expanded library: 73 mechanics, 32 genre templates, 16 experience styles; catalog-defined composition rules
 - [x] 13 Composer tests passed (eight regression and five catalog-rule tests)
-- [ ] Search/filter for expanded library, combined genre presets and explicit style overlays
+- [x] Game Design Atlas: metadata search, genre/category filters and pagination
+- [x] Hybrid Composer: multi-genre union, selection provenance, style principles and five style review prompts
+- [x] 23 Atlas/Composer/Hybrid fixture tests (13 regression, 10 new)
+- [ ] Expose library queries through local MCP after scoped validation
 - [ ] Mechanics Simulation Lab and full end-to-end design pilot, real mechanic implementations and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses

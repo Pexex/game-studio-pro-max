@@ -18,4 +18,6 @@ For deterministic selection, dependency checks and GDD outline generation, see [
 
 ## Experience overlays
 
-16 [style references](../vault/08-Templates/Styles/INDEX.md) distinguish the desired experience from genre and mechanic. Combine them manually and resolve tradeoffs; the Composer does not automatically apply style overlays. The extended catalog contains 19 reference dependency edges and 34 pairwise review prompts (including the original built-in rules). New patterns remain specifications, not engine implementations.
+16 [style references](../vault/08-Templates/Styles/INDEX.md) distinguish the desired experience from genre and mechanic. Select multiple genres and style references through the Composer's repeatable options. Styles add review principles and gates; they do not automatically change game rules. The extended catalog contains 19 reference dependency edges and 34 pairwise review prompts (including the original built-in rules). New patterns remain specifications, not engine implementations.
+
+Use [Game Design Atlas](GAME_DESIGN_ATLAS.md) for compact, paginated catalog queries before selecting full cards.

@@ -13,7 +13,7 @@ python -m tools.studio_composer --mechanic crafting --add-dependencies
 python -m tools.studio_composer --genre cozy-farming --mechanic quest-state --mechanic save-checkpoint --exclude shop --format markdown
 ```
 
-Repeat --mechanic or --exclude for individual IDs. A genre includes its suggested mechanic set; explicit exclusions remove suggestions. An explicit mechanic and exclusion for the same ID are rejected. Without --add-dependencies, missing dependencies are reported rather than silently added. With it, the tool adds reference prerequisites transitively but respects explicit exclusions. All output is a proposal and has authorization none.
+Repeat --mechanic or --exclude for individual IDs. Repeat --genre to combine suggested mechanic sets; explicit exclusions remove suggestions from the union. Repeat --style to attach experience principles and review gates without automatically changing the selected mechanics. An explicit mechanic and exclusion for the same ID are rejected. Without --add-dependencies, missing dependencies are reported rather than silently added. With it, the tool adds reference prerequisites transitively but respects explicit exclusions. All output is a proposal and has authorization none.
 
 ## Reference rules
 
@@ -35,6 +35,20 @@ Eight fixture tests cover missing dependencies, explicit expansion, exclusions, 
 
 ## Extended catalog rules
 
-The catalog now provides additional dependency and interaction rules under composition_rules. They extend the built-in defaults without replacing them. The full library contains 19 reference dependency edges and 34 pairwise prompts; these are not exhaustive compatibility proofs. Example: `python -m tools.studio_composer --genre deckbuilder --add-dependencies --format markdown`. Experience-style cards are advisory references, not a Composer CLI option.
+The catalog now provides additional dependency and interaction rules under composition_rules. They extend the built-in defaults without replacing them. The full library contains 19 reference dependency edges and 34 pairwise prompts; these are not exhaustive compatibility proofs. Example: `python -m tools.studio_composer --genre deckbuilder --add-dependencies --format markdown`. Experience-style cards are advisory references available through the repeatable --style option.
 
 Five additional catalog-rule unit tests are available in `tests/test_studio_composer_catalog.py`; run all Composer tests with `python -m unittest discover -s tests -p 'test_studio_composer*.py' -v`. All 13 fixture tests passed in the expanded-library stage. Catalog reference checks and all 32 genre dependency closures were checked separately; see [VALIDATION.md](VALIDATION.md).
+
+## Hybrid composition
+
+```bash
+python -m tools.studio_composer --genre cozy-farming --genre narrative-adventure --style cozy --style story-driven --add-dependencies --format markdown
+python -m tools.studio_composer --genre roguelike --genre deckbuilder --style procedural --add-dependencies --format markdown
+python -m tools.studio_composer --genre sports-simulator --style simulation --style arcade --format markdown
+```
+
+Genre sets are combined and deduplicated; additional explicit mechanics, exclusions and reference dependencies follow the existing rules. The JSON retains the first genre in genre for compatibility and reports the sorted unique genres plus suggested_by for each selected mechanic (explicit, preset IDs, or reference-dependency for automatically added prerequisites). Markdown lists genre references, style principles, review gates and style tensions. The composer does not treat any style as permission or an automatic gameplay rule.
+
+Five conditional style review prompts cover cozy/hardcore, arcade/simulation, minimalist/sandbox, competitive/procedural and story-driven/procedural. They request a human design decision rather than marking the combination forbidden. A style alone cannot generate a mechanic set. No scope or feasibility guarantee follows from a valid dependency graph. Use the [Atlas](GAME_DESIGN_ATLAS.md) to find IDs.
+
+Five hybrid fixture tests and the 13 earlier Composer tests passed together; the Atlas adds five tests. See [VALIDATION.md](VALIDATION.md).

@@ -81,3 +81,18 @@ Executed 13 Composer unit tests locally: the eight existing tests and five new f
 - `tests/test_studio_composer_catalog.py`: `22dcadf9c568b31f017910013252a83182b7eda1`
 
 Other prior suites were not rerun in this phase. The tests exercise fixture catalogs, not actual game behavior or real engine integrations. Styles are advisory documents rather than executable Composer overlays. No model calls occurred.
+
+## Game Design Atlas and Hybrid Composer — 2026-12-01
+
+Python 3.13, Linux, local fixture directory: `python -m unittest discover -s tests -v` ran 23 tests, all passed in this directory (13 existing Composer tests, five Atlas tests and five Hybrid tests). Six Python blobs matched the published Git tree:
+
+- tools/studio_composer.py: 3f6ef7683a2b4d13bbfa5e86042900aac4d72228
+- tools/studio_atlas.py: 7555a9843183482a724e04b0bb7b707db04092eb
+- tests/test_studio_atlas.py: fbc200510d118553eb30c75aeee3234611b96b40
+- tests/test_studio_hybrid.py: afb29ac550d323e3c123298eb1a888526f9bc82a
+- tests/test_studio_composer.py: ab76cc0464ed1397dae5bb3c713e39bda474f0a8
+- tests/test_studio_composer_catalog.py: 22dcadf9c568b31f017910013252a83182b7eda1
+
+Separately inspected the published catalog: 73 mechanics, 32 genres, 16 styles; all five style prompt pairs refer to existing style IDs. Independent catalog-level union and dependency closure examples: cozy-farming + narrative-adventure: 11 selected, 12 after closure; roguelike + deckbuilder: 11 selected and 11 after closure; sports-simulator + racing: eight selected and eight after closure. These were structural computations against actual catalog metadata, not execution of the Python CLI on a full checkout.
+
+GitHub DNS resolution still prevents local cloning. The broader 65 tests were not rerun in this phase. No native agent, game-engine, actual playtest, MCP Atlas integration or real token-savings benchmark was executed. No model inference occurred.
