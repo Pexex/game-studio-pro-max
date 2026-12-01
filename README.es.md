@@ -10,7 +10,7 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 ## Estado actual
 
-MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. La orquestación nativa de subagentes, la integración MCP y la persistencia automática de tareas siguen en desarrollo.
+MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo.
 
 ## Cómo funciona
 
@@ -101,7 +101,7 @@ game-studio-pro-max/
 
 ## Documentación
 
-[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuciones y licencia
 

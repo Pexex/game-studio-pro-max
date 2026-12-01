@@ -10,7 +10,7 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. Native subagent orchestration, MCP integration and automatic task persistence remain under development.
+Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development.
 
 ## How it works
 
@@ -101,7 +101,7 @@ game-studio-pro-max/
 
 ## Documentation
 
-[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
 
 ## Contributing and license
 
