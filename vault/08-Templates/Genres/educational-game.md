@@ -32,6 +32,8 @@ python -m tools.studio_install install --host codex --target ../my-game --profil
 - [progression](../../04-Patterns/Mechanics/progression.md)
 - [quest-state](../../04-Patterns/Mechanics/quest-state.md)
 
+Optional mechanic adoption may require additional roles not in the initial team: `quest-designer`. Add only needed roles via --role and inspect the installation first.
+
 ## Suggested skills and domains
 - [core-loop-design](../../../.agents/skills/core-loop-design/SKILL.md)
 - [game-feel](../../../.agents/skills/game-feel/SKILL.md)

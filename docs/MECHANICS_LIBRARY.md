@@ -11,3 +11,5 @@
 5. Record observed evidence and approved variants in the private vault. Keep project-specific changes separate from generic reference patterns.
 
 The installed profiles and routes are advisory; verify target engine, native client and actual test behavior. Future engine-specific examples may be developed after a pilot proves the patterns useful.
+
+Use [Mechanic.md](../vault/08-Templates/Mechanic.md) to contribute a new original pattern or document a project-specific variant. When copying a card to another vault, its repository-relative links may no longer resolve; keep the canonical source path or link, and copy only needed related patterns. Genre teams are starting suggestions: optional mechanic adoption can require adding a specialist. Use the listed director route to confirm ownership.

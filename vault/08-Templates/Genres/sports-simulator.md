@@ -34,6 +34,8 @@ python -m tools.studio_install install --host codex --target ../my-game --profil
 - [objective-score](../../04-Patterns/Mechanics/objective-score.md)
 - [tutorial-feedback](../../04-Patterns/Mechanics/tutorial-feedback.md)
 
+Optional mechanic adoption may require additional roles not in the initial team: `ui-ux-designer`. Add only needed roles via --role and inspect the installation first.
+
 ## Suggested skills and domains
 - [3d-gameplay](../../../.agents/skills/3d-gameplay/SKILL.md)
 - [game-feel](../../../.agents/skills/game-feel/SKILL.md)

@@ -34,6 +34,8 @@ python -m tools.studio_install install --host codex --target ../my-game --profil
 - [progression](../../04-Patterns/Mechanics/progression.md)
 - [save-checkpoint](../../04-Patterns/Mechanics/save-checkpoint.md)
 
+Optional mechanic adoption may require additional roles not in the initial team: `technical-director`. Add only needed roles via --role and inspect the installation first.
+
 ## Suggested skills and domains
 - [level-design](../../../.agents/skills/level-design/SKILL.md)
 - [encounter-design](../../../.agents/skills/encounter-design/SKILL.md)

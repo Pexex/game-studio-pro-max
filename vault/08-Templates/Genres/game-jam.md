@@ -29,6 +29,8 @@ python -m tools.studio_install install --host codex --target ../my-game --profil
 - [objective-score](../../04-Patterns/Mechanics/objective-score.md)
 - [tutorial-feedback](../../04-Patterns/Mechanics/tutorial-feedback.md)
 
+Optional mechanic adoption may require additional roles not in the initial team: `ui-ux-designer`. Add only needed roles via --role and inspect the installation first.
+
 ## Suggested skills and domains
 - [scope-prioritization](../../../.agents/skills/scope-prioritization/SKILL.md)
 - [core-loop-design](../../../.agents/skills/core-loop-design/SKILL.md)

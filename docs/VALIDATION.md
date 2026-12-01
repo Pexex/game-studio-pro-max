@@ -59,3 +59,9 @@ Python 3.13.5 / Linux: three separate local runs passed (49 prior regression tes
 - `tests/test_studio_director.py`: `84117b1cb20aacc6544bc874b5e3d3db619d284a`
 
 The 13 previous regression source/test blobs and two installer blobs remain unchanged and matched their local hashes. Structural checks are not a behavioral evaluation of agent prompts. Full checkout, end-to-end installation with actual expanded contracts, real client execution, permissions and skill efficacy remain pending. No model inference was performed.
+
+## Mechanics library and genre templates — 2026-12-01
+
+Published 24 engine-neutral Markdown mechanic cards, eight genre templates, indexes, a reusable contribution template and JSON catalog. Structural checks verified 24 unique mechanics and eight genre entries, paths, all referenced route IDs, roles and skills, and optional mechanic references. Related mechanic references were checked at generation. Starting teams and optional mechanic ownership were reviewed; templates explicitly flag additional specialists when needed. No engine implementation or playtest evidence is claimed.
+
+Re-executed 49 infrastructure regression tests, 11 installer tests and five director tests in the existing three local test directories: all 65 passed. All 17 local source/test Git blobs matched the published tree. Director tests still use metadata/placeholder fixtures, not a complete checkout. No new Python runtime modules were introduced. No real native clients, game engine tests or full repository checkout were executed.

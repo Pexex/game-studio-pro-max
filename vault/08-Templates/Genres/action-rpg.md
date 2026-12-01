@@ -37,6 +37,8 @@ python -m tools.studio_install install --host codex --target ../my-game --profil
 - [loot-table](../../04-Patterns/Mechanics/loot-table.md)
 - [progression](../../04-Patterns/Mechanics/progression.md)
 
+The initial team includes the routing owners of the suggested mechanics. Do not invoke them unless needed.
+
 ## Suggested skills and domains
 - [combat-design](../../../.agents/skills/combat-design/SKILL.md)
 - [encounter-design](../../../.agents/skills/encounter-design/SKILL.md)

@@ -35,6 +35,8 @@ python -m tools.studio_install install --host codex --target ../my-game --profil
 - [objective-score](../../04-Patterns/Mechanics/objective-score.md)
 - [save-checkpoint](../../04-Patterns/Mechanics/save-checkpoint.md)
 
+The initial team includes the routing owners of the suggested mechanics. Do not invoke them unless needed.
+
 ## Suggested skills and domains
 - [economy-simulation](../../../.agents/skills/economy-simulation/SKILL.md)
 - [progression-design](../../../.agents/skills/progression-design/SKILL.md)

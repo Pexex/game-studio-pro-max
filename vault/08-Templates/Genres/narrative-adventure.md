@@ -34,6 +34,8 @@ python -m tools.studio_install install --host codex --target ../my-game --profil
 - [save-checkpoint](../../04-Patterns/Mechanics/save-checkpoint.md)
 - [tutorial-feedback](../../04-Patterns/Mechanics/tutorial-feedback.md)
 
+Optional mechanic adoption may require additional roles not in the initial team: `technical-director`. Add only needed roles via --role and inspect the installation first.
+
 ## Suggested skills and domains
 - [narrative-design](../../../.agents/skills/narrative-design/SKILL.md)
 - [experience-pillars](../../../.agents/skills/experience-pillars/SKILL.md)
