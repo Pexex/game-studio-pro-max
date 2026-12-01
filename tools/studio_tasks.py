@@ -62,6 +62,49 @@ def write(path, record):
             os.unlink(name)
 
 
+def scheduling(plan):
+    """Defaults keep older task records compatible."""
+    priority = plan.get("priority", 50)
+    dependencies = plan.get("depends_on", [])
+    if type(priority) is not int or not 0 <= priority <= 100:
+        raise ValueError("Priority must be an integer between 0 and 100")
+    if not isinstance(dependencies, list) or any(
+        not isinstance(d, str) or not re.fullmatch(r"TASK-[0-9a-f]{32}", d)
+        for d in dependencies
+    ) or len(dependencies) != len(set(dependencies)):
+        raise ValueError("Dependencies must be unique task IDs")
+    return priority, dependencies
+
+
+def blockers(vault, project, record):
+    _, dependencies = scheduling(record["plan"])
+    blocked = []
+    for dep in dependencies:
+        try:
+            status = read(task_path(vault, project, dep))["status"]
+        except FileNotFoundError:
+            status = "missing"
+        if status != "done":
+            blocked.append({"id": dep, "status": status})
+    return blocked
+
+
+def queue(vault, project):
+    """Read project tasks without modifying or dispatching them."""
+    directory = task_path(vault, project, "TASK-" + "0" * 32).parent
+    rows = []
+    for path in sorted(directory.glob("TASK-*.md")):
+        record = read(task_path(vault, project, path.stem))
+        priority, dependencies = scheduling(record["plan"])
+        blocked = blockers(vault, project, record)
+        rows.append({"id": record["id"], "task": record["plan"]["task"],
+                     "owner": record["plan"]["owner"], "status": record["status"],
+                     "priority": priority, "depends_on": dependencies,
+                     "blockers": blocked,
+                     "ready": record["status"] == "approved" and not blocked})
+    return sorted(rows, key=lambda row: (-row["priority"], row["id"]))
+
+
 def create(vault, project, plan):
     if plan.get("status") != "proposed" or plan.get("cost_policy") != "free-only" or plan.get("approval_required") is not True:
         raise ValueError("Expected a free-only proposed plan requiring approval")
@@ -73,6 +116,11 @@ def create(vault, project, plan):
             raise ValueError("Invalid role")
     if "reviewer" not in plan or plan["owner"] in ("executive-producer", plan["reviewer"]) or plan["reviewer"] == "executive-producer":
         raise ValueError("Invalid reviewer or owner")
+    priority, dependencies = scheduling(plan)
+    for dep in dependencies:
+        if read(task_path(vault, project, dep))["status"] == "cancelled":
+            raise ValueError("Cannot depend on a cancelled task")
+    plan = {**plan, "priority": priority, "depends_on": dependencies}
     task_id = "TASK-" + uuid.uuid4().hex
     path = task_path(vault, project, task_id)
     record = {"schema_version": 1, "id": task_id, "project": project, "status": "proposed",
@@ -99,9 +147,16 @@ def transition(vault, project, task_id, action, actor, note):
             "reject": ("submitted", "in_progress", reviewer),
             "close": ("reviewed" if reviewer else "submitted", "done", "executive-producer"),
         }
-        before, after, required_actor = rules[action]
+        if action == "cancel":
+            if actor != "executive-producer" or record["status"] not in ("proposed", "approved"):
+                raise ValueError("Only the producer can cancel a proposed or approved task")
+            before, after, required_actor = record["status"], "cancelled", "executive-producer"
+        else:
+            before, after, required_actor = rules[action]
         if required_actor is None or actor != required_actor or record["status"] != before:
             raise ValueError("Invalid transition, actor or current status")
+        if action == "start" and blockers(vault, project, record):
+            raise ValueError("Task has unfinished dependencies")
         record["events"].append({"at": now(), "action": action, "actor": actor, "note": note})
         record["status"] = after
         write(path, record)
@@ -117,9 +172,13 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     new = sub.add_parser("create")
     new.add_argument("--plan", required=True, help="UTF-8 JSON file from studio_director.py")
+    new.add_argument("--priority", type=int)
+    new.add_argument("--depends-on", action="append")
+    listing = sub.add_parser("queue")
+    listing.add_argument("--ready", action="store_true")
     show = sub.add_parser("show")
     show.add_argument("id")
-    for action in ("approve", "start", "submit", "accept", "reject", "close"):
+    for action in ("approve", "start", "submit", "accept", "reject", "close", "cancel"):
         cmd = sub.add_parser(action)
         cmd.add_argument("id")
         cmd.add_argument("--actor", required=True)
@@ -127,7 +186,16 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "create":
-            record = create(args.vault, args.project, json.loads(Path(args.plan).read_text(encoding="utf-8-sig")))
+            plan = json.loads(Path(args.plan).read_text(encoding="utf-8-sig"))
+            if args.priority is not None:
+                plan["priority"] = args.priority
+            if args.depends_on is not None:
+                plan["depends_on"] = args.depends_on
+            record = create(args.vault, args.project, plan)
+        elif args.command == "queue":
+            record = queue(args.vault, args.project)
+            if args.ready:
+                record = [row for row in record if row["ready"]]
         elif args.command == "show":
             record = read(task_path(args.vault, args.project, args.id))
         else:
