@@ -100,3 +100,13 @@ GitHub DNS resolution still prevents local cloning. The broader 65 tests were no
 ## Anti-patterns and Simulation Lab — 2026-12-01
 
 Eight simulation unit tests passed in an isolated Linux Python directory; tested Git blobs: `tools/studio_simulate.py` e5256bafc18700912d46ee5604021843e6e39715, `tests/test_studio_simulate.py` 78f75be62fac37bbd009db8b7af0d81a7534ad78. Executed combat CLI against example values (100 HP, 30 damage, 5 flat armor, 500 ms interval), producing 25 damage, four hits and 1,500 ms. Unit tests cover zero damage, first-hit timing, bounded stamina, resource conservation, rejected actions, skipped expenses, invalid inputs and deterministic output. Sixteen anti-pattern cards' mechanic IDs were checked against the real published catalog. No automatic diagnosis, Atlas integration or game-engine simulation; no prior suites rerun in this phase. Full repository/native clients and real playtests remain unverified.
+
+## Advanced Simulation Lab
+
+Linux, Python 3.13.5: 18 tests passed in the local simulation directory using python -m unittest discover -s tests -v (eight previous tests plus ten new). Local source/test Git blob hashes verified against published files:
+- tools/studio_simulate.py: e5256bafc18700912d46ee5604021843e6e39715
+- tests/test_studio_simulate.py: 78f75be62fac37bbd009db8b7af0d81a7534ad78
+- tools/studio_experiments.py: bd2968fa4064e1b950318ee6920699a7b048a8c2
+- tests/test_studio_experiments.py: 687d170b15778b304e05f693292ec74f10db26d8
+
+Executed loot CLI sweep with 1,000 sessions, 20 draws each, 5% base target chance, seed 42 and pity values 0, 10 and 20: observed success 65.4%, 100% and 100%; target drops 1006, 2258 and 1352. Mathematical success probabilities: 64.1514%, 100%, 100%. The model is not player evidence. Other suites, full checkout and native clients were not executed in this stage. No inference calls.

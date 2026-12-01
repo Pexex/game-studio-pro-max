@@ -38,7 +38,9 @@
 - [ ] Expose library queries through local MCP after scoped validation
 - [x] Sixteen original design anti-pattern review cards and metadata index
 - [x] Simulation Lab MVP: combat, stamina and resource-ledger models; eight unit tests
-- [ ] Seeded loot, progression, cooldowns and sports physics simulations
+- [x] Seeded weighted loot/hard pity, cumulative progression, cooldown models and one-variable sensitivity sweeps
+- [x] 18 Simulation Lab tests passed (8 regression, 10 new); CLI loot example reproduced
+- [ ] Sports physics, advanced combat and multi-variable experiments
 - [ ] Full end-to-end design pilot, real mechanic implementations and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
