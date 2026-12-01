@@ -69,3 +69,15 @@ Re-executed 49 infrastructure regression tests, 11 installer tests and five dire
 ## Mechanics Composer validation — 2026-12-01
 
 Eight new unit tests passed in an isolated local directory (`python -m unittest discover -s tests -v`). The published blobs match the tested files: `tools/studio_composer.py` `9ec920c9378d56d786b1448c60226517a133aca1`; `tests/test_studio_composer.py` `ab76cc0464ed1397dae5bb3c713e39bda474f0a8`. Tests use a small fixture catalog and mocked dependency rules for cycle/transitive checks. Separately checked all four dependency edges, ten pairwise rules and all 24 catalog route references against the actual published catalog and route table. Previous 65 tests were not rerun during this stage. Full checkout CLI, native clients, engine implementations, balance and playtest efficacy remain unverified. No model calls occurred.
+
+## Expanded game design library — 2026-12-01
+
+Published 49 additional mechanic patterns (73 total), 24 additional genre presets (32 total) and 16 independent experience-style references. The catalog extends the original Composer rules to 19 reference dependency edges and 34 pairwise review prompts. Structural checks on the proposed Git tree verified unique mechanic/genre IDs, pattern paths, related pattern references for new cards, role and skill references, rule IDs and an acyclic dependency graph. A separate catalog-only closure check covered all 32 genre presets. This is not runtime validation of the full catalog.
+
+Executed 13 Composer unit tests locally: the eight existing tests and five new fixture tests of catalog-provided rules, including dependency expansion, explicit exclusion, duplicate and unknown dependency refusal, and cycles across rule sources. All 13 passed. The three tested Git blobs match the published files:
+
+- `tools/studio_composer.py`: `05127fae0c63275074073b0fd0abb64c003d8eb4`
+- `tests/test_studio_composer.py`: `ab76cc0464ed1397dae5bb3c713e39bda474f0a8`
+- `tests/test_studio_composer_catalog.py`: `22dcadf9c568b31f017910013252a83182b7eda1`
+
+Other prior suites were not rerun in this phase. The tests exercise fixture catalogs, not actual game behavior or real engine integrations. Styles are advisory documents rather than executable Composer overlays. No model calls occurred.

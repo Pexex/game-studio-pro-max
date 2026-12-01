@@ -31,6 +31,8 @@
 - [x] Eight genre templates and 24 reusable mechanic patterns with explicit routes, tests and suggested teams
 - [x] Mechanics Composer: explicit selection, reference dependency closure, review prompts and GDD outline; eight fixture tests
 - [x] Expanded library: 73 mechanics, 32 genre templates, 16 experience styles; catalog-defined composition rules
+- [x] 13 Composer tests passed (eight regression and five catalog-rule tests)
+- [ ] Search/filter for expanded library, combined genre presets and explicit style overlays
 - [ ] Mechanics Simulation Lab and full end-to-end design pilot, real mechanic implementations and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses

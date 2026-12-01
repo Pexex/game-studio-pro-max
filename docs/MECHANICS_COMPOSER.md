@@ -36,3 +36,5 @@ Eight fixture tests cover missing dependencies, explicit expansion, exclusions, 
 ## Extended catalog rules
 
 The catalog now provides additional dependency and interaction rules under composition_rules. They extend the built-in defaults without replacing them. The full library contains 19 reference dependency edges and 34 pairwise prompts; these are not exhaustive compatibility proofs. Example: `python -m tools.studio_composer --genre deckbuilder --add-dependencies --format markdown`. Experience-style cards are advisory references, not a Composer CLI option.
+
+Five additional catalog-rule unit tests are available in `tests/test_studio_composer_catalog.py`; run all Composer tests with `python -m unittest discover -s tests -p 'test_studio_composer*.py' -v`. All 13 fixture tests passed in the expanded-library stage. Catalog reference checks and all 32 genre dependency closures were checked separately; see [VALIDATION.md](VALIDATION.md).
