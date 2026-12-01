@@ -16,7 +16,8 @@
 - [x] Project-scoped Codex and Claude Code definition generator and selective installer
 - [x] Seven installer fixture tests; published blobs match tested files
 - [ ] Native client execution, actual permission and orchestration validation
-- [ ] Optional Ollama local inference adapter
+- [x] Optional Ollama local advisory adapter; nine mocked-transport tests passed
+- [ ] Live local inference smoke test, hardware sizing and model quality evaluation
 - [ ] Full local retrieval/index CLI and structured handoff validator
 - [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
 - [x] Synthetic character-volume benchmark and eight new unit tests
