@@ -13,7 +13,10 @@
 - [x] Local session checkpoints, freshness checks and 7/7 checkpoint tests
 - [ ] Lock recovery and full repository integration tests
 - [ ] End-to-end test in a repository checkout
-- [ ] Native orchestration adapter and permission validation
+- [x] Project-scoped Codex and Claude Code definition generator and selective installer
+- [x] Seven installer fixture tests; published blobs match tested files
+- [ ] Native client execution, actual permission and orchestration validation
+- [ ] Optional Ollama local inference adapter
 - [ ] Full local retrieval/index CLI and structured handoff validator
 - [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
 - [x] Synthetic character-volume benchmark and eight new unit tests

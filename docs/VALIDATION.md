@@ -20,3 +20,12 @@ Results: task lifecycle 7/7, scheduler 8/8, checkpoint 7/7, context search 4/4, 
 Synthetic benchmark: 114795 baseline context characters, 8835 selected context characters, 92.30% reduction and 5/5 preselected markers present. This is a controlled manually curated fixture, not a real-world model or cost evaluation.
 
 Reproduce with `python -m unittest discover -s tests -v` and `python -m tools.benchmark_context` from a complete checkout.
+
+## Native installer validation
+
+Seven new fixture-based tests passed on Linux / Python 3.13.5 (`python -m unittest discover -s tests -v`, isolated installer test directory). Git blob hashes of local files match published files:
+
+- `tools/studio_install.py`: `740013a77c08eaf80be9c860eadc88c4ae02ceba`
+- `tests/test_studio_install.py`: `5c9c5b38787b5e4cce306e31564b5d7bb67d7670`
+
+The seven tests cover TOML parsing, selected skill copying, dry-run, idempotence, conflict protection, opt-in write guidance/tools, QA advisory defaults, invalid roles, symlink checks and conservative executable detection. Existing tests were not rerun in this phase. No Codex, Claude or Ollama executable is installed in the local test environment. Native execution, Windows/macOS and full checkout integration remain unverified. Configuration format was checked against current official docs; no actual model call occurred.
