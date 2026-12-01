@@ -25,18 +25,39 @@ TENSIONS = (
 )
 
 
-def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependencies=False):
+STYLE_TENSIONS = (
+    ('cozy', 'hardcore', 'Decide which situations have low pressure and which demand mastery; specify recovery.'),
+    ('arcade', 'simulation', 'Choose which real-world constraints to preserve and which to simplify for responsiveness.'),
+    ('minimalist', 'sandbox', 'Bound the tool set and distinguish emergent depth from interface complexity.'),
+    ('competitive', 'procedural', 'Define fair generation, information symmetry and reproducible seeds.'),
+    ('story-driven', 'procedural', 'Preserve narrative continuity and required story beats across generated content.'),
+)
+
+
+def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependencies=False,
+            *, extra_genres=(), styles=()):
     mechanics = {m['id']: m for m in catalog['mechanics']}
     genres = {g['id']: g for g in catalog['genres']}
     if len(mechanics) != len(catalog['mechanics']) or len(genres) != len(catalog['genres']):
         raise ValueError('Duplicate catalog ID')
-    if genre is not None and genre not in genres:
+    style_rows = {s['id']: s for s in catalog.get('styles', [])}
+    if len(style_rows) != len(catalog.get('styles', [])):
+        raise ValueError('Duplicate style ID')
+    chosen_genres = sorted(set(extra_genres) | ({genre} if genre is not None else set()))
+    chosen_styles = sorted(set(styles))
+    if any(g not in genres for g in chosen_genres):
         raise ValueError('Unknown genre')
+    if any(s not in style_rows for s in chosen_styles):
+        raise ValueError('Unknown style')
     if any(i not in mechanics for i in (*selected, *exclude)):
         raise ValueError('Unknown mechanic')
     if set(selected) & set(exclude):
         raise ValueError('Explicit selection and exclusion overlap')
-    requested = set(selected) | (set(genres[genre]['mechanics']) if genre else set())
+    sources = {item: ['explicit'] for item in selected}
+    for g in chosen_genres:
+        for item in genres[g]['mechanics']:
+            sources.setdefault(item, []).append(g)
+    requested = set(sources)
     requested -= set(exclude)
     if not requested or not requested <= mechanics.keys():
         raise ValueError('Select at least one known mechanic')
@@ -47,6 +68,8 @@ def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependenci
             raise ValueError('Invalid or duplicate dependency rule')
         dependencies[item] = tuple(required)
     tensions = (*TENSIONS, *rules.get('tensions', []))
+    style_reviews = [{'styles': [a, b], 'review': note}
+                     for a, b, note in STYLE_TENSIONS if {a, b} <= set(chosen_styles)]
     active = set(requested)
     excluded = set(exclude)
     # Validate the whole reference graph before computing closure.
@@ -83,11 +106,14 @@ def compose(catalog, routes, selected=(), genre=None, exclude=(), add_dependenci
         m = mechanics[item]
         owner, *route_skills = routes[m['route']]
         tasks.append({'id': item, 'title': m['title'], 'route': m['route'], 'owner': owner,
-                      'pattern': m['path'], 'requires': list(dependencies.get(item, ()))})
+                      'pattern': m['path'], 'requires': list(dependencies.get(item, ())),
+                      'suggested_by': sources.get(item, ['reference-dependency'])})
         roles.add(owner)
         skills.update([m['skill'], *route_skills])
     return {'schema_version': 1, 'status': 'proposal', 'authorization': 'none',
-            'genre': genre, 'selected': sorted(requested), 'added_dependencies': sorted(active - requested),
+            'genre': genre, 'genres': chosen_genres,
+            'styles': [style_rows[s] for s in chosen_styles], 'style_reviews': style_reviews,
+            'selected': sorted(requested), 'added_dependencies': sorted(active - requested),
             'excluded': sorted(excluded), 'missing_dependencies': missing, 'review_warnings': warnings,
             'dependency_complete': not missing, 'suggested_order': tasks,
             'roles': sorted(roles), 'skills': sorted(skills),
@@ -105,6 +131,10 @@ def markdown(result):
     lines += [f"- {m['mechanic']} requires {m['requires']} (excluded: {m['excluded']})" for m in result['missing_dependencies']] or ['- None detected by current rules.']
     lines += ['', '## Design decisions to review']
     lines += ['- ' + ' + '.join(w['mechanics']) + ': ' + w['review'] for w in result['review_warnings']] or ['- No pairwise warning detected; compatibility still unverified.']
+    lines += ['', '## Genre references', ', '.join(result.get('genres', [])) or 'Custom selection.', '', '## Experience style review']
+    for style in result.get('styles', []):
+        lines += [f"- {style['title']}: {style['principle']}", f"  - Review gate: {style['gate']}"]
+    lines += ['- ' + ' + '.join(w['styles']) + ': ' + w['review'] for w in result.get('style_reviews', [])]
     lines += ['', '## Suggested roles', ', '.join(result['roles']), '', '## Suggested skills', ', '.join(result['skills']), '', '## Before implementation', 'Confirm vision, scope, chosen parameters, state ownership, event contracts and test criteria. Obtain human approval and independent review.', '', result['limitations']]
     return '\n'.join(lines) + '\n'
 
@@ -112,7 +142,8 @@ def markdown(result):
 def main():
     from tools.studio_director import ROUTES
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--genre')
+    p.add_argument('--genre', action='append', default=[])
+    p.add_argument('--style', action='append', default=[])
     p.add_argument('--mechanic', action='append', default=[])
     p.add_argument('--exclude', action='append', default=[])
     p.add_argument('--add-dependencies', action='store_true')
@@ -120,7 +151,8 @@ def main():
     a = p.parse_args()
     try:
         catalog = json.loads((ROOT / 'core/library/catalog.json').read_text(encoding='utf-8'))
-        proposal = compose(catalog, ROUTES, a.mechanic, a.genre, a.exclude, a.add_dependencies)
+        proposal = compose(catalog, ROUTES, a.mechanic, a.genre[0] if a.genre else None,
+                           a.exclude, a.add_dependencies, extra_genres=a.genre[1:], styles=a.style)
     except (OSError, ValueError, KeyError, TypeError) as e:
         p.exit(2, f'Error: {e}\n')
     print(markdown(proposal) if a.format == 'markdown' else json.dumps(proposal, ensure_ascii=False, indent=2))
