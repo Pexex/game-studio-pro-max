@@ -10,7 +10,9 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 ## Estado actual
 
-MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones. El instalador genera agentes nativos y skills seleccionadas por proyecto para Codex y Claude Code; la ejecución en los clientes aún requiere validación. El adaptador opcional Ollama genera borradores de resúmenes, clasificación, revisión preliminar y traspasos en modo consultivo, sin recurrir a la nube.
+MVP inicial: 41 contratos de roles (no son agentes en ejecución), 28 skills y enrutamiento determinista en 17 dominios. Búsqueda textual local con SQLite FTS5 y generación de paquetes de contexto. El ciclo de tareas local en Markdown registra aprobaciones, entregas y revisiones mediante CLI. La orquestación nativa, MCP y la sincronización concurrente siguen en desarrollo. La cola local ordena prioridades y bloquea tareas con dependencias pendientes. Los checkpoints locales conservan resúmenes, decisiones y evidencias; al reanudar detectan cambios en la tarea y consultan los bloqueos actuales. El motor de contexto añade un catálogo ligero de skills, presupuesto en caracteres, manifiesto de fuentes, deduplicación y comparación de versiones. El instalador genera agentes nativos y skills seleccionadas por proyecto para Codex y Claude Code; la ejecución en los clientes aún requiere validación.
+
+El framework usa la inteligencia y los subagentes nativos del cliente elegido. No realiza llamadas directas a APIs de inferencia, no requiere claves de modelos ni incluye un servidor de IA propio. El soporte de Antigravity se desarrollará tras verificar sus formatos nativos.
 
 ## Cómo funciona
 
@@ -31,11 +33,7 @@ cd game-studio-pro-max
 
 En Windows utiliza `py -3` en lugar de `python` si es necesario. En Linux/macOS utiliza `python3` si `python` no está disponible. Ejecuta los comandos desde la raíz del repositorio.
 
-El enrutador y el ciclo de tareas ya están en main. Para probar el scheduler en desarrollo antes de integrar su PR:
-
-```bash
-git switch feat/task-scheduler
-```
+Clona el repositorio y utiliza la rama principal. El instalador funciona localmente sin llamadas a modelos.
 
 Comprueba que la versión de SQLite de Python admite FTS5:
 
@@ -111,7 +109,7 @@ game-studio-pro-max/
 
 ## Documentación
 
-[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Optimización de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [IA local](docs/LOCAL_AI.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Política de herramientas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Enrutamiento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tareas](docs/TASK_LIFECYCLE.md) · [Cola de tareas](docs/TASK_SCHEDULER.md) · [Puntos de control de sesión](docs/SESSION_CHECKPOINT.md) · [Optimización de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Hoja de ruta](docs/ROADMAP.md) · [Procedencia](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuciones y licencia
 

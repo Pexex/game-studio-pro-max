@@ -16,8 +16,9 @@
 - [x] Project-scoped Codex and Claude Code definition generator and selective installer
 - [x] Seven installer fixture tests; published blobs match tested files
 - [ ] Native client execution, actual permission and orchestration validation
-- [x] Optional Ollama local advisory adapter; nine mocked-transport tests passed
-- [ ] Live local inference smoke test, hardware sizing and model quality evaluation
+- [x] Native-host-only architecture; remove experimental direct inference adapter
+- [ ] Verify Antigravity native agent, skill and workflow formats
+- [ ] Antigravity project adapter, with no direct model API calls
 - [ ] Full local retrieval/index CLI and structured handoff validator
 - [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
 - [x] Synthetic character-volume benchmark and eight new unit tests
@@ -25,5 +26,5 @@
 - [ ] Pilot Aroeira (narrative) and sports simulator
 ## Milestone 2 — Integrations
 - [ ] Review optional, zero-cost MCP providers
-- [ ] Validate native Claude/Codex/cloud subagent support
+- [ ] Validate native Claude/Codex/Antigravity subagent support
 - [ ] CI and release after cost/safety review

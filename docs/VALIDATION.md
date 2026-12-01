@@ -30,11 +30,5 @@ Seven new fixture-based tests passed on Linux / Python 3.13.5 (`python -m unitte
 
 The seven tests cover TOML parsing, selected skill copying, dry-run, idempotence, conflict protection, opt-in write guidance/tools, QA advisory defaults, invalid roles, symlink checks and conservative executable detection. Existing tests were not rerun in this phase. No Codex, Claude or Ollama executable is installed in the local test environment. Native execution, Windows/macOS and full checkout integration remain unverified. Configuration format was checked against current official docs; no actual model call occurred.
 
-## Local AI adapter validation
-
-2026-12-01, Linux, Python 3.13.5. Nine tests passed using `python -m unittest discover -s tests -v` in an isolated module test directory. Local Git hashes matched published blobs:
-
-- `tools/studio_local_ai.py`: `a2fca4dd3043039a2259d35eeadebd2610c92f72`
-- `tests/test_studio_local_ai.py`: `90558601fe3de2b9df2b45f3d8cd04016b3e100e`
-
-Tests cover fixed loopback, no redirect/fallback, allowed endpoints, missing/cloud models, explicit confirmation, input/output limits, advisory output and metrics, tool-call rejection and truncation indication. Mocked responses do not establish real model quality, latency, cost, or cloud isolation. Ollama executable not installed in the test container; GitHub DNS still unavailable. Earlier test suites were not rerun. Live inference and native host execution remain pending.
+## Scope change
+The experimental local inference adapter and its tests are excluded from the proposed merge. Executable detection is limited to Codex and Claude. The earlier seven installer fixture tests are historical validation of the previous installer blob; the one-line detection change has not been rerun. No new test success is claimed. The full repository and native host execution remain pending.

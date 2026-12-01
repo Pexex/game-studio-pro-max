@@ -42,7 +42,7 @@ def safe_path(root, relative):
 
 def detect():
     return {name: {'executable': shutil.which(name), 'native_support_verified': False}
-            for name in ('codex', 'claude', 'ollama')}
+            for name in ('codex', 'claude')}
 
 
 def definitions(host, profile='pilot', roles=(), skills=(), enable_write=False, root=ROOT, routes=None):

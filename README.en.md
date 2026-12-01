@@ -10,7 +10,9 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation. The optional Ollama adapter drafts summaries, triage, preliminary reviews and handoffs in advisory mode, without cloud fallback.
+Early MVP: 41 agent role contracts (not running agents), 28 skills and deterministic routing across 17 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation.
+
+The framework uses the selected client's native intelligence and subagents. It makes no direct inference API calls, requires no model API keys, and includes no separate AI server. Antigravity support will follow verification of its native formats.
 
 ## How it works
 
@@ -31,11 +33,7 @@ cd game-studio-pro-max
 
 On Windows use `py -3` instead of `python` if needed. On Linux/macOS use `python3` when `python` is unavailable. Run commands from the repository root.
 
-Routing and task lifecycle are already on main. To try the scheduler development branch before its PR is merged:
-
-```bash
-git switch feat/task-scheduler
-```
+Clone the repository and use the main branch. The installer runs locally without model calls.
 
 Check that your Python SQLite build supports FTS5:
 
@@ -111,7 +109,7 @@ game-studio-pro-max/
 
 ## Documentation
 
-[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Task scheduler](docs/TASK_SCHEDULER.md) · [Session checkpoints](docs/SESSION_CHECKPOINT.md) · [Context optimization](docs/CONTEXT_OPTIMIZATION.md) · [Native adapters](docs/NATIVE_ADAPTERS.md) · [Local AI](docs/LOCAL_AI.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Free tools policy](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Routing](docs/DIRECTOR_WORKFLOW.md) · [Task lifecycle](docs/TASK_LIFECYCLE.md) · [Task scheduler](docs/TASK_SCHEDULER.md) · [Session checkpoints](docs/SESSION_CHECKPOINT.md) · [Context optimization](docs/CONTEXT_OPTIMIZATION.md) · [Native adapters](docs/NATIVE_ADAPTERS.md) · [Roadmap](docs/ROADMAP.md) · [Provenance](docs/UPSTREAM_SKILLS.md)
 
 ## Contributing and license
 

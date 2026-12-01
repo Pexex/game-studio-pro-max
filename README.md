@@ -10,7 +10,9 @@ Organize especialistas com cargos definidos, skills reutilizáveis, memória per
 
 ## Estado atual
 
-MVP inicial: 41 contratos de agentes (não são agentes em execução), 28 skills e roteamento determinístico em 17 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento. A fila local ordena prioridades e bloqueia tarefas com dependências pendentes. Os checkpoints locais preservam resumos, decisões e evidências; a retomada detecta mudanças na tarefa e consulta os bloqueios atuais. O motor de contexto adiciona catálogo leve de skills, orçamento em caracteres, manifesto de fontes, deduplicação e comparação de versões. O instalador gera agentes nativos e skills selecionadas por projeto para Codex e Claude Code; a execução nos clientes ainda precisa ser validada. O adaptador opcional Ollama produz resumos, triagem, revisão preliminar e handoffs em modo consultivo, sem fallback para a nuvem.
+MVP inicial: 41 contratos de agentes (não são agentes em execução), 28 skills e roteamento determinístico em 17 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento. A fila local ordena prioridades e bloqueia tarefas com dependências pendentes. Os checkpoints locais preservam resumos, decisões e evidências; a retomada detecta mudanças na tarefa e consulta os bloqueios atuais. O motor de contexto adiciona catálogo leve de skills, orçamento em caracteres, manifesto de fontes, deduplicação e comparação de versões. O instalador gera agentes nativos e skills selecionadas por projeto para Codex e Claude Code; a execução nos clientes ainda precisa ser validada.
+
+O framework usa a inteligência e os subagentes nativos do cliente escolhido. Não faz chamadas diretas a APIs de inferência, não solicita chaves de modelos e não inclui servidor de IA próprio. O suporte ao Antigravity será desenvolvido após validar seus formatos nativos.
 
 ## Como funciona
 
@@ -31,11 +33,7 @@ cd game-studio-pro-max
 
 No Windows, use `py -3` no lugar de `python` se necessário. No Linux/macOS, use `python3` quando `python` não estiver disponível. Execute os comandos na raiz do repositório.
 
-O roteador e o ciclo de tarefas já estão na main. Para experimentar o scheduler em desenvolvimento antes do merge do PR correspondente:
-
-```bash
-git switch feat/task-scheduler
-```
+Clone o repositório e utilize a branch principal. O instalador funciona localmente, sem chamadas a modelos.
 
 Verifique se o SQLite do Python suporta FTS5:
 
@@ -111,7 +109,7 @@ game-studio-pro-max/
 
 ## Documentação
 
-[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Fila de tarefas](docs/TASK_SCHEDULER.md) · [Checkpoints de sessão](docs/SESSION_CHECKPOINT.md) · [Otimização de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [IA local](docs/LOCAL_AI.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
+[PRD](docs/PRD.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Política de ferramentas gratuitas](docs/FREE_TOOLS.md) · [Obsidian](docs/OBSIDIAN.md) · [Roteamento](docs/DIRECTOR_WORKFLOW.md) · [Ciclo de tarefas](docs/TASK_LIFECYCLE.md) · [Fila de tarefas](docs/TASK_SCHEDULER.md) · [Checkpoints de sessão](docs/SESSION_CHECKPOINT.md) · [Otimização de contexto](docs/CONTEXT_OPTIMIZATION.md) · [Adaptadores nativos](docs/NATIVE_ADAPTERS.md) · [Roadmap](docs/ROADMAP.md) · [Proveniência](docs/UPSTREAM_SKILLS.md)
 
 ## Contribuições e licença
 
