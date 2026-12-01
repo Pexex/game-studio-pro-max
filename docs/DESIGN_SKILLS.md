@@ -19,4 +19,4 @@ Twelve original procedures extend the initial library. These are authored framew
 
 Example: `python tools/studio_director.py "Design a branching quest" --domain quest --acceptance "State graph and reload tests" --material`.
 
-Fourteen role contracts now contain domain-specific duties and deliverables. Remaining roles retain their initial contracts. No agent runs automatically, and independent review is still required.
+All 41 role contracts now contain domain-specific duties and deliverables; see [Professional roles](PROFESSIONAL_ROLES.md). No agent runs automatically, and independent review is still required.

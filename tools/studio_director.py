@@ -31,6 +31,25 @@ ROUTES = {
     "telemetry": ("telemetry-analyst", "game-telemetry", "playtesting"),
     "player-psychology": ("player-psychology-specialist", "player-psychology", "playtesting"),
     "ux-research": ("ux-researcher", "game-ux", "playtesting"),
+    "game-design-director": ("game-design-director", "game-design-director", "core-loop-design"),
+    "technical-director": ("technical-director", "engine-selection", "game-development-routing"),
+    "art-director": ("art-director", "game-art-pipeline", "experience-pillars"),
+    "technical-artist": ("technical-artist", "game-art-pipeline", "3d-gameplay"),
+    "animation-designer": ("animation-designer", "game-art-pipeline", "game-feel"),
+    "narrative-director": ("narrative-director", "narrative-design", "quest-design"),
+    "world-builder": ("world-builder", "narrative-design", "level-design"),
+    "character-designer": ("character-designer", "narrative-design", "game-art-pipeline"),
+    "production-director": ("production-director", "game-production", "scope-prioritization"),
+    "project-manager": ("project-manager", "game-production", "scope-prioritization"),
+    "build-and-release-engineer": ("build-and-release-engineer", "game-development-routing", "game-production"),
+    "documentation-specialist": ("documentation-specialist", "knowledge-management", "context-engineering"),
+    "qa-director": ("qa-director", "playtesting", "accessibility-design"),
+    "qa-engineer": ("qa-engineer", "playtesting", "prototype-workflow"),
+    "balance-analyst": ("balance-analyst", "balance-math", "economy-simulation"),
+    "audio-director": ("audio-director", "game-audio-systems", "game-feel"),
+    "sound-designer": ("sound-designer", "game-audio-systems", "game-feel"),
+    "music-designer": ("music-designer", "game-audio-systems", "experience-pillars"),
+    "player-experience-director": ("player-experience-director", "game-ux", "player-psychology"),
 }
 def plan(task, domain, acceptance, material=False):
     if not task.strip() or not acceptance.strip():
@@ -38,7 +57,9 @@ def plan(task, domain, acceptance, material=False):
     registry = json.loads((ROOT / "core/agents/registry.json").read_text(encoding="utf-8"))
     roles = {r["id"]: r for r in registry["roles"]}
     owner, *skills = ROUTES[domain]
-    reviewer = ("qa-director" if roles[owner]["department"] == "qa" else "qa-engineer") if material else None
+    reviewer = None
+    if material:
+        reviewer = "qa-director" if roles[owner]["department"] == "qa" and owner != "qa-director" else "qa-engineer"
     paths = [f"core/agents/{owner}.md"] + [f".agents/skills/{s}/SKILL.md" for s in skills]
     if reviewer:
         paths.append(f"core/agents/{reviewer}.md")

@@ -6,7 +6,7 @@
 - [x] Obsidian vault and context templates
 - [ ] Smoke test repository checkout and execute local search in a Codex environment
 ## Milestone 1 — Working MVP
-- [x] Deterministic director routing (26 domains; original 17 plus nine new)
+- [x] Deterministic director routing (45 domains; all non-coordinator roles routable)
 - [x] Local Markdown task lifecycle and seven unit tests
 - [x] Local task queue, priorities, dependency gates and limited cancellation (implementation)
 - [x] Scheduler regression tests: 8/8 passed on verified local copies
@@ -26,7 +26,8 @@
 - [ ] Real-project token benchmarks and automatic retrieval relevance evaluation
 - [ ] Pilot Aroeira (narrative) and sports simulator
 - [x] Twelve original advanced design skills; fourteen specialized role contracts
-- [ ] Full end-to-end design pilot and remaining role specialization
+- [x] Remaining 27 role contracts specialized; all 41 roles have domain-specific guidance
+- [ ] Full end-to-end design pilot and genre templates
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
 - [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed
