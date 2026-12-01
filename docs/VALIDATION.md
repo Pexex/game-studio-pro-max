@@ -118,3 +118,5 @@ Linux / Python 3.13.5: `python -m unittest discover -s tests -v` in the local si
 ## Godot implementation candidate pack
 
 Authored five Godot 4.3+ component candidates, a training model, a Control-based demo scene and a headless test script with 27 explicit check statements. Structural validation confirmed the five mechanic IDs against the published catalog and resource references against the new file set. The Godot executable and GDScript linter are unavailable locally; no GDScript parsing, runtime checks, scene rendering, input smoke or playtests were executed. No claim of passed engine tests. No changes to existing Python runtime modules or inference calls.
+
+Re-ran the existing 29 Python simulation tests in the local simulation directory: all passed. All six code/test hashes matched the unchanged blobs in this development tree. This does not validate the new GDScript code. Other suites were not rerun.

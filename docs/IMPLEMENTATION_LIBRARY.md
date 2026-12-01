@@ -38,3 +38,5 @@ Hold Space to charge, release to attack, Esc cancels, R restarts. The training m
 Review the corresponding pattern card, copy the selected component and its contract tests into the intended project, and adapt units, signals, timing, ownership and input. Preserve the existing project's code conventions. Use the metadata in core/library/implementations.json to discover candidates. Do not promote a candidate to engine-verified until its headless checks and manual scene smoke pass in a real Godot runtime. Playtested status additionally needs actual player evidence.
 
 The headless script contains 27 explicit check statements covering component behavior and an integrated round. The integrated round uses illustrative values. These checks are written, **not passed**, until executed. No automatic CI workflow or engine installation is enabled.
+
+The 29 existing Python simulation tests were rerun successfully in a local directory containing the six verified Python source/test files. They do not execute GDScript; all 27 written engine checks are still pending.

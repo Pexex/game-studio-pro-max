@@ -62,16 +62,17 @@ func _refresh() -> void:
 	status_label.text = model.message
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey or event.is_echo():
+	var key := event as InputEventKey
+	if key == null or key.is_echo():
 		return
-	if event.keycode == KEY_SPACE:
-		if event.pressed:
+	if key.keycode == KEY_SPACE:
+		if key.pressed:
 			model.begin_charge()
 		else:
 			model.release_attack()
-	elif event.pressed and event.keycode == KEY_R:
+	elif key.pressed and key.keycode == KEY_R:
 		model = Training.new()
-	elif event.pressed and event.keycode == KEY_ESCAPE:
+	elif key.pressed and key.keycode == KEY_ESCAPE:
 		model.cancel_charge()
 	else:
 		return
@@ -79,5 +80,5 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	_refresh()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and model != null:
 		model.cancel_charge()
