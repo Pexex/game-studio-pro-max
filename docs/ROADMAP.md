@@ -59,3 +59,6 @@
 
 - [x] Narrative candidates: dialogue, relationships, quest lifecycle and example scene
 - [ ] Narrative save/load, localization and integrated quest rewards
+
+- [x] RPG candidates: equipment modifiers, timed effects and cumulative XP
+- [ ] Integrate inventory ownership, combat and RPG persistence

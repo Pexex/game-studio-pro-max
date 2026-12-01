@@ -108,6 +108,33 @@
       "demo": "examples/godot/mechanics-lab/demo/narrative_lab.tscn",
       "test": "examples/godot/mechanics-lab/tests/test_narrative.gd",
       "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "equipment-loadout",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/loadout.gd",
+      "demo": "examples/godot/mechanics-lab/demo/rpg_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_rpg.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "status-effects",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/status_effects.gd",
+      "demo": "examples/godot/mechanics-lab/demo/rpg_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_rpg.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "progression",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/progression.gd",
+      "demo": "examples/godot/mechanics-lab/demo/rpg_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_rpg.gd",
+      "status": "candidate-unexecuted"
     }
   ]
 }

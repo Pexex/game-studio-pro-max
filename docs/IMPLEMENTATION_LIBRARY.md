@@ -48,3 +48,7 @@ See [Platformer & Inventory Kit](GODOT_PLATFORMER_INVENTORY.md) for four additio
 ## Narrative extension
 
 [Godot Narrative Kit](GODOT_NARRATIVE.md): three candidate components, one dialogue demo and 23 written checks. Quest state is not wired into the demo. Twelve candidate implementations total.
+
+## RPG extension
+
+[Godot RPG Kit](GODOT_RPG.md): three candidate components, one demo and 24 written checks. Fifteen candidate implementations total.

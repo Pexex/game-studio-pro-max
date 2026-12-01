@@ -128,3 +128,7 @@ Added four scripts, two demo scenes and 25 explicit headless check statements. V
 ## Narrative candidate extension
 
 Three components, original example graph, dialogue scene and 23 written checks. Catalog IDs and resource references checked structurally. No engine or Python tests executed in this stage. All twelve implementations remain candidate-unexecuted.
+
+## RPG candidate extension
+
+Three components, one demo and 24 written checks. Catalog IDs and resource paths checked structurally; no engine or Python tests executed. All fifteen candidates remain unexecuted.
