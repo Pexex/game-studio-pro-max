@@ -110,3 +110,7 @@ Linux, Python 3.13.5: 18 tests passed in the local simulation directory using py
 - tests/test_studio_experiments.py: 687d170b15778b304e05f693292ec74f10db26d8
 
 Executed loot CLI sweep with 1,000 sessions, 20 draws each, 5% base target chance, seed 42 and pity values 0, 10 and 20: observed success 65.4%, 100% and 100%; target drops 1006, 2258 and 1352. Mathematical success probabilities: 64.1514%, 100%, 100%. The model is not player evidence. Other suites, full checkout and native clients were not executed in this stage. No inference calls.
+
+## Advanced Combat & Physics Lab
+
+Linux / Python 3.13.5: `python -m unittest discover -s tests -v` in the local simulation directory ran 29 tests, all passed (18 regression plus 11 new). Six code/test hashes matched the published tree. New source: tools/studio_combat_physics.py 1a8ae5dc41da6790d7b2c7b462b81380add677f1; tests/test_studio_combat_physics.py d3ca1477bc18bfa6e4424bc0db91e9f732bd2a48. Prior four simulation blobs unchanged. Ran the compare and projectile CLI examples; numerical outputs and assumptions are documented in COMBAT_PHYSICS_LAB.md. Combat tests cover mitigation, critical multiplier, censored sessions, seeds, comparison and input bounds. Physics tests cover analytic 45-degree trajectory, net checks, downward launch, rebound and invalid/nonfinite input. Other suites not rerun; no full checkout, game-engine, native client or actual sports/playtest validation. No inference API calls.

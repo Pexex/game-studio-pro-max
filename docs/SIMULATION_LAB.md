@@ -61,3 +61,7 @@ Hard pity changes the supply of target rewards as well as the maximum drought. T
 Supply --sweep with an existing integer parameter and --values with 1–20 unique integers. Baseline and cases are returned in JSON, changing only that parameter. The same random seed is used unless seed is the parameter. Compare results against the approved design goal; there is no automatic optimum, multi-variable optimization, or proof of balance.
 
 Ticks are abstract project-defined units; they are not necessarily seconds. No engine simulation, playtest, real market or user data. Sports physics, multi-variable optimization, advanced combat and engine validation remain pending.
+
+## Combat and physics extension
+
+[Advanced Combat & Physics Lab](COMBAT_PHYSICS_LAB.md) adds a seeded stationary-target combat model, comparison of up to eight builds and analytical projectile trajectories with net clearance and ideal vertical rebound. Existing CLI commands are unchanged. The new module is a separate reference CLI; it is not integrated into the sensitivity runner or a game engine. 29 simulation tests passed (18 regression plus 11 new).
