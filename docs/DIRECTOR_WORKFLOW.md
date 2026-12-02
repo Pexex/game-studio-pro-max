@@ -16,3 +16,7 @@ python -m unittest discover -s tests -v
 7. Record actual test results and decisions in the private project vault.
 
 No model calls, network access or paid dependencies in the planner. It never writes to the vault or executes code on behalf of an agent. Cross-domain tasks require separate explicit plans. Use the [local task lifecycle CLI](TASK_LIFECYCLE.md) to persist approved transitions and evidence in a private vault. Native configuration adapters and local scheduling are implemented; actual native execution remains unverified. 45 explicit domains cover the 40 non-coordinator roles. See [Professional roles](PROFESSIONAL_ROLES.md).
+
+## Optional MCP design discovery
+
+Use studio_atlas to find relevant design IDs, studio_compose to propose a dependency-ordered design, and studio_integrate for Godot reference candidates. Inspect reviews and resources views before deciding scope. Use studio_reference to read only the selected pattern, role or skill. The parent session chooses the route, obtains approval, creates a task through the separate CLI and delegates to an available native agent. MCP proposals do not authorize edits or launch agents. See [Studio MCP](STUDIO_MCP.md). New tools implemented but not yet executed or host-validated.

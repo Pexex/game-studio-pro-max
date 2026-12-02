@@ -24,7 +24,7 @@
 - [x] Budgeted context packs, lightweight skill catalog, SHA-256 manifests and delta reporting
 - [x] Synthetic character-volume benchmark and eight new unit tests
 - [ ] Real-project token benchmarks and automatic retrieval relevance evaluation
-- [ ] Pilot Aroeira (narrative) and sports simulator
+- [ ] Optional private game pilots (deferred; framework development remains independent)
 - [x] Twelve original advanced design skills; fourteen specialized role contracts
 - [x] Remaining 27 role contracts specialized; all 41 roles have domain-specific guidance
 - [x] 45 explicit routes covering 40 task owners; five director fixture tests passed
@@ -35,7 +35,8 @@
 - [x] Game Design Atlas: metadata search, genre/category filters and pagination
 - [x] Hybrid Composer: multi-genre union, selection provenance, style principles and five style review prompts
 - [x] 23 Atlas/Composer/Hybrid fixture tests (13 regression, 10 new)
-- [ ] Expose library queries through local MCP after scoped validation
+- [x] Implement library queries through local MCP: atlas, composition, Godot integration and bounded reference reads
+- [ ] Validate new MCP tools and live host discovery (deferred)
 - [x] Sixteen original design anti-pattern review cards and metadata index
 - [x] Simulation Lab MVP: combat, stamina and resource-ledger models; eight unit tests
 - [x] Seeded weighted loot/hard pity, cumulative progression, cooldown models and one-variable sensitivity sweeps
@@ -49,7 +50,8 @@
 - [ ] Manually validate inputs and rendering in the editor
 - [ ] Full end-to-end design pilot and playtest evidence
 ## Milestone 2 — Integrations
-- [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
+- [x] Local read-only Studio MCP Hub: six baseline tools, project scope and bounded responses
+- [x] Extend Hub to ten tools; design-library views and reference-by-ID (candidate)
 - [x] Eight MCP tests including subprocess stdio exchange; 42 regression tests passed
 - [ ] Live MCP discovery and invocation in Codex, Claude Code and Antigravity
 - [x] Advisory tool registry: eleven candidates, capability and role selection, local diagnostics
@@ -99,4 +101,4 @@
 - [x] Confirm planner CI: 13 tests passed
 - [x] Define private pilot protocol and measurement template
 - [ ] Full Python regression at final PR head; human merge approval
-- [ ] Inspect actual pilot source and approve scoped integration
+- [ ] Optional private pilot source inspection and scoped integration (deferred)

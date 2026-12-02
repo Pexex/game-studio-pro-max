@@ -171,3 +171,7 @@ Six additional Persistence checks cover future schema beyond writer range and si
 
 [Run 46866831525](https://github.com/Pexex/game-studio-pro-max/actions/runs/46866831525) at `2feede06788bae62c32b541616bb15934b08180a`: 13/13 Integration Kit Python tests, 8/8 validation runner tests, 276/276 GDScript checks, editor import and ten OpenGL scene smoke checks passed on official Godot 4.3, Ubuntu 24.04 x86_64.
 The full Python suite is now requested by CI, not yet recorded as passing at the new head. Reference-lab verification does not certify native host integration, supported Godot versions or real-project playability.
+
+## MCP design library extension (validation deferred)
+
+Four read-only tools added to the six-tool baseline. Atlas metadata, paginated composition and Godot integration proposals, and bounded reference-by-ID reads. Proposal and document digests support consistency checks across pages. Existing tool-count assertion updated for the new public interface; no new test suite or manual execution performed. Commit requests CI skip; historical evidence remains tied to earlier commits. No real game modified.
