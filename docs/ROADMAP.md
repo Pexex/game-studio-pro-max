@@ -132,3 +132,6 @@
 
 - [x] Parallel Orchestration Engine: conservative wave preview, declared read/write scopes, dependency/priority gates, aggregate budget simulation and atomic batch reservation on the existing ledger
 - [ ] Native parallel invocation, actual diff isolation, measured throughput and evidence-driven optimization; Codex pilot deferred
+
+- [x] Adaptive Optimization Engine: producer-reviewed task-level observations, cohort comparison, retry-inclusive accounting and controlled-pilot suggestions
+- [ ] Controlled experiments for skills/context/parallel throughput, policy calibration and live native validation

@@ -121,6 +121,9 @@ def create(vault, project, plan):
     if "reviewer" not in plan or plan["owner"] in ("executive-producer", plan["reviewer"]) or plan["reviewer"] == "executive-producer":
         raise ValueError("Invalid reviewer or owner")
     priority, dependencies = scheduling(plan)
+    if "evaluation_group" in plan:
+        from tools.studio_optimization import validate_group
+        validate_group(plan["evaluation_group"])
     if "parallel_safe" in plan:
         from tools.studio_parallel import scope
         scope(plan)

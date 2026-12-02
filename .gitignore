@@ -16,3 +16,6 @@ plan.json
 # Private project accounting and reviewed memory (never commit live registries)
 **/.studio-budget/
 **/Shared Memory/Registry.md
+
+# Private evaluation observations
+**/.studio-optimization/

@@ -207,3 +207,7 @@ Follow-up: preserve direct-script compatibility for task/pack CLIs and validate 
 Thirteen new offline tests added. Full CI requested by normal commit. Token Governor and Shared Memory CI still unconfirmed; last successful run 46914466735. No native Codex test executed. Local container cannot resolve github.com for checkout; no local full-suite claim.
 
 Follow-up binds parallel scope into actual dispatcher packets and adds one integration regression test (14 new tests for parallel orchestration in total). CI not yet confirmed.
+
+## Adaptive Optimization validation
+
+Confirmed Token Governor CI 46925283683: 181 Python tests and Godot steps passed. Shared Memory CI 46932485538: 193 Python tests and Godot steps passed. Parallel head 7824010 not yet confirmed. New optimization tests are offline fixtures only; native Codex pilot remains deferred.

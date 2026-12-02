@@ -42,3 +42,7 @@ Specialists propose scoped claims with evidence references and source task. Prod
 ## Parallel wave
 
 Declare exact read/write scopes and parallel_safe before task approval. Use studio_parallel to preview started tasks, prepare each native packet, reserve the wave atomically, and confirm native permissions before launch. Review and unknown scope remain exclusive. Inspect actual results and settle stopped sessions before transitioning tasks. See [Parallel Orchestration](PARALLEL_ORCHESTRATION.md).
+
+## Evidence-driven optimization
+
+Declare evaluation_group before approval for comparable work. Retain private packets/results, settle every attempt, independently review and close tasks, then record producer quality evidence. Review cohort reports and propose controlled pilots; never silently lower model capability, required context or review. See [Adaptive Optimization](ADAPTIVE_OPTIMIZATION.md).

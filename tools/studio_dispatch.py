@@ -147,6 +147,8 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
         "task_sha256": digest(task), "phase": phase, "role": role,
         "owner": plan["owner"], "reviewer": plan["reviewer"],
         "operation": operation, "host": host, "profile": route["profile"],
+        "routing_inputs": {"complexity": complexity, "risk": risk, "failures": failures,
+                           "cross_domain": cross_domain, "uncertain": uncertain},
         "model": route["model"], "effort": route["native_effort"],
         "catalog_sha256": route["catalog_sha256"],
         "catalog_observed_at": route["catalog_observed_at"],
@@ -202,6 +204,12 @@ def inspect_result(vault, project, task_id, packet, result):
     task = read(task_path(vault, project, task_id))
     if digest(task) != contract["task_sha256"] or blockers(vault, project, task):
         raise ValueError("Task changed; reconcile before result review")
+    return inspect_payload(packet, result)
+
+
+def inspect_payload(packet, result):
+    """Structural result checks; caller must independently validate packet/task provenance."""
+    contract = packet["contract"]
     if not isinstance(result, dict) or set(result) != RESULT_KEYS:
         raise ValueError("Invalid result fields")
     if result["dispatch_id"] != packet["dispatch_id"] or result["status"] not in ("completed", "blocked", "partial"):

@@ -121,3 +121,7 @@ Fifteen read-only tools. studio_memory returns approved active project claims wi
 ## Parallel Orchestration (MCP 0.9.0)
 
 Sixteen read-only tools. studio_parallel previews a bounded wave of started tasks using declared read/write scopes, outstanding reservations and aggregate local budget. No reservation, task transition or launch. See [Parallel Orchestration](PARALLEL_ORCHESTRATION.md).
+
+## Adaptive Optimization (MCP 0.10.0)
+
+Seventeen read-only tools. studio_optimization compares reviewed task-level observations by declared evaluation group. No policy change or model invocation. See [Adaptive Optimization](ADAPTIVE_OPTIMIZATION.md).
