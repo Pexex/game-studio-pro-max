@@ -183,3 +183,7 @@ Added opt-in Codex metadata-only stdio discovery, operator picker import, one-ho
 ## Native Task Dispatcher (candidate; tests deferred)
 
 Added task/role/dependency gating, native catalog/policy resolution, explicit context pack, model/effort preview, exact approved write-path proposal, content digests and structural result inspection. MCP now exposes twelve tools; existing count assertion updated, not executed. No client, native agent, test or actual game launched. No automatic task transition, permissions, acceptance or verified savings. [skip ci] requested.
+
+## Automated validation resumed
+
+The producer clarified that only real Codex client/pilot validation is deferred. Automated Python, MCP protocol, mocked native metadata and Godot regression checks continue normally. Added 20 offline test methods covering design views, model/effort selection, policy filtering, catalog freshness, mocked app-server pagination, task handoffs, result inspection and bound MCP policy. CI requested without a skip marker. Results pending; no real native agent or model invocation.

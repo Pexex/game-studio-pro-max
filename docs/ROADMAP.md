@@ -116,3 +116,7 @@
 
 - [x] Native Task Dispatcher candidate: active task gates, role-specific context, native pair preview and structured result inspection
 - [ ] Validate effective native invocation; add usage ledger and budget governor (deferred)
+
+- [x] Restore automated regression and add offline native routing/dispatcher/design tool coverage
+- [ ] Record automated CI result at current head
+- [ ] Real Codex pilot, native model/effort application and actual token measurement remain deferred
