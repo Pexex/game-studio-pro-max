@@ -195,3 +195,7 @@ The producer clarified that only real Codex client/pilot validation is deferred.
 ## Token Governor validation
 
 [CI 46914466735](https://github.com/Pexex/game-studio-pro-max/actions/runs/46914466735) at dcfb0d0: full Python and Godot headless/OpenGL steps succeeded. Added 12 offline Token Governor tests for reservation, settlement, unknown usage, overrun, review pool, cross-task budgets, retry escalation, stale packet, locking, legacy behavior and invalid data. New CI requested; results pending. No real native invocation or verified usage.
+
+## Shared Memory validation
+
+Token Governor commit 47f6624 has no visible CI run at last inspection; do not promote its 12 tests to passed. Shared Memory adds 11 offline regression tests for proposal/review, provenance gates, conflicts, supersession, required context, MCP isolation and locking. New CI requested by normal commit; results pending. Last confirmed successful full CI: 46914466735 (169 Python tests, 276 Godot checks, ten scenes).

@@ -63,8 +63,14 @@ def make_pack(plan, vault, required_notes, optional_notes, budget=12000, root=RO
         raise ValueError("Reviewer contract missing from plan")
     if not required_notes:
         raise ValueError("Explicit project-state note required")
+    from tools.studio_memory import required_sources, DIRECTORY
+    memory = required_sources(vault, plan)
+    if any(DIRECTORY.casefold() in [part.casefold() for part in PurePosixPath(p).parts]
+           for p in [*required_notes, *optional_notes]):
+        raise ValueError("Use approved memory IDs, not raw memory registry notes")
     sources = [("studio", POLICY, True), *[("studio", p, True) for p in paths],
                *[("vault", p, True) for p in required_notes],
+               *[("memory", p, True) for p in memory],
                *[("vault", p, False) for p in optional_notes]]
     manifest, blocks, seen_paths, included_hashes = [], [], set(), set()
     task = json.dumps({k: plan.get(k) for k in ("task", "acceptance", "owner", "reviewer", "status", "cost_policy")},
@@ -81,7 +87,7 @@ def make_pack(plan, vault, required_notes, optional_notes, budget=12000, root=RO
         if key in seen_paths:
             continue
         seen_paths.add(key)
-        content = safe_file(root if scope == "studio" else vault, rel).read_text(encoding="utf-8")
+        content = memory[rel] if scope == "memory" else safe_file(root if scope == "studio" else vault, rel).read_text(encoding="utf-8")
         sha = hashlib.sha256(content.encode("utf-8")).hexdigest()
         block = f"\n--- SOURCE {key} ---\n{content}\n"
         entry = {"key": key, "sha256": sha, "chars": len(content), "required": required}

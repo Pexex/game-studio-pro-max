@@ -34,3 +34,7 @@ Declare required_context_notes and narrowly scoped context_note_roots in the pro
 ## Token Governor
 
 Configure project-local policy before delegation when budget accounting is needed. Check studio_budget and dispatch preview; reserve explicitly before invoking the native agent, inspect result and settle with actual reported attempt total or unknown. No approval or task transition from accounting. Preserve review capacity and stop on budget or retry gates. See [Token Governor](TOKEN_GOVERNOR.md).
+
+## Reviewed project memory
+
+Specialists propose scoped claims with evidence references and source task. Producer reviews after task closure; hypotheses cannot become active knowledge. Explicitly resolve competing claims and superseded IDs before preparing a new task. Include required_memory_ids in approved plans; no automatic promotion or whole-registry context. See [Shared Memory](SHARED_MEMORY.md).

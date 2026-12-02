@@ -113,3 +113,7 @@ Thirteen read-only tools. studio_context_route proposes role-scoped skill additi
 ## Token Governor (MCP 0.7.0)
 
 Fourteen read-only tools. studio_budget reports configured allowances and aggregate reported/held usage, optionally for a task. studio_dispatch checks configured project budget and prior failures. Reservations and settlements are explicit local CLI operations only. See [Token Governor](TOKEN_GOVERNOR.md).
+
+## Shared Memory (MCP 0.8.0)
+
+Fifteen read-only tools. studio_memory returns approved active project claims with evidence references and provenance; no proposal or approval mutation. Context packer preserves explicitly required memory IDs, refusing superseded or unapproved IDs. See [Shared Memory](SHARED_MEMORY.md).

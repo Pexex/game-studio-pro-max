@@ -20,7 +20,7 @@ MAX_ENTRIES = 1500
 MAX_NOTES = 250
 MAX_DEPTH = 6
 EXCLUDED = {"tasks", "checkpoints", "archive", "archives", "99-archive",
-            "agent memory", "07-agent memory", "private", "secrets",
+            "agent memory", "07-agent memory", "shared memory", "private", "secrets",
             "node_modules", "__pycache__"}
 STOP = set("""a an and are as at be by do for from has have in into is it of on or
 that the this to use using was were will with without you your task project
@@ -223,9 +223,11 @@ def propose(vault, project, task_id, required_notes, optional_notes=(), *,
     plan = task["plan"]
     project_root = path.parent.parent
     required, explicit = note_lists(plan, project_root, required_notes, optional_notes)
+    from tools.studio_memory import required_sources
+    memory = required_sources(project_root, plan)
     ranked = rank_notes(plan, project_root, required + explicit, 10 - len(explicit))
     return {"status": "proposal", "task_id": task_id, "task_sha256": digest(task),
-            "required_notes": required, "explicit_optional_notes": explicit,
+            "required_notes": required, "required_memory_ids": list(memory), "explicit_optional_notes": explicit,
             "suggested_optional_notes": ranked["candidates"],
             "matched_count": ranked["matched_count"], "scan": ranked["scan"],
             "declared_roots": ranked["declared_roots"],

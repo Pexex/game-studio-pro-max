@@ -126,3 +126,6 @@
 
 - [x] Token Governor: opt-in project/task/role allowances, review reserve, atomic local reservation/settlement, unknown usage holds, retry gates and read-only MCP report
 - [ ] Shared memory reconciliation and evidence-aware parallel scheduling; native pilot and actual usage measurements pending
+
+- [x] Shared Memory Engine: reviewed project-local claims, explicit topic replacement, provenance, conflict audit, mandatory context IDs and read-only MCP retrieval
+- [ ] Evidence-aware parallel scheduling and measured optimization; live Codex pilot remains deferred
