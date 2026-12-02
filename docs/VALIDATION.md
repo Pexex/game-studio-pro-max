@@ -156,3 +156,7 @@ Run 46862655750 at e88da1b3af92941be3329df65dc413ec0b1f66a7: all 194 checks pass
 ## Strategy extension
 
 Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513994 at 1bf8e3c455d13fa6afa9a8a316ab093988306894: 194/194 checks, eight OpenGL scene smokes, eight Python runner tests; 24 existing entries updated with evidence. Added 37 Strategy checks and one scene. Structural references checked. No engine result for new code or manual playtest.
+
+## Strategy CI and Persistence extension
+
+[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. Added 39 Persistence checks and one scene; structural references checked. No engine result for new code, fault-injection/crash testing or manual playtest. Virtual display VSync warnings observed in successful prior run; no engine errors in actual suites/scenes.

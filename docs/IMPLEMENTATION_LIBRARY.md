@@ -72,3 +72,7 @@ The first CI run [46860394814](https://github.com/Pexex/game-studio-pro-max/acti
 ## Strategy extension
 
 Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513994 at 1bf8e3c455d13fa6afa9a8a316ab093988306894: 194/194 checks, eight OpenGL scene smokes, eight Python runner tests; 24 existing entries updated with evidence. [Strategy Kit](GODOT_STRATEGY.md) adds four catalog entries (three new scripts and reused Card Costs), one scene and 37 written checks. Total 28 entries, nine scenes, 231 checks. New code awaits CI.
+
+## Persistence extension
+
+[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. [Persistence Kit](GODOT_PERSISTENCE.md) adds one reusable save store, one narrative integration scene and 39 written checks. Total: 29 catalog entries (28 distinct component scripts), ten scenes, 270 checks. New code awaits CI.

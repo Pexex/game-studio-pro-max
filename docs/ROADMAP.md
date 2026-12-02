@@ -85,3 +85,7 @@
 - [x] Corrected Sports CI passed all 194 checks and eight OpenGL scenes
 - [x] Strategy candidates: cardinal grid, binary line of sight, fixed turn cycle and AP reuse
 - [ ] Strategy CI, initiative, cover and playtest
+
+- [x] Strategy CI: 231 checks and nine OpenGL scenes passed
+- [x] Persistence candidate: bounded versioned JSON, digest, backup recovery, migrations and narrative adapter
+- [ ] Persistence CI and crash/fault-injection testing; Integration Kit and pilot projects

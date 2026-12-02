@@ -12,3 +12,7 @@ python -m tools.studio_godot_check --godot godot --render-scenes
 ```
 
 37 written checks, pending engine CI. Four catalog entries, three new scripts and one reused script. 
+
+## Recorded evidence
+
+[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. All 37 Strategy checks and its OpenGL scene smoke passed. Not playtested.

@@ -23,3 +23,7 @@ Run [46862655750](https://github.com/Pexex/game-studio-pro-max/actions/runs/4686
 ## Corrected CI evidence
 
 Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513994 at 1bf8e3c455d13fa6afa9a8a316ab093988306894: 194/194 checks, eight OpenGL scene smokes, eight Python runner tests; 24 existing entries updated with evidence. No manual visual/input or playtest evidence.
+
+## Strategy baseline
+
+[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. VSync warnings under Xvfb do not invalidate the successful smoke checks. Persistence extension pending.
