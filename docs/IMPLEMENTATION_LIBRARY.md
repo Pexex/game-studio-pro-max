@@ -68,3 +68,7 @@ The first CI run [46860394814](https://github.com/Pexex/game-studio-pro-max/acti
 ## Sports extension
 
 [Run 46862080521](https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521) passed 166/166 checks and seven scene smokes on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64, commit d135b37935a9540047bf9c0784d682db2e068967. All 22 previous entries now have that headless evidence. [Sports Kit](GODOT_SPORTS.md) adds two candidate components, a 3D training scene and 28 written checks, including Simulation Lab numerical parity. Total: 24 entries, eight scenes, 194 written checks. New CI pending.
+
+## Strategy extension
+
+Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513994 at 1bf8e3c455d13fa6afa9a8a316ab093988306894: 194/194 checks, eight OpenGL scene smokes, eight Python runner tests; 24 existing entries updated with evidence. [Strategy Kit](GODOT_STRATEGY.md) adds four catalog entries (three new scripts and reused Card Costs), one scene and 37 written checks. Total 28 entries, nine scenes, 231 checks. New code awaits CI.

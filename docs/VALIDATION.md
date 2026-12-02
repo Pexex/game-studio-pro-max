@@ -152,3 +152,7 @@ Run [46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/4686
 ## Sports CI failure and correction
 
 Run 46862655750 at e88da1b3af92941be3329df65dc413ec0b1f66a7: all 194 checks passed, but sports_lab.tscn failed (dummy mesh_get_surface_count null errors). Corrected primitive material assignment and introduced real OpenGL scene smoke checks with Xvfb and software Mesa; headless tests and strict error gate retained. Eight Python runner tests defined. New CI pending; no manual playtest.
+
+## Strategy extension
+
+Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513994 at 1bf8e3c455d13fa6afa9a8a316ab093988306894: 194/194 checks, eight OpenGL scene smokes, eight Python runner tests; 24 existing entries updated with evidence. Added 37 Strategy checks and one scene. Structural references checked. No engine result for new code or manual playtest.

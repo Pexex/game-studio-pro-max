@@ -81,3 +81,7 @@
 - [x] Diagnose Sports CI: 194 checks passed; dummy renderer failed scene smoke
 - [x] Add actual OpenGL smoke mode and correct primitive material assignment
 - [ ] Confirm corrected CI before promoting Sports candidates
+
+- [x] Corrected Sports CI passed all 194 checks and eight OpenGL scenes
+- [x] Strategy candidates: cardinal grid, binary line of sight, fixed turn cycle and AP reuse
+- [ ] Strategy CI, initiative, cover and playtest

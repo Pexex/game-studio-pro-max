@@ -18,3 +18,7 @@ python -m tools.studio_godot_check --godot godot
 ## Validation correction
 
 Run 46862655750 at e88da1b3af92941be3329df65dc413ec0b1f66a7: 28/28 Sports checks passed, but the Sports scene smoke failed with seven null mesh errors in the dummy renderer. Changed primitive material assignment and introduced real OpenGL scene smoke validation; see GODOT_CI.md. New run pending. Do not mark the Sports scene verified until it passes.
+
+## Corrected CI evidence
+
+Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513994 at 1bf8e3c455d13fa6afa9a8a316ab093988306894: 194/194 checks, eight OpenGL scene smokes, eight Python runner tests; 24 existing entries updated with evidence. No manual visual/input or playtest evidence.
