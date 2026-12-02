@@ -47,7 +47,7 @@ See [Platformer & Inventory Kit](GODOT_PLATFORMER_INVENTORY.md) for four additio
 
 ## Narrative extension
 
-[Godot Narrative Kit](GODOT_NARRATIVE.md): three candidate components, one dialogue demo and 23 written checks. Quest state is not wired into the demo. Twelve candidate implementations total.
+[Godot Narrative Kit](GODOT_NARRATIVE.md): three candidate components, one dialogue demo and 23 written checks. Quest state is not wired into the demo. Thirteen candidate implementations total.
 
 ## RPG extension
 
@@ -81,4 +81,4 @@ Persistence hardening adds exact digest readback and six checks for future-versi
 
 ## Integration Kit
 
-[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. [Integration Kit](INTEGRATION_KIT.md) adds a read-only Python planning CLI, historical runtime fingerprint manifest and twelve written Python tests. No new GDScript components. All 29 entries retain their reference evidence; integration into another project remains unverified.
+[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. [Integration Kit](INTEGRATION_KIT.md) adds a read-only Python planning CLI, historical runtime fingerprint manifest and thirteen written Python tests. No new GDScript components. All 29 entries retain their reference evidence; integration into another project remains unverified.

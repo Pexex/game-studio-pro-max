@@ -127,7 +127,7 @@ Added four scripts, two demo scenes and 25 explicit headless check statements. V
 
 ## Narrative candidate extension
 
-Three components, original example graph, dialogue scene and 23 written checks. Catalog IDs and resource references checked structurally. No engine or Python tests executed in this stage. All twelve implementations remain candidate-unexecuted.
+Three components, original example graph, dialogue scene and 23 written checks. Catalog IDs and resource references checked structurally. No engine or Python tests executed in this stage. All thirteen implementations remain candidate-unexecuted.
 
 ## RPG candidate extension
 
@@ -165,4 +165,4 @@ Six additional Persistence checks cover future schema beyond writer range and si
 
 ## Persistence baseline and Integration Kit
 
-[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. Recorded 64 runtime blob fingerprints from the successful commit tree. Twelve new Python planner tests defined; CI pending. No actual pilot integration or manual playtest.
+[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. Recorded 64 runtime blob fingerprints from the successful commit tree. Thirteen new Python planner tests defined; CI pending. No actual pilot integration or manual playtest.

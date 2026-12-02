@@ -11,7 +11,7 @@ from tools.studio_director import ROUTES
 ROOT = Path(__file__).resolve().parents[1]
 LAB = "examples/godot/mechanics-lab"
 SUFFIXES = {".gd", ".tscn", ".godot", ".tres"}
-REF = re.compile(r"""["']res://([^"'\r\n]+)["']""")
+REF = re.compile(r"""(?:\b(?:preload|load)\s*\(\s*|\bpath\s*=\s*|\brun/main_scene\s*=\s*)["']res://([^"'\r\n]+)["']""")
 LIMIT = 1024 * 1024
 SCOPE = {
     "movement": "CharacterBody2D platform controller, not 3D sports locomotion.",
@@ -75,7 +75,7 @@ def evidence_status(root, manifest):
 
 
 def closure(root, seeds):
-    """Find literal quoted res:// references only; not a GDScript parser."""
+    """Find literal preload/load and scene resource paths; not a GDScript parser."""
     seen = set()
     pending = list(seeds)
     while pending:
@@ -165,7 +165,7 @@ def plan(root, catalog, implementations, manifest, selected=(), genres=(), style
             "limitations": [
                 "Historical reference evidence is not proof of compatibility with a target project.",
                 "Whole-lab byte fingerprint is conservative; any changed runtime file invalidates all recorded evidence.",
-                "Literal resource scan only; dynamic loads, autoloads, input, plugins and target collisions require review.",
+                "Literal preload/load and scene resource scan only; dynamic loads, autoloads, input, plugins and target collisions require review.",
                 "No copying, installation, engine execution, target inspection or task approval."]}
 
 

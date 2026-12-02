@@ -107,6 +107,17 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 closure(root, [LAB + "/link.gd"])
 
+    def test_non_resource_strings_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / LAB).mkdir(parents=True)
+            p = root / LAB / "example.gd"
+            p.write_text('extends RefCounted\nvar bad_path = "res://bad"\n', encoding="utf-8")
+            self.assertEqual(closure(root, [LAB + "/example.gd"]), [LAB + "/example.gd"])
+            p.write_text('extends RefCounted\nconst Missing = preload("res://missing.gd")\n', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                closure(root, [LAB + "/example.gd"])
+
     def test_blob_id(self):
         self.assertEqual(blob_id(b""), "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
 
