@@ -171,3 +171,13 @@ class BudgetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.settle(packet, tokens=-1)
         self.assertEqual(report(self.vault, self.project)["totals"]["pending_attempts"], 1)
+
+    def test_native_packet_binds_parallel_scope(self):
+        self.plan.update(parallel_safe=True, read_paths=["src/types.gd"], write_paths=["src/inventory.gd"])
+        task = self.new_task()
+        packet = self.packet(task)
+        self.assertEqual(packet["contract"]["parallel_scope"],
+                         {"read_paths": ["src/types.gd"], "write_paths": ["src/inventory.gd"]})
+        self.assertEqual(packet["contract"]["write_paths"], ["src/inventory.gd"])
+        self.assertIn("undeclared dependencies", packet["instructions"])
+        self.reserve(packet)

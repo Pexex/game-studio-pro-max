@@ -15,6 +15,7 @@ from tools.studio_tasks import read, task_path, blockers
 from tools.studio_install import WRITERS
 from tools.studio_context_router import note_lists, rank_notes
 from tools.studio_budget import preview as budget_preview, binding as budget_binding
+from tools.studio_parallel import contract_scope
 
 MAX_NOTE_BYTES = 65536
 RESULT_KEYS = {"dispatch_id", "status", "summary", "files", "evidence",
@@ -154,7 +155,8 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
         "context_chars": pack["context_chars"],
         "context_budget_chars": route["context_budget_chars"],
         "output_target_chars": route["output_target_chars"],
-        "write_paths": allowed, "mode": "scoped-edit-proposal" if allowed else "read-only-advisory",
+        "write_paths": allowed, "parallel_scope": contract_scope(plan, phase),
+        "mode": "scoped-edit-proposal" if allowed else "read-only-advisory",
         "result_fields": sorted(RESULT_KEYS),
         "usage_fields": sorted(USAGE_KEYS),
     }
@@ -168,6 +170,8 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
         "If evidence is missing, report a blocker instead of guessing. "
         "Reviewers give independent findings, not edits. Any file writes need separate actual host permission "
         "and must stay within the exact listed paths; an empty list means no edits. "
+        "When parallel_scope is present, project source reads must stay within its read_paths or write_paths; "
+        "the attached framework and project-note context is separate. Report undeclared dependencies as blockers. "
         "Return the specified result fields with this dispatch_id, observed native model/effort and actual evidence. "
         "Use null for unobservable usage or settings; never estimate tokens from character counts. "
         "Return concise facts and evidence references rather than private chain of thought."

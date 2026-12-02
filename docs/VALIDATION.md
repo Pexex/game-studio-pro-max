@@ -205,3 +205,5 @@ Follow-up: preserve direct-script compatibility for task/pack CLIs and validate 
 ## Parallel scheduling validation
 
 Thirteen new offline tests added. Full CI requested by normal commit. Token Governor and Shared Memory CI still unconfirmed; last successful run 46914466735. No native Codex test executed. Local container cannot resolve github.com for checkout; no local full-suite claim.
+
+Follow-up binds parallel scope into actual dispatcher packets and adds one integration regression test (14 new tests for parallel orchestration in total). CI not yet confirmed.

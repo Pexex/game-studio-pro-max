@@ -26,3 +26,5 @@ Inspect structured results with studio_dispatch inspect; inspect actual file dif
 ## Validation
 
 Offline tests cover independent scopes, read/write collisions, case aliases, ancestor paths, exclusive review, same role, aggregate budgets, atomic rejection, dependency gates, stale attempts, host mixing, capacity and read-only MCP. Native host validation remains deferred.
+
+Native packets bind the declared read/write scope and separately list permitted write paths. Admission rechecks that declaration. The host must enforce actual permissions; the packet asks the agent to report undeclared source dependencies as blockers. The attached framework and project-note context is separate from project source access.

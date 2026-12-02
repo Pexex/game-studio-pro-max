@@ -208,7 +208,7 @@ def save(path, rows):
 
 
 def reservation_row(vault, project, packet, policy, rows):
-    from tools.studio_parallel import admission
+    from tools.studio_parallel import admission, contract_scope
     from tools.studio_memory import required_sources
     import hashlib
 
@@ -226,6 +226,13 @@ def reservation_row(vault, project, packet, policy, rows):
             or task["status"] != ("in_progress" if phase == "owner" else "submitted")
             or digest(task) != contract["task_sha256"] or blockers(vault, project, task)):
         raise ValueError("Task changed or phase is not eligible")
+    declared = contract_scope(task["plan"], phase)
+    if contract.get("parallel_scope") != declared:
+        raise ValueError("Parallel scope changed; prepare a fresh packet")
+    if declared is not None:
+        allowed = contract.get("write_paths", [])
+        if not isinstance(allowed, list) or not set(allowed) <= set(declared["write_paths"]):
+            raise ValueError("Packet exceeds declared parallel write scope")
     memory = required_sources(path.parent.parent, task["plan"])
     included = {m["key"]: m["sha256"] for m in packet["context"]["manifest"]
                 if m["status"] == "included" and m["required"]}

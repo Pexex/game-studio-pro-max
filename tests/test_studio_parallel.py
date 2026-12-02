@@ -6,7 +6,7 @@ import unittest
 from tools.studio_tasks import create, transition, task_path, read
 from tools.studio_checkpoint import digest
 from tools.studio_budget import paths, preview as budget_preview, binding, reserve, reserve_many, settle, report
-from tools.studio_parallel import preview, scope
+from tools.studio_parallel import preview, scope, contract_scope
 from tools.studio_mcp import Hub
 
 
@@ -42,7 +42,9 @@ class ParallelTests(unittest.TestCase):
         context = {"manifest": [], "context": "fixture"}
         contract = dict(project=self.project, task_id=task_id, task_sha256=digest(task),
                         phase=phase, role=role, model="fixture", effort="low", host=host,
-                        context_sha256=digest(context), budget=binding(budget))
+                        context_sha256=digest(context), budget=binding(budget),
+                        parallel_scope=contract_scope(task["plan"], phase),
+                        write_paths=task["plan"]["write_paths"] if phase == "owner" else [])
         return dict(status="awaiting-native-confirmation", authorization="none",
                     dispatch_id="DSP-" + digest(contract), contract=contract, context=context)
 

@@ -42,6 +42,13 @@ def scope(plan):
     return reads, writes
 
 
+def contract_scope(plan, phase):
+    """Return the original approved declarations for a native packet."""
+    if phase != "owner" or scope(plan) is None:
+        return None
+    return {"read_paths": plan["read_paths"], "write_paths": plan["write_paths"]}
+
+
 def overlaps(a, b):
     n = min(len(a), len(b))
     return a[:n] == b[:n]
