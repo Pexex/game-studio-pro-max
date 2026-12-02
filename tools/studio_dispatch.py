@@ -40,7 +40,7 @@ def scope_paths(plan):
         if not isinstance(p, str) or not re.fullmatch(r"[A-Za-z0-9_./ -]{1,240}", p):
             raise ValueError("Invalid approved write path")
         rel = PurePosixPath(p)
-        if rel.is_absolute() or rel.as_posix() != p or any(x.startswith(".") for x in rel.parts):
+        if not rel.parts or rel.is_absolute() or rel.as_posix() != p or any(x.startswith(".") or x.endswith(" ") or x.endswith(".") for x in rel.parts):
             raise ValueError("Write scope must contain exact project-relative paths")
     if len(set(paths)) != len(paths):
         raise ValueError("Duplicate write path")
