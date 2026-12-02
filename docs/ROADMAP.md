@@ -102,3 +102,6 @@
 - [x] Define private pilot protocol and measurement template
 - [ ] Full Python regression at final PR head; human merge approval
 - [ ] Optional private pilot source inspection and scoped integration (deferred)
+
+- [x] Adaptive Intelligence Router candidate: five profiles, all 41 role defaults, deterministic CLI and MCP recommendation
+- [ ] Native model capability mapping, structured delegation and actual token measurement (validation deferred)

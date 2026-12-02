@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "T0",
+      "effort": "none",
+      "context_chars": 0,
+      "output_chars": 0
+    },
+    {
+      "id": "T1",
+      "effort": "low",
+      "context_chars": 6000,
+      "output_chars": 2000
+    },
+    {
+      "id": "T2",
+      "effort": "medium",
+      "context_chars": 10000,
+      "output_chars": 4000
+    },
+    {
+      "id": "T3",
+      "effort": "high",
+      "context_chars": 14000,
+      "output_chars": 6000
+    },
+    {
+      "id": "T4",
+      "effort": "maximum",
+      "context_chars": 16000,
+      "output_chars": 8000
+    }
+  ],
+  "role_defaults": {
+    "studio-director": 3,
+    "game-design-director": 3,
+    "systems-designer": 2,
+    "level-designer": 2,
+    "combat-designer": 2,
+    "economy-designer": 3,
+    "technical-director": 3,
+    "gameplay-programmer": 2,
+    "engine-specialist": 2,
+    "software-architect": 3,
+    "performance-engineer": 3,
+    "art-director": 2,
+    "concept-artist": 2,
+    "ui-ux-designer": 2,
+    "technical-artist": 2,
+    "animation-designer": 2,
+    "narrative-director": 2,
+    "narrative-designer": 2,
+    "quest-designer": 2,
+    "world-builder": 2,
+    "character-designer": 2,
+    "production-director": 2,
+    "game-producer": 2,
+    "project-manager": 1,
+    "build-and-release-engineer": 2,
+    "documentation-specialist": 1,
+    "qa-director": 3,
+    "qa-engineer": 2,
+    "playtest-analyst": 2,
+    "balance-analyst": 3,
+    "accessibility-specialist": 2,
+    "audio-director": 2,
+    "sound-designer": 2,
+    "music-designer": 2,
+    "audio-implementer": 2,
+    "player-experience-director": 2,
+    "ux-researcher": 2,
+    "player-psychology-specialist": 2,
+    "telemetry-analyst": 2,
+    "chief-knowledge-officer": 3,
+    "context-architect": 3
+  },
+  "policy": "advisory-native-host-only"
+}
