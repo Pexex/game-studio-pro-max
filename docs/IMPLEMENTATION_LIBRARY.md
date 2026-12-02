@@ -56,3 +56,7 @@ See [Platformer & Inventory Kit](GODOT_PLATFORMER_INVENTORY.md) for four additio
 ## Card Game extension
 
 [Godot Card Game Kit](GODOT_CARDS.md): four candidate components, one single-player encounter model and demo, 38 written checks. Nineteen candidate implementations total. No engine execution yet.
+
+## Automated validation
+
+See [Godot validation gate](GODOT_CI.md) for the optional public-repository CI and local headless runner. Passing runner unit tests are not evidence that GDScript passed.

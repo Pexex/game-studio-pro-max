@@ -136,3 +136,7 @@ Three components, one demo and 24 written checks. Catalog IDs and resource paths
 ## Card Game candidate extension
 
 Four components, encounter model, scene and 38 explicit written checks. Mechanic IDs, unique catalog entries and resource paths checked structurally. No Godot executable or GDScript linter available; no engine or Python tests executed in this stage. All nineteen candidates remain unexecuted.
+
+## Godot validation infrastructure
+
+Executed six Python runner tests locally (six passed, Python standard library). Source/test blobs verified against local hashes. Added optional public-repository workflow for official Godot 4.3, editor import, five GDScript suites (137 written checks), six scene smoke checks. No Godot runtime locally; CI result pending. No existing Python suites rerun for this change.

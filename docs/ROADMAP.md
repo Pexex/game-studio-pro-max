@@ -65,3 +65,7 @@
 
 - [x] Card Game candidates: deck construction, zones, energy costs and bounded FIFO effects
 - [ ] Card Game priority/interrupts, reactive triggers, targeting, persistence and real engine validation
+
+- [x] Add optional Godot CI and locally runnable headless validation harness
+- [ ] Obtain and record a real engine CI run; correct failures before extending candidate packs
+- [ ] Validate a supported Godot release and manually review input/rendering
