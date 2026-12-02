@@ -18,3 +18,7 @@ python -m tools.studio_godot_check --godot godot --render-scenes
 45 written checks, pending CI. Prior baseline: 231 checks, nine OpenGL scene smokes, eight Python runner tests passed at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48.
 
 Additional hardening: readback must match the exact intended payload digest. The reader recognizes future integral schema versions up to 2^53−1 even though this writer only supports versions 1–1000. Six additional checks exercise higher-version protection and an interrupted rename (missing primary, valid backup, uncommitted temporary file). This simulates one interruption state, not actual power-loss durability.
+
+## Recorded evidence
+
+[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. All 45 Persistence checks and scene smoke passed. Not power-loss tested or playtested.

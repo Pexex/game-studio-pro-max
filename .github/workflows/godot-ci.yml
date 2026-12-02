@@ -5,6 +5,11 @@ on:
     paths:
       - 'examples/godot/**'
       - 'tools/studio_godot_check.py'
+      - 'tools/studio_integrate.py'
+      - 'tools/studio_composer.py'
+      - 'tools/studio_director.py'
+      - 'core/library/**'
+      - 'tests/test_studio_integrate.py'
       - 'tests/test_studio_godot_check.py'
       - '.github/workflows/godot-ci.yml'
   push:
@@ -12,6 +17,11 @@ on:
     paths:
       - 'examples/godot/**'
       - 'tools/studio_godot_check.py'
+      - 'tools/studio_integrate.py'
+      - 'tools/studio_composer.py'
+      - 'tools/studio_director.py'
+      - 'core/library/**'
+      - 'tests/test_studio_integrate.py'
       - 'tests/test_studio_godot_check.py'
       - '.github/workflows/godot-ci.yml'
   workflow_dispatch:
@@ -35,6 +45,8 @@ jobs:
           persist-credentials: false
       - name: Test validation runner
         run: python3 -m unittest discover -s tests -p test_studio_godot_check.py -v
+      - name: Test integration planner
+        run: python3 -m unittest discover -s tests -p test_studio_integrate.py -v
       - name: Install official Godot 4.3 compatibility baseline
         shell: bash
         run: |

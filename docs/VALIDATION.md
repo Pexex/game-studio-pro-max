@@ -162,3 +162,7 @@ Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513
 [Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. Added 45 Persistence checks and one scene; structural references checked. No engine result for new code, fault-injection/crash testing or manual playtest. Virtual display VSync warnings observed in successful prior run; no engine errors in actual suites/scenes.
 
 Six additional Persistence checks cover future schema beyond writer range and simulated interrupted rename recovery. New CI pending; not real power-loss testing.
+
+## Persistence baseline and Integration Kit
+
+[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. Recorded 64 runtime blob fingerprints from the successful commit tree. Twelve new Python planner tests defined; CI pending. No actual pilot integration or manual playtest.

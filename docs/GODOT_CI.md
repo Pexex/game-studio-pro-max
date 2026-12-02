@@ -27,3 +27,7 @@ Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513
 ## Strategy baseline
 
 [Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. VSync warnings under Xvfb do not invalidate the successful smoke checks. Persistence extension pending.
+
+## Persistence baseline and planner gate
+
+[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. The planner's twelve Python tests now run before the engine install. The baseline manifest is historical, not automatically promoted by a passing CI. Update evidence only after checking the actual successful run and source tree.

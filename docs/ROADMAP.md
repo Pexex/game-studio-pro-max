@@ -89,3 +89,7 @@
 - [x] Strategy CI: 231 checks and nine OpenGL scenes passed
 - [x] Persistence candidate: bounded versioned JSON, digest, backup recovery, migrations and narrative adapter
 - [ ] Persistence CI and crash/fault-injection testing; Integration Kit and pilot projects
+
+- [x] Persistence CI: 276 checks, ten OpenGL scenes passed
+- [x] Integration planner, evidence manifest and pilot proposals
+- [ ] Confirm planner CI; inspect actual pilot repositories and approve scoped integration
