@@ -156,3 +156,16 @@ class OptimizationTests(unittest.TestCase):
         entries[0]["packet"]["context"]["context"] += "tampered"
         with self.assertRaises(ValueError):
             self.record(self.task, entries)
+
+    def test_started_untracked_task_and_changed_ledger_visible(self):
+        self.record(self.task, self.finish(self.task))
+        self.new_task()
+        result = report(self.vault, self.project, "inventory")
+        self.assertEqual(result["coverage"]["unreviewed_or_unrecorded"], 1)
+        _, _, ledger, _ = paths(self.vault, self.project)
+        data = json.loads(ledger.read_text(encoding="utf-8"))
+        data["attempts"][0]["total_tokens"] += 1
+        ledger.write_text(json.dumps(data), encoding="utf-8")
+        result = report(self.vault, self.project, "inventory")
+        self.assertEqual(result["coverage"]["stale_observations"], 1)
+        self.assertEqual(result["comparisons"], [])

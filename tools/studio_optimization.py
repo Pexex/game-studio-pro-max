@@ -26,7 +26,8 @@ ROW_KEYS = {"task_id", "task_sha256", "group", "cohort", "variant", "quality", "
             "accounted_tokens", "unknown_attempts", "failed_attempts", "context_chars",
             "eligible", "exclusions"}
 COHORT_KEYS = {"host", "owner", "reviewer", "operation", "complexity", "risk",
-               "profile", "review_pair", "acceptance_sha256", "skill_set_sha256",
+               "profile", "review_pair", "review_profile", "review_routing_sha256",
+               "acceptance_sha256", "skill_set_sha256",
                "cross_domain", "uncertain"}
 
 
@@ -61,12 +62,12 @@ def valid_cohort(value):
             and value["host"] in HOSTS and value["operation"] in ("design", "implement", "summarize")
             and value["complexity"] in ("routine", "standard", "complex", "critical")
             and value["risk"] in ("low", "medium", "high", "critical")
-            and value["profile"] in ("T1", "T2", "T3", "T4")
+            and all(value[k] in ("T1", "T2", "T3", "T4") for k in ("profile", "review_profile"))
             and all(text(value[k], 64) for k in ("owner", "reviewer"))
             and value["owner"] != value["reviewer"]
             and valid_pair(value["review_pair"])
             and all(isinstance(value[k], str) and SHA.fullmatch(value[k])
-                    for k in ("acceptance_sha256", "skill_set_sha256"))
+                    for k in ("acceptance_sha256", "skill_set_sha256", "review_routing_sha256"))
             and all(type(value[k]) is bool for k in ("cross_domain", "uncertain")))
 
 
@@ -234,7 +235,8 @@ def observation(task, attempts, entries, quality, note, evidence):
         a, b = owners[0], reviews[0]
         cohort = {"host": a["host"], "owner": task["plan"]["owner"], "reviewer": task["plan"]["reviewer"],
                   "operation": a["operation"], "complexity": a["routing"]["complexity"], "risk": a["routing"]["risk"],
-                  "profile": a["profile"], "review_pair": b["pair"],
+                  "profile": a["profile"], "review_pair": b["pair"], "review_profile": b["profile"],
+                  "review_routing_sha256": digest({k: v for k, v in b["routing"].items() if k != "failures"}),
                   "acceptance_sha256": digest(task["plan"]["acceptance"]),
                   "skill_set_sha256": digest([a["skills"], b["skills"]]),
                   "cross_domain": a["routing"]["cross_domain"], "uncertain": a["routing"]["uncertain"]}
@@ -281,12 +283,19 @@ def report(vault, project, group):
     all_rows = records(registry(vault, project))
     rows = [r for r in all_rows if r["group"] == group]
     ledger_tasks = {r["task_id"] for r in ledger}
+    directory = task_path(vault, project, "TASK-" + "0"*32).parent
+    task_ids = set(ledger_tasks)
+    for path in directory.glob("TASK-*.md"):
+        task_ids.add(path.stem)
+        if len(task_ids) > 1000:
+            raise ValueError("Evaluation task scan limit exceeded")
     coverage = {"tracked_tasks": 0, "evaluated_tasks": 0, "unreviewed_or_unrecorded": 0,
                 "stale_observations": 0, "excluded_observations": 0}
     groups, exclusions = {}, {}
-    for task_id in sorted(ledger_tasks):
+    for task_id in sorted(task_ids):
         task = read(task_path(vault, project, task_id))
-        if task["plan"].get("evaluation_group") != group:
+        if task["plan"].get("evaluation_group") != group or (
+                task_id not in ledger_tasks and task["status"] in ("proposed", "approved", "cancelled")):
             continue
         coverage["tracked_tasks"] += 1
         row = next((r for r in rows if r["task_id"] == task_id), None)
@@ -295,7 +304,12 @@ def report(vault, project, group):
             continue
         coverage["evaluated_tasks"] += 1
         current = [r for r in ledger if r["task_id"] == task_id]
-        if digest(task) != row["task_sha256"] or [r["dispatch_id"] for r in current] != row["attempt_ids"]:
+        if (digest(task) != row["task_sha256"] or [r["dispatch_id"] for r in current] != row["attempt_ids"]
+                or any(r["status"] == "reserved" for r in current)
+                or sum(r["total_tokens"] or 0 for r in current) != row["reported_tokens"]
+                or sum(charge(r) for r in current) != row["accounted_tokens"]
+                or sum(r["total_tokens"] is None for r in current) != row["unknown_attempts"]
+                or sum(r["status"] != "completed" for r in current) != row["failed_attempts"]):
             coverage["stale_observations"] += 1
             continue
         if not row["eligible"]:
@@ -310,7 +324,7 @@ def report(vault, project, group):
         stats = [{"model": pair[0], "effort": pair[1], **metrics(sample)}
                  for pair, sample in sorted(variants.items())]
         comparisons.append({"cohort_sha256": key, "dimensions": next(iter(variants.values()))[0]["cohort"],
-                            "variants": stats})
+                            "variant_count": len(stats), "variants": stats[:10]})
         # Do not recommend a pilot from an incomplete or quality-filtered cohort.
         if any(coverage[k] for k in ("unreviewed_or_unrecorded", "stale_observations", "excluded_observations")):
             continue
