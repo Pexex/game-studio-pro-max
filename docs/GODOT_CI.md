@@ -9,3 +9,7 @@ The standard-library Python runner discovers test_*.gd scripts and demo/*.tscn s
 Local usage (no GitHub account or cloud service required): `python -m tools.studio_godot_check --godot /path/to/godot`. On Windows pass the path to the console executable. Requires Python and a locally installed Godot; it will not install the engine.
 
 The six Python unit tests for the runner passed locally with simulated output and a mocked runner. They do not exercise the engine. All 137 Godot checks and six scene smoke checks remain unverified until a real workflow or local run produces successful logs for a specific commit. A passing run does not replace manual editor/input review or playtests. Keep catalog status candidate-unexecuted until actual evidence is recorded; future status should identify the engine version, platform, commit and exact validation coverage.
+
+## Recorded run
+
+[Run 46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814), commit e15adc298d5523102219c76a730096e7bcf3464a, completed successfully on Ubuntu 24.04 x86_64 with Godot 4.3.stable.official.77dcf97d8. All 137 checks in five suites, six scene smokes and six Python runner tests passed. The earlier pending statement is superseded for this exact baseline. Catalog status headless-verified records only that evidence, not full compatibility or playtests. Farming extension awaits its own run.

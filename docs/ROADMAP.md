@@ -69,3 +69,7 @@
 - [x] Add optional Godot CI and locally runnable headless validation harness
 - [ ] Obtain and record a real engine CI run; correct failures before extending candidate packs
 - [ ] Validate a supported Godot release and manually review input/rendering
+
+- [x] First Godot 4.3 CI run: 137 checks and six scene smokes passed (run 46860394814)
+- [x] Farming candidates: calendar, weather, crop growth and inventory integration
+- [ ] Validate Farming extension in CI; review manual playability and supported engine release

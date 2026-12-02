@@ -2,7 +2,7 @@
 
 Five reusable GDScript RefCounted components, a training model, a Control-based interactive demo and a headless test script. Target: Godot 4.3 or newer (compatibility renderer). No external assets, packages, inference APIs, network services or global engine settings. The implementation examples are separate from the engine-neutral pattern catalog.
 
-**Status: candidate, not executed in Godot.** Godot and GDScript linters are unavailable in the authoring container. File and resource references were inspected structurally; runtime parsing, tests, rendering, input and behavior have not been verified. Treat the code as a starting point, not a certified implementation.
+**Historical initial status: candidate, not executed in Godot. See the current evidence below.** Godot and GDScript linters are unavailable in the authoring container. File and resource references were inspected structurally; runtime parsing, tests, rendering, input and behavior have not been verified. Treat the code as a starting point, not a certified implementation.
 
 ## Open and test
 
@@ -60,3 +60,7 @@ See [Platformer & Inventory Kit](GODOT_PLATFORMER_INVENTORY.md) for four additio
 ## Automated validation
 
 See [Godot validation gate](GODOT_CI.md) for the optional public-repository CI and local headless runner. Passing runner unit tests are not evidence that GDScript passed.
+
+## Current evidence and Farming extension
+
+The first CI run [46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814) passed all 137 checks and six scene smoke checks on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64, commit e15adc298d5523102219c76a730096e7bcf3464a. Nineteen existing entries are now headless-verified with that exact evidence; not playtested. Earlier pending statements above describe their original authoring stages. [Farming Kit](GODOT_FARMING.md) adds three candidates, one scene and 29 written checks. New code awaits CI. Total: 22 entries, seven scenes, 166 written checks.

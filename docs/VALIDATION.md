@@ -140,3 +140,7 @@ Four components, encounter model, scene and 38 explicit written checks. Mechanic
 ## Godot validation infrastructure
 
 Executed six Python runner tests locally (six passed, Python standard library). Source/test blobs verified against local hashes. Added optional public-repository workflow for official Godot 4.3, editor import, five GDScript suites (137 written checks), six scene smoke checks. No Godot runtime locally; CI result pending. No existing Python suites rerun for this change.
+
+## First engine CI and Farming extension
+
+Run [46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814) at e15adc298d5523102219c76a730096e7bcf3464a: official Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64; six Python runner tests, editor import, five GDScript suites (137/137 checks), six 30-frame scene smoke checks, all successful. Recorded evidence in the 19 existing catalog entries. No manual rendering/input or playtest evidence. Added three Farming candidates, one scene and 29 written checks; structural references checked; new CI pending.
