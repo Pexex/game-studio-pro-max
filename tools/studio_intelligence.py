@@ -68,9 +68,16 @@ def main():
     p.add_argument("--failures", type=int, default=0)
     for flag in ("cross-domain", "uncertain", "material"):
         p.add_argument("--" + flag, action="store_true")
+    p.add_argument("--inventory", type=Path, help="Explicit current-host model/effort inventory JSON")
     a = p.parse_args()
     try:
+        inventory = a.inventory
+        del a.inventory
         result = recommend(**vars(a))
+        if inventory is not None:
+            from tools.studio_model_registry import select
+            with inventory.open('r', encoding='utf-8') as stream:
+                result = select(result, stream.read(12001))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         p.exit(2, "Error: %s\n" % exc)
     print(json.dumps(result, ensure_ascii=False, indent=2))

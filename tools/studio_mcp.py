@@ -14,6 +14,7 @@ from tools.studio_checkpoint import resume
 from tools.studio_pack import catalog, make_pack, safe_file
 from tools.studio_mcp_design import DESIGN_NAMES, design_call
 from tools.studio_intelligence import recommend
+from tools.studio_model_registry import select as select_native_pair
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = ('2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25')
@@ -82,7 +83,7 @@ TOOLS = [
           'risk': {'type': 'string', 'enum': ['low', 'medium', 'high', 'critical']},
           'failures': {'type': 'integer', 'minimum': 0, 'maximum': 3},
           'cross_domain': {'type': 'boolean'}, 'uncertain': {'type': 'boolean'},
-          'material': {'type': 'boolean'}}, ('role', 'host', 'operation', 'complexity', 'risk')),
+          'material': {'type': 'boolean'}, 'inventory_json': {'type': 'string', 'maxLength': 12000}}, ('role', 'host', 'operation', 'complexity', 'risk')),
 ]
 SCHEMAS = {t['name']: t['inputSchema'] for t in TOOLS}
 
@@ -167,7 +168,10 @@ class Hub:
     def call(self, name, args):
         validate_args(name, args)
         if name == 'studio_intelligence':
-            return recommend(root=self.root, **args)
+            params = dict(args)
+            inventory = params.pop('inventory_json', None)
+            result = recommend(root=self.root, **params)
+            return select_native_pair(result, inventory) if inventory is not None else result
         if name in DESIGN_NAMES:
             return design_call(self.root, name, args)
         if name == 'studio_queue':

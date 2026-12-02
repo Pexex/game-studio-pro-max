@@ -105,3 +105,6 @@
 
 - [x] Adaptive Intelligence Router candidate: five profiles, all 41 role defaults, deterministic CLI and MCP recommendation
 - [ ] Native model capability mapping, structured delegation and actual token measurement (validation deferred)
+
+- [x] Native model/effort pair selection from explicit current-host inventory (candidate)
+- [ ] Discover and apply actual host-supported model/effort controls; calibrate relative ranks (deferred)
