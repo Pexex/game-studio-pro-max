@@ -148,3 +148,7 @@ Run [46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/4686
 ## Farming CI and Sports extension
 
 [Run 46862080521](https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521) at d135b37935a9540047bf9c0784d682db2e068967: six Python runner tests, editor import, six GDScript suites (166/166 checks), seven scene smokes passed on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 22 existing entries. Added two Sports candidates and 28 checks; structural references checked, new CI pending. No manual playtest or real-world calibration.
+
+## Sports CI failure and correction
+
+Run 46862655750 at e88da1b3af92941be3329df65dc413ec0b1f66a7: all 194 checks passed, but sports_lab.tscn failed (dummy mesh_get_surface_count null errors). Corrected primitive material assignment and introduced real OpenGL scene smoke checks with Xvfb and software Mesa; headless tests and strict error gate retained. Eight Python runner tests defined. New CI pending; no manual playtest.

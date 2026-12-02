@@ -15,10 +15,10 @@ func _ready() -> void:
 	var sphere := SphereMesh.new()
 	sphere.radius = 0.09
 	sphere.height = 0.18
-	_ball.mesh = sphere
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.95, 0.82, 0.12)
-	_ball.material_override = material
+	sphere.material = material
+	_ball.mesh = sphere
 	add_child(_ball)
 	var camera := Camera3D.new()
 	add_child(camera)
@@ -40,12 +40,12 @@ func _box(size: Vector3, location: Vector3, color: Color) -> void:
 	var instance := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	instance.mesh = mesh
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	if color.a < 1.0:
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	instance.material_override = material
+	mesh.material = material
+	instance.mesh = mesh
 	add_child(instance)
 	instance.position = location
 

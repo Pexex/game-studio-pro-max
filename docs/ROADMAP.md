@@ -77,3 +77,7 @@
 - [x] Farming CI: 166/166 checks and seven scenes passed (run 46862080521)
 - [x] Sports candidates: analytic 3D ballistics, court impact, charged-shot training scene
 - [ ] Sports CI, player movement, rally, real-world calibration and manual playtest
+
+- [x] Diagnose Sports CI: 194 checks passed; dummy renderer failed scene smoke
+- [x] Add actual OpenGL smoke mode and correct primitive material assignment
+- [ ] Confirm corrected CI before promoting Sports candidates

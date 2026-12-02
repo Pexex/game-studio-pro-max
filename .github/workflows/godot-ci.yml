@@ -52,5 +52,10 @@ jobs:
           mv Godot_v4.3-stable_linux.x86_64 godot
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
           ./godot --version
-      - name: Run headless suites and smoke scenes
-        run: python3 -m tools.studio_godot_check --godot godot
+      - name: Run headless suites and real OpenGL scene smoke checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          command -v xauth
+          xvfb-run -a -s "-screen 0 1280x800x24" env LIBGL_ALWAYS_SOFTWARE=1 python3 -m tools.studio_godot_check --godot godot --render-scenes
