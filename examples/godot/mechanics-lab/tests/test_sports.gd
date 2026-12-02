@@ -45,7 +45,7 @@ func _initialize() -> void:
 	var model = Sports.new()
 	check(not model.release(), "release without charge")
 	check(model.begin_charge() and not model.begin_charge(), "single charge")
-	for i in range(30):
+	for i in range(26):
 		model.charge.advance()
 	check(model.release() and model.active and model.attempts == 1, "launch")
 	check(not model.begin_charge() and not model.release(), "no concurrent shot")
