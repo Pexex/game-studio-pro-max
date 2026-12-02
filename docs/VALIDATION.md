@@ -166,3 +166,8 @@ Six additional Persistence checks cover future schema beyond writer range and si
 ## Persistence baseline and Integration Kit
 
 [Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. Recorded 64 runtime blob fingerprints from the successful commit tree. Thirteen new Python planner tests defined; CI pending. No actual pilot integration or manual playtest.
+
+## Integration Kit verification and release gate
+
+[Run 46866831525](https://github.com/Pexex/game-studio-pro-max/actions/runs/46866831525) at `2feede06788bae62c32b541616bb15934b08180a`: 13/13 Integration Kit Python tests, 8/8 validation runner tests, 276/276 GDScript checks, editor import and ten OpenGL scene smoke checks passed on official Godot 4.3, Ubuntu 24.04 x86_64.
+The full Python suite is now requested by CI, not yet recorded as passing at the new head. Reference-lab verification does not certify native host integration, supported Godot versions or real-project playability.

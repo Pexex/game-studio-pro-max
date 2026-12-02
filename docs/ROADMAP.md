@@ -45,7 +45,8 @@
 - [ ] Equal-time combat comparisons, dynamic encounters, drag/spin and three-dimensional sports physics, multi-variable experiments
 - [x] First Godot implementation candidate pack: five components, integrated training demo and headless test script
 - [x] Platformer and Inventory candidates: four components, two scenes, 25 additional written checks
-- [ ] Run all Godot headless checks and scene smoke; validate inputs and rendering in the editor
+- [x] Run all Godot reference headless checks and OpenGL scene smoke
+- [ ] Manually validate inputs and rendering in the editor
 - [ ] Full end-to-end design pilot and playtest evidence
 ## Milestone 2 — Integrations
 - [x] Local read-only Studio MCP Hub: six tools, project scope and bounded responses
@@ -67,12 +68,13 @@
 - [ ] Card Game priority/interrupts, reactive triggers, targeting, persistence and real engine validation
 
 - [x] Add optional Godot CI and locally runnable headless validation harness
-- [ ] Obtain and record a real engine CI run; correct failures before extending candidate packs
+- [x] Obtain and record real engine CI runs; correct failures before extending candidate packs
 - [ ] Validate a supported Godot release and manually review input/rendering
 
 - [x] First Godot 4.3 CI run: 137 checks and six scene smokes passed (run 46860394814)
 - [x] Farming candidates: calendar, weather, crop growth and inventory integration
-- [ ] Validate Farming extension in CI; review manual playability and supported engine release
+- [x] Validate Farming extension in CI
+- [ ] Review manual playability and supported engine release
 
 - [x] Farming CI: 166/166 checks and seven scenes passed (run 46862080521)
 - [x] Sports candidates: analytic 3D ballistics, court impact, charged-shot training scene
@@ -80,16 +82,21 @@
 
 - [x] Diagnose Sports CI: 194 checks passed; dummy renderer failed scene smoke
 - [x] Add actual OpenGL smoke mode and correct primitive material assignment
-- [ ] Confirm corrected CI before promoting Sports candidates
+- [x] Confirm corrected CI before promoting Sports candidates
 
 - [x] Corrected Sports CI passed all 194 checks and eight OpenGL scenes
 - [x] Strategy candidates: cardinal grid, binary line of sight, fixed turn cycle and AP reuse
-- [ ] Strategy CI, initiative, cover and playtest
+- [x] Strategy CI
+- [ ] Initiative, partial cover and playtest
 
 - [x] Strategy CI: 231 checks and nine OpenGL scenes passed
 - [x] Persistence candidate: bounded versioned JSON, digest, backup recovery, migrations and narrative adapter
-- [ ] Persistence CI and crash/fault-injection testing; Integration Kit and pilot projects
+- [x] Persistence CI
+- [ ] Crash/fault-injection testing and pilot projects
 
 - [x] Persistence CI: 276 checks, ten OpenGL scenes passed
 - [x] Integration planner, evidence manifest and pilot proposals
-- [ ] Confirm planner CI; inspect actual pilot repositories and approve scoped integration
+- [x] Confirm planner CI: 13 tests passed
+- [x] Define private pilot protocol and measurement template
+- [ ] Full Python regression at final PR head; human merge approval
+- [ ] Inspect actual pilot source and approve scoped integration

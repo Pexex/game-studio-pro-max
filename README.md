@@ -118,3 +118,7 @@ game-studio-pro-max/
 Abra uma issue ou pull request com escopo, evidências de testes e fontes. O código e os documentos originais usam licença MIT. As skills de design partem de uma pesquisa parcial sobre CandleSan, sem alegar análise integral de transcrições. A arquitetura de roteamento incorpora conceitos de Agentic Awesome Skills, com atribuição documentada.
 
 [CandleSan](https://www.youtube.com/@candlesan) · [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/game-development) · [MIT LICENSE](LICENSE)
+
+## Protocolo dos pilotos
+
+[Integration Kit](docs/INTEGRATION_KIT.md) · [Protocolo dos pilotos](docs/PILOT_PROTOCOL.md)

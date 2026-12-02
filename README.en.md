@@ -118,3 +118,7 @@ game-studio-pro-max/
 Open an issue or pull request with scope, test evidence and sources. Original code and documentation are MIT licensed. Game design skills draw on a partial CandleSan study; no claim of complete transcript analysis. The routing architecture adapts concepts from Agentic Awesome Skills with documented attribution.
 
 [CandleSan](https://www.youtube.com/@candlesan) · [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills/tree/main/skills/game-development) · [MIT LICENSE](LICENSE)
+
+## Pilot protocol
+
+[Integration Kit](docs/INTEGRATION_KIT.md) · [Pilot protocol](docs/PILOT_PROTOCOL.md)

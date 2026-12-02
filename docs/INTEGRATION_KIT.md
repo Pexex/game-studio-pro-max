@@ -26,6 +26,8 @@ Default adds reference dependencies unless explicitly excluded. Use --no-depende
 ```bash
 python -m unittest discover -s tests -p test_studio_integrate.py -v
 ```
-Thirteen tests defined, including actual catalog pilot plans, byte mismatch, new resource, deduplication, exclusions, literal resource closure, candidate status and path rejection. CI execution pending. No actual pilot repository inspected or changed.
+Thirteen tests defined, including actual catalog pilot plans, byte mismatch, new resource, deduplication, exclusions, literal resource closure, candidate status and path rejection. [Run 46866831525](https://github.com/Pexex/game-studio-pro-max/actions/runs/46866831525) at `2feede06788bae62c32b541616bb15934b08180a`: 13/13 Integration Kit Python tests, 8/8 validation runner tests, 276/276 GDScript checks, editor import and ten OpenGL scene smoke checks passed on official Godot 4.3, Ubuntu 24.04 x86_64. No actual pilot repository inspected or changed.
 
 The scanner ignores ordinary path strings (including intentionally invalid test fixtures), but rejects missing literal preload/load targets. It is not a parser. Exact byte checks may mark CRLF-converted Windows checkouts stale; use the original Git bytes for reference evidence.
+
+See [Pilot protocol](PILOT_PROTOCOL.md) for controlled evaluation in a private game checkout.
