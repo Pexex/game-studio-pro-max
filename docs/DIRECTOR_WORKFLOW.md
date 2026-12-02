@@ -38,3 +38,7 @@ Configure project-local policy before delegation when budget accounting is neede
 ## Reviewed project memory
 
 Specialists propose scoped claims with evidence references and source task. Producer reviews after task closure; hypotheses cannot become active knowledge. Explicitly resolve competing claims and superseded IDs before preparing a new task. Include required_memory_ids in approved plans; no automatic promotion or whole-registry context. See [Shared Memory](SHARED_MEMORY.md).
+
+## Parallel wave
+
+Declare exact read/write scopes and parallel_safe before task approval. Use studio_parallel to preview started tasks, prepare each native packet, reserve the wave atomically, and confirm native permissions before launch. Review and unknown scope remain exclusive. Inspect actual results and settle stopped sessions before transitioning tasks. See [Parallel Orchestration](PARALLEL_ORCHESTRATION.md).

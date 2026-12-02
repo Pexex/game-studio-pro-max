@@ -121,6 +121,9 @@ def create(vault, project, plan):
     if "reviewer" not in plan or plan["owner"] in ("executive-producer", plan["reviewer"]) or plan["reviewer"] == "executive-producer":
         raise ValueError("Invalid reviewer or owner")
     priority, dependencies = scheduling(plan)
+    if "parallel_safe" in plan:
+        from tools.studio_parallel import scope
+        scope(plan)
     for dep in dependencies:
         if read(task_path(vault, project, dep))["status"] == "cancelled":
             raise ValueError("Cannot depend on a cancelled task")

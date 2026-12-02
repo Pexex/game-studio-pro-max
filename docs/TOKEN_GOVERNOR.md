@@ -39,3 +39,7 @@ Use the actual dispatch ID and total reported by the native client for that atte
 Reservation rechecks task revision, phase, dependencies, packet integrity, policy digest, attempt number and current capacity under an exclusive local lock. Duplicate dispatch IDs are refused. One unsettled attempt per task. A crashed process may leave ledger.lock; inspect and reconcile before manually removing a stale lock. Atomic replacement avoids partial writes, but no distributed lock, signature, tamper-proof audit or hard host enforcement. A trusted operator can bypass local controls; the native client must honor the workflow. Ledger limited to 1000 attempts / 1 MiB; no rollover implemented.
 
 MCP studio_budget reports aggregates only. No write tools. Native handoff still requires actual approval, model/effort verification and host permissions. Never claim a reservation is a measured token count or that reported totals capture all parent/session/tool overhead. Actual Codex pilot remains deferred.
+
+## Concurrent admission
+
+Single and batch reservations share the same ledger lock, enforce a maximum of four active recorded attempts, and refuse conflicting or undeclared concurrent scopes. Review remains exclusive. Batch admission is all-or-none; settle only after confirming native execution has stopped. See [Parallel Orchestration](PARALLEL_ORCHESTRATION.md).

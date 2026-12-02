@@ -207,7 +207,11 @@ def save(path, rows):
             os.unlink(name)
 
 
-def reserve(vault, project, packet):
+def reservation_row(vault, project, packet, policy, rows):
+    from tools.studio_parallel import admission
+    from tools.studio_memory import required_sources
+    import hashlib
+
     contract = packet["contract"]
     dispatch_id = packet["dispatch_id"]
     if (packet["status"] != "awaiting-native-confirmation"
@@ -215,25 +219,51 @@ def reserve(vault, project, packet):
             or contract["project"] != project or packet["authorization"] != "none"
             or contract["context_sha256"] != digest(packet["context"])):
         raise ValueError("Inconsistent dispatch packet")
+    path = task_path(vault, project, contract["task_id"])
+    task = read(path)
+    phase, role = contract["phase"], contract["role"]
+    if (phase not in ("owner", "review") or role != task["plan"][phase if phase == "owner" else "reviewer"]
+            or task["status"] != ("in_progress" if phase == "owner" else "submitted")
+            or digest(task) != contract["task_sha256"] or blockers(vault, project, task)):
+        raise ValueError("Task changed or phase is not eligible")
+    memory = required_sources(path.parent.parent, task["plan"])
+    included = {m["key"]: m["sha256"] for m in packet["context"]["manifest"]
+                if m["status"] == "included" and m["required"]}
+    if any(included.get("memory:" + key) != hashlib.sha256(body.encode("utf-8")).hexdigest()
+           for key, body in memory.items()):
+        raise ValueError("Reviewed memory changed; prepare a fresh packet")
+    if any(r["dispatch_id"] == dispatch_id for r in rows):
+        raise ValueError("Dispatch already recorded; never reserve twice")
+    decision = evaluate(policy, rows, task["id"], phase, role, task["plan"]["reviewer"] is not None)
+    if decision["status"] != "candidate" or contract.get("budget") != binding(decision):
+        raise ValueError("Budget changed or blocked; prepare a fresh packet")
+    admission(vault, project, rows, task, phase)
+    return {"dispatch_id": dispatch_id, "task_id": task["id"], "phase": phase, "role": role,
+            "model": contract["model"], "effort": contract["effort"],
+            "reserved_tokens": decision["reservation_tokens"], "status": "reserved",
+            "total_tokens": None, "created": now(), "settled": None}
+
+
+def reserve_many(vault, project, packets):
+    from tools.studio_parallel import MAX_ACTIVE
+    if not isinstance(packets, list) or not 1 <= len(packets) <= MAX_ACTIVE:
+        raise ValueError("Expected 1..4 dispatch packets")
+    if len({p["contract"]["host"] for p in packets}) != 1:
+        raise ValueError("A batch must use the same native host")
     with locked(vault, project) as ledger:
         policy, rows = state(vault, project)
-        task = read(task_path(vault, project, contract["task_id"]))
-        phase, role = contract["phase"], contract["role"]
-        if (phase not in ("owner", "review") or role != task["plan"][phase if phase == "owner" else "reviewer"]
-                or task["status"] != ("in_progress" if phase == "owner" else "submitted")
-                or digest(task) != contract["task_sha256"] or blockers(vault, project, task)):
-            raise ValueError("Task changed or phase is not eligible")
-        if any(r["dispatch_id"] == dispatch_id for r in rows):
-            raise ValueError("Dispatch already recorded; never reserve twice")
-        decision = evaluate(policy, rows, task["id"], phase, role, task["plan"]["reviewer"] is not None)
-        if decision["status"] != "candidate" or contract.get("budget") != binding(decision):
-            raise ValueError("Budget changed or blocked; prepare a fresh packet")
-        row = {"dispatch_id": dispatch_id, "task_id": task["id"], "phase": phase, "role": role,
-               "model": contract["model"], "effort": contract["effort"],
-               "reserved_tokens": decision["reservation_tokens"], "status": "reserved",
-               "total_tokens": None, "created": now(), "settled": None}
-        save(ledger, rows + [row])
-    return {"status": "reserved", "attempt": row, "authorization": "none",
+        added = []
+        for packet in packets:
+            added.append(reservation_row(vault, project, packet, policy, rows + added))
+        # One ledger write: any rejected member leaves the original ledger intact.
+        save(ledger, rows + added)
+    return {"status": "reserved", "attempts": added, "authorization": "none",
+            "limitations": "Atomic local accounting only; no agent invocation or filesystem enforcement."}
+
+
+def reserve(vault, project, packet):
+    result = reserve_many(vault, project, [packet])
+    return {"status": "reserved", "attempt": result["attempts"][0], "authorization": "none",
             "limitations": "Accounting reservation only; no permission or native invocation."}
 
 

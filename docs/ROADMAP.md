@@ -129,3 +129,6 @@
 
 - [x] Shared Memory Engine: reviewed project-local claims, explicit topic replacement, provenance, conflict audit, mandatory context IDs and read-only MCP retrieval
 - [ ] Evidence-aware parallel scheduling and measured optimization; live Codex pilot remains deferred
+
+- [x] Parallel Orchestration Engine: conservative wave preview, declared read/write scopes, dependency/priority gates, aggregate budget simulation and atomic batch reservation on the existing ledger
+- [ ] Native parallel invocation, actual diff isolation, measured throughput and evidence-driven optimization; Codex pilot deferred

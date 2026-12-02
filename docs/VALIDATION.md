@@ -201,3 +201,7 @@ The producer clarified that only real Codex client/pilot validation is deferred.
 Token Governor commit 47f6624 has no visible CI run at last inspection; do not promote its 12 tests to passed. Shared Memory adds 11 offline regression tests for proposal/review, provenance gates, conflicts, supersession, required context, MCP isolation and locking. New CI requested by normal commit; results pending. Last confirmed successful full CI: 46914466735 (169 Python tests, 276 Godot checks, ten scenes).
 
 Follow-up: preserve direct-script compatibility for task/pack CLIs and validate required memory IDs at task creation, approval and start. Added one more offline test (12 memory tests total). CI remains unconfirmed.
+
+## Parallel scheduling validation
+
+Thirteen new offline tests added. Full CI requested by normal commit. Token Governor and Shared Memory CI still unconfirmed; last successful run 46914466735. No native Codex test executed. Local container cannot resolve github.com for checkout; no local full-suite claim.

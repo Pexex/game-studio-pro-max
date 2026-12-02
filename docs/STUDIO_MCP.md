@@ -117,3 +117,7 @@ Fourteen read-only tools. studio_budget reports configured allowances and aggreg
 ## Shared Memory (MCP 0.8.0)
 
 Fifteen read-only tools. studio_memory returns approved active project claims with evidence references and provenance; no proposal or approval mutation. Context packer preserves explicitly required memory IDs, refusing superseded or unapproved IDs. See [Shared Memory](SHARED_MEMORY.md).
+
+## Parallel Orchestration (MCP 0.9.0)
+
+Sixteen read-only tools. studio_parallel previews a bounded wave of started tasks using declared read/write scopes, outstanding reservations and aggregate local budget. No reservation, task transition or launch. See [Parallel Orchestration](PARALLEL_ORCHESTRATION.md).
