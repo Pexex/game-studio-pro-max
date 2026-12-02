@@ -175,3 +175,7 @@ The full Python suite is now requested by CI, not yet recorded as passing at the
 ## MCP design library extension (validation deferred)
 
 Four read-only tools added to the six-tool baseline. Atlas metadata, paginated composition and Godot integration proposals, and bounded reference-by-ID reads. Proposal and document digests support consistency checks across pages. Existing tool-count assertion updated for the new public interface; no new test suite or manual execution performed. Commit requests CI skip; historical evidence remains tied to earlier commits. No real game modified.
+
+## Native model catalog discovery (candidate, validation deferred)
+
+Added opt-in Codex metadata-only stdio discovery, operator picker import, one-hour snapshot freshness, separate authorized policy intersection, optional MCP startup binding and director guidance. No subprocess, model query, inference or new test executed during development. No change to prior evidence; [skip ci] requested. Claude/Antigravity discovery remains operator-assisted, all actual native controls unverified.

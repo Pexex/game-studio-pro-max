@@ -108,3 +108,8 @@
 
 - [x] Native model/effort pair selection from explicit current-host inventory (candidate)
 - [ ] Discover and apply actual host-supported model/effort controls; calibrate relative ranks (deferred)
+
+- [x] Candidate Codex app-server model/list discovery; normalized operator picker import for other native clients
+- [x] Expiring native catalog, authorized policy intersection and reusable MCP-bound files
+- [ ] Validate live discovery, account identity and native application per task (deferred)
+- [ ] Structured delegation contracts and token governor

@@ -69,12 +69,19 @@ def main():
     for flag in ("cross-domain", "uncertain", "material"):
         p.add_argument("--" + flag, action="store_true")
     p.add_argument("--inventory", type=Path, help="Explicit current-host model/effort inventory JSON")
+    p.add_argument("--catalog", type=Path, help="Recently observed native picker snapshot")
+    p.add_argument("--policy", type=Path, help="Local model/effort capability and inclusion policy")
     a = p.parse_args()
     try:
-        inventory = a.inventory
-        del a.inventory
+        inventory, catalog, policy = a.inventory, a.catalog, a.policy
+        del a.inventory, a.catalog, a.policy
+        if (catalog is None) != (policy is None) or (inventory is not None and catalog is not None):
+            raise ValueError("Use either inventory or catalog plus policy")
         result = recommend(**vars(a))
-        if inventory is not None:
+        if catalog is not None:
+            from tools.studio_native_catalog import read_json, resolve
+            result = resolve(result, read_json(catalog), read_json(policy))
+        elif inventory is not None:
             from tools.studio_model_registry import select
             with inventory.open('r', encoding='utf-8') as stream:
                 result = select(result, stream.read(12001))

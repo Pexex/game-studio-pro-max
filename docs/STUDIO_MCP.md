@@ -97,3 +97,7 @@ Call studio_atlas with {"kind":"mechanics","query":"inventory"}. Then studio_com
 For one document use studio_reference with {"kind":"mechanics","id":"inventory","chars":4000}. Kinds: mechanics, genres, styles, skills, roles. Accepts IDs, not paths. Catalog mapping must match the fixed directory; skills resolve to their own SKILL.md, roles must be registered. At most 65,536 bytes per document and 6,000 characters per page (default 4,000). Continue with next_offset and expected_sha256; a changed document is refused. Digest is of original bytes. All new tools retain the 32,000-byte response ceiling. If a page is too large, reduce limit or chars. No arbitrary file read, execution, automatic vault preload or task approval. Historical Godot evidence is not a target compatibility guarantee. No new tool execution or live host validation yet; validation intentionally deferred.
 
 See [Adaptive Intelligence](ADAPTIVE_INTELLIGENCE.md) for the advisory routing policy. No model is launched or configured by MCP.
+
+## Native catalog binding (MCP 0.4.0 candidate)
+
+Optional startup arguments --native-catalog and --native-policy bind operator-selected private JSON files; both are required together. studio_intelligence reads those files without spawning the host, rejects caller inventory overrides and intersects fresh picker metadata with the local authorized model/effort policy. See [Native model discovery](NATIVE_MODEL_DISCOVERY.md). No automatic execution, permissions or inferred account entitlement.

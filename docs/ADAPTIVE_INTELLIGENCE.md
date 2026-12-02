@@ -14,7 +14,7 @@ These are character targets, not actual tokens or enforceable host limits. Prese
 
 ## Native hosts
 
-Codex, Claude Code and Antigravity are separate native environments. The router does not assume that any named model, effort parameter, subscription entitlement, or cross-provider delegation is available. It returns model=null until a host-specific authorized capability mapping is established. The parent chooses a suitable available model and effort using the host's actual controls, or uses a manual handoff. No direct inference APIs, model downloads, extra paid subscriptions or silent fallback to a weaker model. If a required capability is unavailable, stop and ask. An explicit current-host inventory can now resolve a concrete model/effort pair; automatic discovery and native enforcement remain future work.
+Codex, Claude Code and Antigravity are separate native environments. The router does not assume that any named model, effort parameter, subscription entitlement, or cross-provider delegation is available. It returns model=null until a host-specific authorized capability mapping is established. The parent chooses a suitable available model and effort using the host's actual controls, or uses a manual handoff. No direct inference APIs, model downloads, extra paid subscriptions or silent fallback to a weaker model. If a required capability is unavailable, stop and ask. An explicit current-host inventory can now resolve a concrete model/effort pair; Codex discovery and operator-assisted picker snapshots now have a candidate adapter; native enforcement remains future work.
 
 ## Example
 
@@ -37,7 +37,7 @@ No runtime execution or native host validation performed for this candidate; tes
 
 ## Native model/effort selection
 
-Supply `--inventory /path/to/local-models.json` or MCP `inventory_json` (JSON string). Each pair declares model, effort (actual native identifiers), tier (joint capability 1–4), effort_rank (1–4), cost_rank (1–100, lower preferred), available, authorized and included (booleans). Inventory host must match current host. Select lowest relative cost among sufficient pairs, then lowest effort rank, tier and stable identifiers. A stronger model with lower effort may be preferable to a smaller model with high effort. No cross-provider switching, no paid fallback, no silent downgrade. If none qualifies, stop. T0 and retry stop remain unchanged. Model names and effort settings must be supplied from actual host controls, not guessed from ChatGPT labels or internal codenames. Ranks are hypotheses until measured. No automatic discovery or invocation. Example uses deliberately fictional identifiers.
+Supply `--inventory /path/to/local-models.json` or MCP `inventory_json` (JSON string). Each pair declares model, effort (actual native identifiers), tier (joint capability 1–4), effort_rank (1–4), cost_rank (1–100, lower preferred), available, authorized and included (booleans). Inventory host must match current host. Select lowest relative cost among sufficient pairs, then lowest effort rank, tier and stable identifiers. A stronger model with lower effort may be preferable to a smaller model with high effort. No cross-provider switching, no paid fallback, no silent downgrade. If none qualifies, stop. T0 and retry stop remain unchanged. Model names and effort settings must be supplied from actual host controls, not guessed from ChatGPT labels or internal codenames. Ranks are hypotheses until measured. The legacy explicit-inventory route does no discovery or invocation. Example uses deliberately fictional identifiers.
 
 ```json
 {
@@ -66,3 +66,5 @@ Supply `--inventory /path/to/local-models.json` or MCP `inventory_json` (JSON st
   ]
 }
 ```
+
+See [Native model discovery](NATIVE_MODEL_DISCOVERY.md) for the opt-in Codex metadata command, shared expiring snapshots, operator policy intersection and MCP startup binding.
