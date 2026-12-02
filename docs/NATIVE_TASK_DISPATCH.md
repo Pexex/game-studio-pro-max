@@ -44,3 +44,7 @@ Do not fork parent history; prefer one owner per bounded task. Do not delegate t
 ## Optional automatic context
 
 Use --auto-context or MCP auto_context: true to rank optional notes only inside plan-declared context_note_roots. Plan required_context_notes are always merged into the mandatory list. Existing approved skills remain mandatory; new skill suggestions require plan approval. See [Smart Context Router](SMART_CONTEXT_ROUTER.md).
+
+## Token accounting
+
+If the project has .studio-budget/policy.json, dispatcher automatically previews admission and binds the allowance and attempt number to the packet. Explicitly reserve before native invocation and settle after it using the local CLI. No MCP mutation or native hard cap. See [Token Governor](TOKEN_GOVERNOR.md).

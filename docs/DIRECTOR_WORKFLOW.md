@@ -30,3 +30,7 @@ After start (owner) or submit (review), use [Native Task Dispatcher](NATIVE_TASK
 ## Context routing before handoff
 
 Declare required_context_notes and narrowly scoped context_note_roots in the proposed task before approval. Use studio_context_route to review optional candidates and role-relevant skill suggestions. Do not add unapproved skills or drop required decisions. Enable auto_context only for approved directories; inspect the final pack and compare included-source manifests when resuming. See [Smart Context Router](SMART_CONTEXT_ROUTER.md).
+
+## Token Governor
+
+Configure project-local policy before delegation when budget accounting is needed. Check studio_budget and dispatch preview; reserve explicitly before invoking the native agent, inspect result and settle with actual reported attempt total or unknown. No approval or task transition from accounting. Preserve review capacity and stop on budget or retry gates. See [Token Governor](TOKEN_GOVERNOR.md).

@@ -123,3 +123,6 @@
 
 - [x] Smart Context Router: local role-scoped skill suggestions, declared project note roots, mandatory-note preservation, opt-in dispatcher ranking and included-source delta
 - [ ] Token Governor and usage ledger; actual native pilot and measured token savings remain pending
+
+- [x] Token Governor: opt-in project/task/role allowances, review reserve, atomic local reservation/settlement, unknown usage holds, retry gates and read-only MCP report
+- [ ] Shared memory reconciliation and evidence-aware parallel scheduling; native pilot and actual usage measurements pending

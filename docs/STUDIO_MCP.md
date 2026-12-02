@@ -109,3 +109,7 @@ studio_dispatch prepares a task-scoped owner or review packet using the server's
 ## Smart Context Router (MCP 0.6.0)
 
 Thirteen read-only tools. studio_context_route proposes role-scoped skill additions and ranked optional project note paths from declared directories; no note bodies. studio_dispatch accepts optional auto_context; studio_context and studio_dispatch preserve plan required_context_notes. No task mutation, inference or native cache claim. See [Smart Context Router](SMART_CONTEXT_ROUTER.md).
+
+## Token Governor (MCP 0.7.0)
+
+Fourteen read-only tools. studio_budget reports configured allowances and aggregate reported/held usage, optionally for a task. studio_dispatch checks configured project budget and prior failures. Reservations and settlements are explicit local CLI operations only. See [Token Governor](TOKEN_GOVERNOR.md).

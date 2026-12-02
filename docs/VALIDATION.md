@@ -191,3 +191,7 @@ The producer clarified that only real Codex client/pilot validation is deferred.
 ## Automated regression and Smart Context Router
 
 [Run 46913143362](https://github.com/Pexex/game-studio-pro-max/actions/runs/46913143362) at 5dfeea8a487fa9bd887ff71789e7f86c2f188483: full Python regression passed (158 tests); Godot installation and headless/OpenGL validation step succeeded. Smart Context Router adds local lexical ranking and scope bounds, mandatory-note preservation, role-scoped skill proposals, opt-in dispatcher and included-source delta. New automated tests requested in CI; results pending. No real Codex invocation or token measurement.
+
+## Token Governor validation
+
+[CI 46914466735](https://github.com/Pexex/game-studio-pro-max/actions/runs/46914466735) at dcfb0d0: full Python and Godot headless/OpenGL steps succeeded. Added 12 offline Token Governor tests for reservation, settlement, unknown usage, overrun, review pool, cross-task budgets, retry escalation, stale packet, locking, legacy behavior and invalid data. New CI requested; results pending. No real native invocation or verified usage.
