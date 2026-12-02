@@ -160,3 +160,16 @@ class MemoryTests(unittest.TestCase):
             self.skipTest("Symlinks unavailable")
         with self.assertRaises(ValueError):
             query(self.vault, self.project)
+
+    def test_task_plan_gates_required_memory(self):
+        row = self.propose()
+        plan = self.plan | {"required_memory_ids": [row["id"]]}
+        with self.assertRaises(ValueError):
+            create(self.vault, self.project, plan)
+        self.close()
+        self.approve(row)
+        pending = create(self.vault, self.project, plan)["id"]
+        new = self.propose(claim="Use thirty slots", supersedes=row["id"])
+        self.approve(new)
+        with self.assertRaises(ValueError):
+            transition(self.vault, self.project, pending, "approve", "executive-producer", "fixture")

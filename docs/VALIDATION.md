@@ -199,3 +199,5 @@ The producer clarified that only real Codex client/pilot validation is deferred.
 ## Shared Memory validation
 
 Token Governor commit 47f6624 has no visible CI run at last inspection; do not promote its 12 tests to passed. Shared Memory adds 11 offline regression tests for proposal/review, provenance gates, conflicts, supersession, required context, MCP isolation and locking. New CI requested by normal commit; results pending. Last confirmed successful full CI: 46914466735 (169 Python tests, 276 Godot checks, ten scenes).
+
+Follow-up: preserve direct-script compatibility for task/pack CLIs and validate required memory IDs at task creation, approval and start. Added one more offline test (12 memory tests total). CI remains unconfirmed.

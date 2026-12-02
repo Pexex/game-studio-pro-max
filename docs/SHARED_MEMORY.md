@@ -34,3 +34,5 @@ The director can declare required_memory_ids (up to eight approved IDs) in a tas
 ## Limits
 
 One local registry, exclusive lock and atomic replacement; maximum 300 records / 1 MiB, no distributed concurrency, cryptographic signatures, semantic deduplication, verified evidence or automatic archive/rollover. Inspect stale locks before manual recovery. Do not edit the canonical JSON by hand. Review source evidence and actual host permissions independently. No automatic agent execution or native token measurements. Codex pilot deferred.
+
+Task creation, approval and start also recheck declared required memory IDs. Existing task records without that field remain compatible. The packer rechecks at assembly; this is not a distributed transaction across task and memory registries.

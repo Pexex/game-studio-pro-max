@@ -4,6 +4,10 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import sys
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = "AGENTS.md"
