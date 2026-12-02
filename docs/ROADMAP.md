@@ -113,3 +113,6 @@
 - [x] Expiring native catalog, authorized policy intersection and reusable MCP-bound files
 - [ ] Validate live discovery, account identity and native application per task (deferred)
 - [ ] Structured delegation contracts and token governor
+
+- [x] Native Task Dispatcher candidate: active task gates, role-specific context, native pair preview and structured result inspection
+- [ ] Validate effective native invocation; add usage ledger and budget governor (deferred)

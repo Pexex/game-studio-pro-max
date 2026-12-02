@@ -19,7 +19,10 @@ Use the director planner and task/checkpoint/context CLI from the framework chec
 Use studio_intelligence before delegation; resolve a model/effort pair within the current native host.
 Use operator-approved native catalog and policy. Never infer model access, included usage or effort support.
 If no adequate pair is confirmed or the catalog expired, refresh or ask; do not silently downgrade.
+Prepare studio_dispatch for a started owner task or submitted review; inspect the native preview.
 Pass an approved, bounded handoff to a specialist only after actual producer approval.
+Confirm effective model and effort in the active client; never report an unobserved selection as applied.
+Do not fork the full parent history or spawn additional agents for a bounded handoff.
 For material changes, obtain independent QA evidence; do not let the implementer self-approve.
 Never purchase services, call paid APIs or bypass host approvals. Keep private vault notes outside public repositories.
 Subagent instructions are not an access-control boundary. Configure host permissions separately.

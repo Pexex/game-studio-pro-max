@@ -101,3 +101,7 @@ See [Adaptive Intelligence](ADAPTIVE_INTELLIGENCE.md) for the advisory routing p
 ## Native catalog binding (MCP 0.4.0 candidate)
 
 Optional startup arguments --native-catalog and --native-policy bind operator-selected private JSON files; both are required together. studio_intelligence reads those files without spawning the host, rejects caller inventory overrides and intersects fresh picker metadata with the local authorized model/effort policy. See [Native model discovery](NATIVE_MODEL_DISCOVERY.md). No automatic execution, permissions or inferred account entitlement.
+
+## Native task handoff (MCP 0.5.0 candidate)
+
+studio_dispatch prepares a task-scoped owner or review packet using the server's operator-bound model catalog/policy and explicit notes. Requires in_progress or submitted task respectively; no writes, execution, transitions or policy overrides. Twelve tools total. See [Native Task Dispatcher](NATIVE_TASK_DISPATCH.md) for the CLI result inspector, limitations and native confirmation gates.

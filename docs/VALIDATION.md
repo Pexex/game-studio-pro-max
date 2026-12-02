@@ -179,3 +179,7 @@ Four read-only tools added to the six-tool baseline. Atlas metadata, paginated c
 ## Native model catalog discovery (candidate, validation deferred)
 
 Added opt-in Codex metadata-only stdio discovery, operator picker import, one-hour snapshot freshness, separate authorized policy intersection, optional MCP startup binding and director guidance. No subprocess, model query, inference or new test executed during development. No change to prior evidence; [skip ci] requested. Claude/Antigravity discovery remains operator-assisted, all actual native controls unverified.
+
+## Native Task Dispatcher (candidate; tests deferred)
+
+Added task/role/dependency gating, native catalog/policy resolution, explicit context pack, model/effort preview, exact approved write-path proposal, content digests and structural result inspection. MCP now exposes twelve tools; existing count assertion updated, not executed. No client, native agent, test or actual game launched. No automatic task transition, permissions, acceptance or verified savings. [skip ci] requested.

@@ -22,3 +22,7 @@ No model calls, network access or paid dependencies in the planner. It never wri
 Use studio_atlas to find relevant design IDs, studio_compose to propose a dependency-ordered design, and studio_integrate for Godot reference candidates. Inspect reviews and resources views before deciding scope. Use studio_reference to read only the selected pattern, role or skill. The parent session chooses the route, obtains approval, creates a task through the separate CLI and delegates to an available native agent. MCP proposals do not authorize edits or launch agents. See [Studio MCP](STUDIO_MCP.md). New tools implemented but not yet executed or host-validated.
 
 Before native delegation, consult [Adaptive Intelligence](ADAPTIVE_INTELLIGENCE.md). Select task complexity and consequence independently, use deterministic tools where sufficient, and record the actual native model and reasoning setting only if the host exposes them. Never infer availability or override host permissions. Stop repeated failed attempts and escalate with evidence.
+
+## Native task dispatch
+
+After start (owner) or submit (review), use [Native Task Dispatcher](NATIVE_TASK_DISPATCH.md) to build a role-specific handoff from approved scope, fresh native pair and explicit project notes. Confirm the exact host settings and actual permissions before delegating. No nested agents or full-context fork. Inspect the structured result before separate lifecycle transitions. Packet generation is not execution or approval.
