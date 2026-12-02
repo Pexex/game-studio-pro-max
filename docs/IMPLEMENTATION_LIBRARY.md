@@ -52,3 +52,7 @@ See [Platformer & Inventory Kit](GODOT_PLATFORMER_INVENTORY.md) for four additio
 ## RPG extension
 
 [Godot RPG Kit](GODOT_RPG.md): three candidate components, one demo and 24 written checks. Fifteen candidate implementations total.
+
+## Card Game extension
+
+[Godot Card Game Kit](GODOT_CARDS.md): four candidate components, one single-player encounter model and demo, 38 written checks. Nineteen candidate implementations total. No engine execution yet.

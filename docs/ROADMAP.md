@@ -62,3 +62,6 @@
 
 - [x] RPG candidates: equipment modifiers, timed effects and cumulative XP
 - [ ] Integrate inventory ownership, combat and RPG persistence
+
+- [x] Card Game candidates: deck construction, zones, energy costs and bounded FIFO effects
+- [ ] Card Game priority/interrupts, reactive triggers, targeting, persistence and real engine validation

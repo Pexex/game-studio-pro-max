@@ -135,6 +135,42 @@
       "demo": "examples/godot/mechanics-lab/demo/rpg_lab.tscn",
       "test": "examples/godot/mechanics-lab/tests/test_rpg.gd",
       "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "deck-construction",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/deck_rules.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "deck-zones",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/card_zones.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "card-costs",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/card_costs.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "effect-resolution",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/card_effects.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
+      "status": "candidate-unexecuted"
     }
   ]
 }

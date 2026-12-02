@@ -132,3 +132,7 @@ Three components, original example graph, dialogue scene and 23 written checks. 
 ## RPG candidate extension
 
 Three components, one demo and 24 written checks. Catalog IDs and resource paths checked structurally; no engine or Python tests executed. All fifteen candidates remain unexecuted.
+
+## Card Game candidate extension
+
+Four components, encounter model, scene and 38 explicit written checks. Mechanic IDs, unique catalog entries and resource paths checked structurally. No Godot executable or GDScript linter available; no engine or Python tests executed in this stage. All nineteen candidates remain unexecuted.
