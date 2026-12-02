@@ -187,3 +187,7 @@ Added task/role/dependency gating, native catalog/policy resolution, explicit co
 ## Automated validation resumed
 
 The producer clarified that only real Codex client/pilot validation is deferred. Automated Python, MCP protocol, mocked native metadata and Godot regression checks continue normally. Added 20 offline test methods covering design views, model/effort selection, policy filtering, catalog freshness, mocked app-server pagination, task handoffs, result inspection and bound MCP policy. CI requested without a skip marker. Results pending; no real native agent or model invocation.
+
+## Automated regression and Smart Context Router
+
+[Run 46913143362](https://github.com/Pexex/game-studio-pro-max/actions/runs/46913143362) at 5dfeea8a487fa9bd887ff71789e7f86c2f188483: full Python regression passed (158 tests); Godot installation and headless/OpenGL validation step succeeded. Smart Context Router adds local lexical ranking and scope bounds, mandatory-note preservation, role-scoped skill proposals, opt-in dispatcher and included-source delta. New automated tests requested in CI; results pending. No real Codex invocation or token measurement.

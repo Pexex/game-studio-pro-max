@@ -120,3 +120,6 @@
 - [x] Restore automated regression and add offline native routing/dispatcher/design tool coverage
 - [ ] Record automated CI result at current head
 - [ ] Real Codex pilot, native model/effort application and actual token measurement remain deferred
+
+- [x] Smart Context Router: local role-scoped skill suggestions, declared project note roots, mandatory-note preservation, opt-in dispatcher ranking and included-source delta
+- [ ] Token Governor and usage ledger; actual native pilot and measured token savings remain pending

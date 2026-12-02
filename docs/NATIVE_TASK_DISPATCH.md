@@ -40,3 +40,7 @@ Inspect before changing the task status. Refuses changed task digest or inconsis
 ## Efficiency rules
 
 Do not fork parent history; prefer one owner per bounded task. Do not delegate tiny deterministic work. Avoid loading reviewer context during implementation. Use concise evidence references rather than transcripts. Keep mandatory review and quality checks even if they cost more. No measured token savings yet; ledger and automatic budget enforcement are future work.
+
+## Optional automatic context
+
+Use --auto-context or MCP auto_context: true to rank optional notes only inside plan-declared context_note_roots. Plan required_context_notes are always merged into the mandatory list. Existing approved skills remain mandatory; new skill suggestions require plan approval. See [Smart Context Router](SMART_CONTEXT_ROUTER.md).

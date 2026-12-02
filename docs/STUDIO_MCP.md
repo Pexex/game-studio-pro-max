@@ -105,3 +105,7 @@ Optional startup arguments --native-catalog and --native-policy bind operator-se
 ## Native task handoff (MCP 0.5.0 candidate)
 
 studio_dispatch prepares a task-scoped owner or review packet using the server's operator-bound model catalog/policy and explicit notes. Requires in_progress or submitted task respectively; no writes, execution, transitions or policy overrides. Twelve tools total. See [Native Task Dispatcher](NATIVE_TASK_DISPATCH.md) for the CLI result inspector, limitations and native confirmation gates.
+
+## Smart Context Router (MCP 0.6.0)
+
+Thirteen read-only tools. studio_context_route proposes role-scoped skill additions and ranked optional project note paths from declared directories; no note bodies. studio_dispatch accepts optional auto_context; studio_context and studio_dispatch preserve plan required_context_notes. No task mutation, inference or native cache claim. See [Smart Context Router](SMART_CONTEXT_ROUTER.md).

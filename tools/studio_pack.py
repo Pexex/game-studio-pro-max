@@ -105,9 +105,14 @@ def delta(previous, current):
     """Compare selected source sets; never assume old text is cached."""
     old = {e["key"]: e["sha256"] for e in previous["manifest"]}
     new = {e["key"]: e["sha256"] for e in current["manifest"]}
-    return {"added": sorted(new.keys() - old.keys()), "removed": sorted(old.keys() - new.keys()),
-            "changed": sorted(k for k in old.keys() & new.keys() if old[k] != new[k]),
-            "unchanged": sorted(k for k in old.keys() & new.keys() if old[k] == new[k])}
+    def compare(a, b):
+        return {"added": sorted(b.keys() - a.keys()), "removed": sorted(a.keys() - b.keys()),
+                "changed": sorted(k for k in a.keys() & b.keys() if a[k] != b[k]),
+                "unchanged": sorted(k for k in a.keys() & b.keys() if a[k] == b[k])}
+    old_included = {e["key"]: e["sha256"] for e in previous["manifest"] if e["status"] == "included"}
+    new_included = {e["key"]: e["sha256"] for e in current["manifest"] if e["status"] == "included"}
+    return {**compare(old, new), "included": compare(old_included, new_included),
+            "cache_verified": False}
 
 
 def main():

@@ -26,3 +26,7 @@ Before native delegation, consult [Adaptive Intelligence](ADAPTIVE_INTELLIGENCE.
 ## Native task dispatch
 
 After start (owner) or submit (review), use [Native Task Dispatcher](NATIVE_TASK_DISPATCH.md) to build a role-specific handoff from approved scope, fresh native pair and explicit project notes. Confirm the exact host settings and actual permissions before delegating. No nested agents or full-context fork. Inspect the structured result before separate lifecycle transitions. Packet generation is not execution or approval.
+
+## Context routing before handoff
+
+Declare required_context_notes and narrowly scoped context_note_roots in the proposed task before approval. Use studio_context_route to review optional candidates and role-relevant skill suggestions. Do not add unapproved skills or drop required decisions. Enable auto_context only for approved directories; inspect the final pack and compare included-source manifests when resuming. See [Smart Context Router](SMART_CONTEXT_ROUTER.md).

@@ -13,6 +13,7 @@ from tools.studio_native_catalog import read_json, resolve
 from tools.studio_pack import make_pack, safe_file, SKILL
 from tools.studio_tasks import read, task_path, blockers
 from tools.studio_install import WRITERS
+from tools.studio_context_router import note_lists, rank_notes
 
 MAX_NOTE_BYTES = 65536
 RESULT_KEYS = {"dispatch_id", "status", "summary", "files", "evidence",
@@ -71,7 +72,7 @@ def native_preview(host, role, model, effort):
 def prepare(vault, project, task_id, host, complexity, risk, required_notes,
             optional_notes=(), *, phase="owner", operation="implement",
             failures=0, cross_domain=False, uncertain=False,
-            catalog=None, policy=None, root=ROOT):
+            catalog=None, policy=None, root=ROOT, auto_context=False):
     path = task_path(vault, project, task_id)
     task = read(path)
     plan = task["plan"]
@@ -104,13 +105,14 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
     if route["action"] != "propose-native-delegation" or route["model"] is None:
         return {"status": "blocked", "reason": route["model_selection"],
                 "task_id": task_id, "route": route, "authorization": "none"}
-    if not isinstance(required_notes, (list, tuple)) or not isinstance(optional_notes, (list, tuple)):
-        raise ValueError("Expected explicit project note lists")
-    if not 1 <= len(required_notes) <= 10 or len(optional_notes) > 10:
-        raise ValueError("Expected 1–10 required and at most 10 optional notes")
+    if type(auto_context) is not bool:
+        raise ValueError("Expected boolean auto_context")
     project_root = path.parent.parent
-    for note in list(required_notes) + list(optional_notes):
-        bounded_note(project_root, note)
+    required_notes, optional_notes = note_lists(plan, project_root, required_notes, optional_notes)
+    ranked = rank_notes(plan, project_root, required_notes + optional_notes,
+                        10 - len(optional_notes)) if auto_context else None
+    if ranked is not None:
+        optional_notes += [r["path"] for r in ranked["candidates"]]
     # Include only the active specialist's contract. Keep approved relevant
     # skills; do not duplicate the inactive reviewer's contract or conversation.
     role_path = "core/agents/" + role + ".md"
@@ -125,6 +127,10 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
         brief["task"] = "Independently review the submitted work for: " + plan["task"]
     pack = make_pack(brief, project_root, required_notes, optional_notes,
                      route["context_budget_chars"], root)
+    if ranked is not None:
+        actual = {m["key"]: m["sha256"] for m in pack["manifest"]}
+        if any(actual.get("vault:" + r["path"]) != r["sha256"] for r in ranked["candidates"]):
+            raise ValueError("Optional source changed during context selection; rebuild")
     allowed = scope_paths(plan) if phase == "owner" and operation == "implement" and role in WRITERS else []
     contract = {
         "schema_version": 1, "project": project, "task_id": task_id,
@@ -158,6 +164,10 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
     return {"status": "awaiting-native-confirmation", "dispatch_id": dispatch_id,
             "contract": contract, "route": route, "context": pack,
             "native_preview": native_preview(host, role, contract["model"], contract["effort"]),
+            "context_routing": {"automatic_optional": auto_context,
+                                "matched_count": ranked["matched_count"] if ranked is not None else 0,
+                                "selected_optional_count": sum(m["status"] == "included" and not m["required"]
+                                                               for m in pack["manifest"])},
             "instructions": instructions, "authorization": "none",
             "requires": ["actual producer approval", "current task/notes/catalog/policy recheck",
                          "active native account and included usage confirmation",
@@ -229,7 +239,8 @@ def main():
     cmd.add_argument("--failures", type=int, default=0)
     cmd.add_argument("--cross-domain", action="store_true")
     cmd.add_argument("--uncertain", action="store_true")
-    cmd.add_argument("--required-note", action="append", required=True)
+    cmd.add_argument("--required-note", action="append", default=[])
+    cmd.add_argument("--auto-context", action="store_true")
     cmd.add_argument("--note", action="append", default=[])
     cmd.add_argument("--catalog", type=Path, required=True)
     cmd.add_argument("--policy", type=Path, required=True)
@@ -242,7 +253,7 @@ def main():
             data = prepare(a.vault, a.project, a.task, a.host, a.complexity, a.risk,
                            a.required_note, a.note, phase=a.phase, operation=a.operation,
                            failures=a.failures, cross_domain=a.cross_domain, uncertain=a.uncertain,
-                           catalog=read_json(a.catalog), policy=read_json(a.policy))
+                           catalog=read_json(a.catalog), policy=read_json(a.policy), auto_context=a.auto_context)
         else:
             data = inspect_result(a.vault, a.project, a.task, read_json(a.packet), read_json(a.result))
     except (OSError, ValueError, KeyError, TypeError) as exc:
