@@ -10,8 +10,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -26,8 +26,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -42,8 +42,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -58,8 +58,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -74,8 +74,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -90,8 +90,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -106,8 +106,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -122,8 +122,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -138,8 +138,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -154,8 +154,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_narrative.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -170,8 +170,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_narrative.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -186,8 +186,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_narrative.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -202,8 +202,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_rpg.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -218,8 +218,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_rpg.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -234,8 +234,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_rpg.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -250,8 +250,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -266,8 +266,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -282,8 +282,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -298,8 +298,8 @@
       "test": "examples/godot/mechanics-lab/tests/test_cards.gd",
       "status": "headless-verified",
       "evidence": {
-        "commit": "e15adc298d5523102219c76a730096e7bcf3464a",
-        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814",
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
         "engine": "4.3.stable.official.77dcf97d8",
         "platform": "Ubuntu 24.04 x86_64",
         "scope": "headless suite; associated demo smoke when present; not playtested"
@@ -312,7 +312,14 @@
       "path": "examples/godot/mechanics-lab/components/farm_calendar.gd",
       "demo": "examples/godot/mechanics-lab/demo/farm_lab.tscn",
       "test": "examples/godot/mechanics-lab/tests/test_farming.gd",
-      "status": "candidate-unexecuted"
+      "status": "headless-verified",
+      "evidence": {
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
+        "engine": "4.3.stable.official.77dcf97d8",
+        "platform": "Ubuntu 24.04 x86_64",
+        "scope": "headless suite; associated demo smoke when present; not playtested"
+      }
     },
     {
       "mechanic": "weather",
@@ -321,7 +328,14 @@
       "path": "examples/godot/mechanics-lab/components/farm_weather.gd",
       "demo": "examples/godot/mechanics-lab/demo/farm_lab.tscn",
       "test": "examples/godot/mechanics-lab/tests/test_farming.gd",
-      "status": "candidate-unexecuted"
+      "status": "headless-verified",
+      "evidence": {
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
+        "engine": "4.3.stable.official.77dcf97d8",
+        "platform": "Ubuntu 24.04 x86_64",
+        "scope": "headless suite; associated demo smoke when present; not playtested"
+      }
     },
     {
       "mechanic": "crop-growth",
@@ -330,6 +344,31 @@
       "path": "examples/godot/mechanics-lab/components/crop_plot.gd",
       "demo": "examples/godot/mechanics-lab/demo/farm_lab.tscn",
       "test": "examples/godot/mechanics-lab/tests/test_farming.gd",
+      "status": "headless-verified",
+      "evidence": {
+        "commit": "d135b37935a9540047bf9c0784d682db2e068967",
+        "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521",
+        "engine": "4.3.stable.official.77dcf97d8",
+        "platform": "Ubuntu 24.04 x86_64",
+        "scope": "headless suite; associated demo smoke when present; not playtested"
+      }
+    },
+    {
+      "mechanic": "projectile-ballistics",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/ballistics_3d.gd",
+      "demo": "examples/godot/mechanics-lab/demo/sports_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_sports.gd",
+      "status": "candidate-unexecuted"
+    },
+    {
+      "mechanic": "collision-response",
+      "engine": "godot",
+      "target": "4.3+",
+      "path": "examples/godot/mechanics-lab/components/court_impact.gd",
+      "demo": "examples/godot/mechanics-lab/demo/sports_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_sports.gd",
       "status": "candidate-unexecuted"
     }
   ]

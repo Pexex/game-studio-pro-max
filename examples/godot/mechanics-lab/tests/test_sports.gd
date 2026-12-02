@@ -1,0 +1,62 @@
+extends SceneTree
+const Flight = preload("res://components/ballistics_3d.gd")
+const Court = preload("res://components/court_impact.gd")
+const Sports = preload("res://demo/sports_model.gd")
+var failures: int = 0
+var checks: int = 0
+
+func check(condition: bool, description: String) -> void:
+	checks += 1
+	if not condition:
+		failures += 1
+		push_error(description)
+
+func _initialize() -> void:
+	var f = Flight.new()
+	var origin := Vector3(0, 2, -8)
+	var v: Vector3 = f.velocity(15.0, 15.0, 0.0)
+	check(absf(v.length() - 15.0) < 0.001 and v.z > 0 and v.y > 0, "velocity")
+	check(f.velocity(-1.0, 15.0, 0.0) == Vector3.ZERO, "invalid speed")
+	check(f.velocity(15.0, 90.0, 0.0) == Vector3.ZERO, "invalid elevation")
+	check(f.velocity(15.0, 15.0, 90.0).x > 14.0, "azimuth")
+	var t: float = f.flight_time(origin, v)
+	check(absf(t - 1.147) < 0.002, "Python reference flight time")
+	var landing: Vector3 = f.position_at(origin, v, t)
+	check(absf(landing.y) < 0.001 and absf(landing.z + 8.0 - 16.619) < 0.02, "Python reference range")
+	check(f.flight_time(Vector3.ZERO, v) == -1.0, "invalid origin")
+	check(f.flight_time(origin, v, 0.0) == -1.0, "invalid gravity")
+	var down: Vector3 = f.velocity(100.0, -80.0, 0.0)
+	var down_t: float = f.flight_time(origin, down)
+	check(down_t > 0.0 and absf(f.position_at(origin, down, down_t).y) < 0.001, "stable downward root")
+	var impact: Vector3 = f.impact_velocity(v, t)
+	check(impact.y < 0.0, "downward impact")
+	check(absf(f.rebound_velocity(impact, 0.5).y + impact.y * 0.5) < 0.001, "restitution")
+	check(f.rebound_velocity(impact, 1.1) == Vector3.ZERO, "invalid restitution")
+	var court = Court.new()
+	var result: Dictionary = court.evaluate(origin, v, 4.0, 10.0, 1.7)
+	check(result["outcome"] == "in" and absf(result["net_clearance"] - 0.948) < 0.02, "reference clearance")
+	check(court.evaluate(origin, v)["outcome"] == "out", "long shot")
+	check(court.evaluate(Vector3(0, 2, -5), f.velocity(6, 0, 0))["outcome"] == "short", "short shot")
+	var net: Dictionary = court.evaluate(Vector3(0, 2, -5), f.velocity(12, 0, 0))
+	check(net["outcome"] == "net" and absf(net["point"].z) < 0.001, "net contact before landing")
+	check(court.evaluate(Vector3(3, 2, -5), f.velocity(15, 25, 30))["outcome"] == "outside_net", "outside net")
+	check(court.evaluate(Vector3(0, 2, 1), v).is_empty(), "wrong court side")
+	check(court.evaluate(origin, v, -1).is_empty(), "invalid court")
+	var model = Sports.new()
+	check(not model.release(), "release without charge")
+	check(model.begin_charge() and not model.begin_charge(), "single charge")
+	for i in range(30):
+		model.charge.advance()
+	check(model.release() and model.active and model.attempts == 1, "launch")
+	check(not model.begin_charge() and not model.release(), "no concurrent shot")
+	model.advance(0.1)
+	check(model.active and model.ball_position().z > Sports.ORIGIN.z, "flight progression")
+	model.advance(10.0)
+	check(not model.active and model.result["outcome"] == "in" and model.score.points == 1, "score in court")
+	model.advance(10.0)
+	check(model.score.points == 1, "no duplicate score")
+	check(model.begin_charge() and model.release(), "next attempt")
+	model.advance(10.0)
+	check(model.score.points == 1 and model.attempts == 2, "miss does not score")
+	print("Sports: %d checks, %d failures" % [checks, failures])
+	quit(0 if failures == 0 else 1)

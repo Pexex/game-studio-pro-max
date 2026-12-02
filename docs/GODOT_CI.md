@@ -13,3 +13,5 @@ The six Python unit tests for the runner passed locally with simulated output an
 ## Recorded run
 
 [Run 46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814), commit e15adc298d5523102219c76a730096e7bcf3464a, completed successfully on Ubuntu 24.04 x86_64 with Godot 4.3.stable.official.77dcf97d8. All 137 checks in five suites, six scene smokes and six Python runner tests passed. The earlier pending statement is superseded for this exact baseline. Catalog status headless-verified records only that evidence, not full compatibility or playtests. Farming extension awaits its own run.
+
+Second run [46862080521](https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521), commit d135b37935a9540047bf9c0784d682db2e068967, passed 166 checks, seven scenes and six Python runner tests. Sports extension pending.

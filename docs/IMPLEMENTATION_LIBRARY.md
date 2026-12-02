@@ -64,3 +64,7 @@ See [Godot validation gate](GODOT_CI.md) for the optional public-repository CI a
 ## Current evidence and Farming extension
 
 The first CI run [46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814) passed all 137 checks and six scene smoke checks on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64, commit e15adc298d5523102219c76a730096e7bcf3464a. Nineteen existing entries are now headless-verified with that exact evidence; not playtested. Earlier pending statements above describe their original authoring stages. [Farming Kit](GODOT_FARMING.md) adds three candidates, one scene and 29 written checks. New code awaits CI. Total: 22 entries, seven scenes, 166 written checks.
+
+## Sports extension
+
+[Run 46862080521](https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521) passed 166/166 checks and seven scene smokes on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64, commit d135b37935a9540047bf9c0784d682db2e068967. All 22 previous entries now have that headless evidence. [Sports Kit](GODOT_SPORTS.md) adds two candidate components, a 3D training scene and 28 written checks, including Simulation Lab numerical parity. Total: 24 entries, eight scenes, 194 written checks. New CI pending.

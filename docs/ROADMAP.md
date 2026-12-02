@@ -73,3 +73,7 @@
 - [x] First Godot 4.3 CI run: 137 checks and six scene smokes passed (run 46860394814)
 - [x] Farming candidates: calendar, weather, crop growth and inventory integration
 - [ ] Validate Farming extension in CI; review manual playability and supported engine release
+
+- [x] Farming CI: 166/166 checks and seven scenes passed (run 46862080521)
+- [x] Sports candidates: analytic 3D ballistics, court impact, charged-shot training scene
+- [ ] Sports CI, player movement, rally, real-world calibration and manual playtest

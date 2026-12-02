@@ -10,3 +10,7 @@ python -m tools.studio_godot_check --godot godot
 ```
 
 29 new written checks; status pending until CI logs confirm this commit. Existing 137 checks and six scene smokes passed at e15adc298d5523102219c76a730096e7bcf3464a (see GODOT_CI.md). Values and weather rules are illustrative, not playtested.
+
+## Recorded evidence
+
+[Run 46862080521](https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521) at d135b37935a9540047bf9c0784d682db2e068967 passed all 29 Farming checks, its scene smoke and the full 166-check regression suite. Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Not playtested.
