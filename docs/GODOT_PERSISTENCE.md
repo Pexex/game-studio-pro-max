@@ -15,4 +15,6 @@ godot --headless --path examples/godot/mechanics-lab --script res://tests/test_p
 python -m tools.studio_godot_check --godot godot --render-scenes
 ```
 
-39 written checks, pending CI. Prior baseline: 231 checks, nine OpenGL scene smokes, eight Python runner tests passed at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48.
+45 written checks, pending CI. Prior baseline: 231 checks, nine OpenGL scene smokes, eight Python runner tests passed at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48.
+
+Additional hardening: readback must match the exact intended payload digest. The reader recognizes future integral schema versions up to 2^53−1 even though this writer only supports versions 1–1000. Six additional checks exercise higher-version protection and an interrupted rename (missing primary, valid backup, uncommitted temporary file). This simulates one interruption state, not actual power-loss durability.

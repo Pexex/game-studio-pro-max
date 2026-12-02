@@ -159,4 +159,6 @@ Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513
 
 ## Strategy CI and Persistence extension
 
-[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. Added 39 Persistence checks and one scene; structural references checked. No engine result for new code, fault-injection/crash testing or manual playtest. Virtual display VSync warnings observed in successful prior run; no engine errors in actual suites/scenes.
+[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. Added 45 Persistence checks and one scene; structural references checked. No engine result for new code, fault-injection/crash testing or manual playtest. Virtual display VSync warnings observed in successful prior run; no engine errors in actual suites/scenes.
+
+Six additional Persistence checks cover future schema beyond writer range and simulated interrupted rename recovery. New CI pending; not real power-loss testing.

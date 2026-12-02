@@ -75,4 +75,6 @@ Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513
 
 ## Persistence extension
 
-[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. [Persistence Kit](GODOT_PERSISTENCE.md) adds one reusable save store, one narrative integration scene and 39 written checks. Total: 29 catalog entries (28 distinct component scripts), ten scenes, 270 checks. New code awaits CI.
+[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. [Persistence Kit](GODOT_PERSISTENCE.md) adds one reusable save store, one narrative integration scene and 45 written checks. Total: 29 catalog entries (28 distinct component scripts), ten scenes, 276 checks. New code awaits CI.
+
+Persistence hardening adds exact digest readback and six checks for future-version protection and simulated interrupted rename recovery.

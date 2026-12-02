@@ -89,11 +89,11 @@ func _read(path: String) -> Dictionary:
 	if parser.parse(payload) != OK or typeof(parser.data) != TYPE_DICTIONARY:
 		return {"status": "corrupt"}
 	var document: Dictionary = parser.data
-	if not integer_in(document.get("version"), 1, MAX_VERSION) or typeof(document.get("state")) != TYPE_DICTIONARY:
+	if not integer_in(document.get("version"), 1, 9007199254740991) or typeof(document.get("state")) != TYPE_DICTIONARY:
 		return {"status": "corrupt"}
 	if not _safe_state(document["state"]):
 		return {"status": "corrupt"}
-	return {"status": "ok", "version": int(document["version"]), "state": document["state"]}
+	return {"status": "ok", "version": int(document["version"]), "state": document["state"], "digest": envelope["sha256"]}
 
 func _base(slot: String) -> String:
 	return _directory.path_join(slot + ".json")
@@ -128,7 +128,8 @@ func save_slot(slot: String, version: int, state: Dictionary) -> String:
 	file.flush()
 	var write_error: Error = file.get_error()
 	file.close()
-	if write_error != OK or _read(temporary)["status"] != "ok":
+	var written: Dictionary = _read(temporary)
+	if write_error != OK or written["status"] != "ok" or written.get("digest") != payload.sha256_text():
 		return "io-error"
 	if old["status"] == "ok":
 		if FileAccess.file_exists(backup) and DirAccess.remove_absolute(backup) != OK:
