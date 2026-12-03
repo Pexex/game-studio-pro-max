@@ -90,4 +90,10 @@ Before requesting native inference, classify the work. Read docs/DETERMINISTIC_E
 Read docs/CONTEXT_GOVERNOR.md. Propose per-task context_limits considering profile and necessary evidence. Show compact preview with characters, bytes, required/optional sources and complete brief digest. Do not reserve if limits are exceeded; never remove required evidence or increase limits automatically. After approval use only the compact brief, verify size and digest, and inspect the untruncated result. Separate framework size, unknown native overhead and measured tokens. Do not launch agents without authorization.
 ```
 
+## 15. Diagnose tool exposure
+
+```text
+Read docs/TOOL_EXPOSURE.md and inspect only the installed version, authorized configuration and existing current-client records. Identify built-in, MCP and plugin tools, global/project/agent/invocation scope, names and serialized volume when observable. Distinguish hiding schemas from denying execution. Use mcp --describe-tools to preview framework subsets; do not launch a server or agents. Propose isolated specialist tools without affecting the controller or losing required evidence. Do not change configuration, game, ledger or permissions, use paid APIs or expose private data. Mark unverified controls unknown.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

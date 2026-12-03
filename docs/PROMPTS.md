@@ -90,4 +90,10 @@ Antes de solicitar inferência nativa, classifique o trabalho. Consulte docs/DET
 Consulte docs/CONTEXT_GOVERNOR.md. Proponha context_limits por tarefa considerando perfil e evidências necessárias. Mostre a prévia compacta com caracteres, bytes, fontes obrigatórias/opcionais e digest do brief completo. Não reserve se o limite for excedido; não remova evidências obrigatórias nem aumente limites automaticamente. Após aprovação use apenas o brief compacto, confira tamanho e digest e inspecione a entrega sem truncá-la. Separe tamanho do framework, overhead nativo desconhecido e tokens medidos. Não inicie agentes sem autorização.
 ```
 
+## 15. Diagnosticar exposição de ferramentas
+
+```text
+Consulte docs/TOOL_EXPOSURE.md e inspecione apenas a versão instalada, configuração autorizada e registros existentes do cliente atual. Identifique ferramentas internas, MCP e plugins, escopo global/projeto/agente/invocação, nomes e volume serializado quando observável. Diferencie ocultar schemas de bloquear execução. Use mcp --describe-tools para prévia de subconjuntos do framework; não inicie servidor ou agentes. Proponha isolamento de ferramentas por especialista sem afetar o controlador, preservando evidências necessárias. Não altere configurações, jogo, ledger ou permissões, não use APIs pagas e não exponha dados privados. Informe controles não comprovados como desconhecidos.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

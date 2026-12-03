@@ -162,3 +162,6 @@
 
 - [x] Context Governor candidate: per-dispatch pack/brief/source/result limits, exact worker brief measurements, pre-reservation and handoff checks.
 - [ ] Native tool exposure, request monitoring and measured comparison remain pending.
+
+- [x] Tool Exposure Optimizer candidate: explicit MCP process allowlist, compact schema-size preview, list/call enforcement.
+- [ ] Validate installed host's per-worker isolation and tool visibility; native overhead and savings remain unverified.
