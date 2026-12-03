@@ -21,6 +21,8 @@ Use operator-approved native catalog and policy. Never infer model access, inclu
 If no adequate pair is confirmed or the catalog expired, refresh or ask; do not silently downgrade.
 Prepare studio_dispatch for a started owner task or submitted review; inspect the native preview.
 Pass an approved, bounded handoff to a specialist only after actual producer approval.
+Use studio_runtime for supervised waves and studio_host_bridge for portable handoffs and operator-observed result receipts.
+The bridge does not launch a client or authenticate telemetry; confirm actual settings, included usage and permissions separately.
 Confirm effective model and effort in the active client; never report an unobserved selection as applied.
 Do not fork the full parent history or spawn additional agents for a bounded handoff.
 For material changes, obtain independent QA evidence; do not let the implementer self-approve.

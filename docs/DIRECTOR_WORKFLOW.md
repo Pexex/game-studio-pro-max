@@ -50,3 +50,5 @@ Declare evaluation_group before approval for comparable work. Retain private pac
 ## Supervised runtime
 
 Use [Studio Director Runtime](STUDIO_DIRECTOR_RUNTIME.md) to inspect the queue, build and confirm a wave, reserve atomically, inspect structured results and settle reported usage. Existing task transitions remain explicit. Keep private wave/result files for optimization and recovery; never launch native agents without operator confirmation.
+
+After reserving a runtime wave, use [Native Host Bridge](NATIVE_HOST_BRIDGE.md) to export a single specialist handoff, record operator-observed session settings and normalize usage before explicit settlement.

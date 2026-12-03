@@ -138,3 +138,8 @@
 
 - [x] Studio Director Runtime: supervised wave planning, exact-bundle confirmation, atomic reservation, result inspection and explicit settlement
 - [ ] Native launch adapters, live host confirmation, controlled pilot and recovery validation (deferred)
+
+- [x] Native Host Bridge: portable manual handoffs, session attestations and normalized result receipts for three hosts
+- [ ] Installation/update diagnostics and streamlined setup
+- [ ] Consolidate entry points, release documentation and full regression
+- [ ] Live native client pilot (deferred; required before claiming verified native execution)
