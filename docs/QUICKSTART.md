@@ -5,9 +5,9 @@ Clone the framework and use Python 3.10+. Create an existing game directory and 
 ```bash
 git clone https://github.com/Pexex/game-studio-pro-max.git
 cd game-studio-pro-max
-python -m tools.studio_setup install --target ../my-game --vault ../private-vault --project my-game --host codex
-python -m tools.studio_setup install --target ../my-game --vault ../private-vault --project my-game --host codex --apply
-python -m tools.studio_setup doctor --target ../my-game --vault ../private-vault --project my-game
+python -m tools.studio install --target ../my-game --vault ../private-vault --project my-game --host codex
+python -m tools.studio install --target ../my-game --vault ../private-vault --project my-game --host codex --apply --confirm-sha256 PREVIEW_SHA256
+python -m tools.studio doctor --target ../my-game --vault ../private-vault --project my-game
 ```
 
 Replace the example paths and host with your own. Preview before applying. Open the game project in your native client and ask it to read STUDIO_START.md and act as Studio Director. The framework checkout remains the CLI location.
@@ -21,3 +21,5 @@ Replace the example paths and host with your own. Preview before applying. Open 
 No client is launched or authenticated by setup. Configure actual permissions, included usage, observed model/effort and local token allowances before reserving a wave. Live native execution remains unverified. Keep private project notes out of public repositories.
 
 Run offline regressions from the framework checkout with python -m unittest discover -s tests -v.
+
+For assisted installation from a local AI coding client, follow [INSTALL.md](../INSTALL.md). Replace PREVIEW_SHA256 with the actual approved preview digest. Run python -m tools.studio --help for the unified command index. All existing module commands remain supported.

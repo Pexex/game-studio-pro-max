@@ -200,3 +200,36 @@ class SetupTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.update(apply=True)
         self.assertFalse((self.target / ".agents/skills/new-fixture/SKILL.md").exists())
+
+    def test_exact_preview_confirmation(self):
+        preview = self.install()
+        self.assertEqual(preview["preview_sha256"], self.install()["preview_sha256"])
+        with self.assertRaises(ValueError):
+            self.install(apply=True, confirm_sha256="0"*64)
+        self.assertFalse(self.manifest.exists())
+        self.install(apply=True, confirm_sha256=preview["preview_sha256"])
+        self.assertTrue(self.manifest.exists())
+
+    def test_changed_state_or_budget_invalidates_confirmation(self):
+        preview = self.install(budget_policy=self.budget)
+        with self.assertRaises(ValueError):
+            self.install(apply=True, budget_policy=dict(self.budget, project_tokens=40000),
+                         confirm_sha256=preview["preview_sha256"])
+        self.note.parent.mkdir(parents=True)
+        self.note.write_text("Existing state", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.install(apply=True, budget_policy=self.budget, confirm_sha256=preview["preview_sha256"])
+        self.assertFalse(self.manifest.exists())
+        self.assertEqual(self.note.read_text(encoding="utf-8"), "Existing state")
+
+    def test_confirmation_bound_to_update_and_target(self):
+        self.install(apply=True)
+        preview = self.update()
+        with self.assertRaises(ValueError):
+            self.install(apply=True, confirm_sha256=preview["preview_sha256"])
+        other = self.target.parent / "other-game"
+        other.mkdir()
+        with self.assertRaises(ValueError):
+            setup(other, self.vault, self.project, config=self.config, apply=True,
+                  confirm_sha256=preview["preview_sha256"])
+        self.assertFalse(list(other.iterdir()))

@@ -229,3 +229,5 @@ Initial bridge CI 47088340326 ran 247 tests with one error: the test fixture sha
 Native bridge CI 47088503549 on fba4003 passed 249 Python tests and all Godot steps (9 suites, 276 checks, 10 scenes). Studio Setup adds 12 offline regression methods covering previews, private state, managed updates, unmanaged conflicts, retired/missing files, budget preservation, path boundaries and diagnostics. New CI pending.
 
 Setup follow-up adds two tests for outstanding-reservation blocking and managed-history bounds (14 new setup tests total). Full CI pending.
+
+Studio Setup final CI 47089221186 on e0b1efa passed 263 Python tests, 276 Godot checks and 10 scenes. Consolidation adds a fixed unified CLI, client-assisted INSTALL.md, optional exact setup preview confirmation, refreshed multilingual README and architecture. Seven new offline test methods cover command help/forwarding, unknown command rejection, CLI install/doctor and preview drift. New CI pending. No native client launched.

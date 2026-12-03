@@ -15,6 +15,7 @@ START = '''# Game Studio Pro Max — project entry point
 Act as the Studio Director in the parent session. The human is Executive Producer.
 Use only the minimum relevant specialist(s) and skills. Native agent names use gspm- prefixes.
 Read the current project state and task-specific context; do not preload the entire library.
+Use python -m tools.studio --help from the framework checkout for the unified local CLI.
 Use the director planner and task/checkpoint/context CLI from the framework checkout.
 Use studio_intelligence before delegation; resolve a model/effort pair within the current native host.
 Use operator-approved native catalog and policy. Never infer model access, included usage or effort support.

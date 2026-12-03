@@ -10,83 +10,48 @@ Organize especialistas com cargos definidos, skills reutilizáveis, memória per
 
 ## Estado atual
 
-MVP inicial: 41 contratos de agentes (não são agentes em execução), 40 skills e roteamento determinístico em 45 domínios. Busca textual local com SQLite FTS5 e geração de pacotes de contexto. O ciclo de tarefas pode ser registrado localmente em Markdown, com aprovação, entrega e revisão via CLI. A orquestração nativa, MCP e sincronização concorrente ainda estão em desenvolvimento. A fila local ordena prioridades e bloqueia tarefas com dependências pendentes. Os checkpoints locais preservam resumos, decisões e evidências; a retomada detecta mudanças na tarefa e consulta os bloqueios atuais. O motor de contexto adiciona catálogo leve de skills, orçamento em caracteres, manifesto de fontes, deduplicação e comparação de versões. O instalador gera agentes nativos e skills selecionadas por projeto para Codex e Claude Code; a execução nos clientes ainda precisa ser validada. O Studio MCP Hub permite consultar tarefas, checkpoints, skills e notas de um projeto por ferramentas locais de somente leitura. Não faz chamadas de inferência. O Studio Plugin Registry recomenda ferramentas por cargo e capacidade, verifica sua disponibilidade local e mantém integrações externas desabilitadas por padrão. Todos os 41 cargos têm contratos especializados; a sessão principal coordena os 40 demais cargos por rotas explícitas. Biblioteca de 73 mecânicas reutilizáveis e 32 templates por gênero, com equipes e testes sugeridos. O Mechanics Composer combina padrões, sinaliza dependências e pontos de revisão e gera uma proposta inicial de GDD. A biblioteca ampliada possui 73 mecânicas, 32 templates de gênero e 16 estilos de experiência. O Game Design Atlas pesquisa metadados com paginação; o Composer combina múltiplos gêneros, registra a origem das mecânicas e inclui princípios e alertas de estilos. A biblioteca de anti-patterns oferece 16 fichas de revisão; o Simulation Lab inclui três modelos determinísticos de combate, stamina e economia. O Simulation Lab agora inclui seis modelos e comparações de sensibilidade de um parâmetro, incluindo loot ponderado com pity, progressão e cooldown. O laboratório avançado compara builds de combate e calcula trajetórias ideais de projéteis, com verificação de passagem sobre a rede. A biblioteca de implementação inclui um primeiro pacote candidato para Godot, com cinco componentes GDScript, demo de treino e verificações headless ainda não executadas. A biblioteca de implementação agora tem nove componentes candidatos para Godot, incluindo plataforma e inventário.
+Versão candidata em preparação (PR 5 em rascunho): 41 contratos de agentes, 40 skills, 45 domínios, 73 mecânicas, 32 gêneros, 16 estilos e 19 ferramentas MCP locais de somente leitura. Inclui tarefas e checkpoints Markdown, contexto seletivo, memória revisada, seleção de modelo/esforço por cliente, orçamento local, ondas supervisionadas, observações de sessão, laboratório Godot e instalação gerenciada.
 
-Para testar as novas funcionalidades deste PR antes do merge, utilize `git switch feat/godot-platformer-inventory`.
-
-O framework usa a inteligência e os subagentes nativos do cliente escolhido. Não faz chamadas diretas a APIs de inferência, não solicita chaves de modelos e não inclui servidor de IA próprio. O instalador agora também gera configurações nativas para Antigravity, sem iniciar o cliente. A execução real nos três ambientes ainda precisa ser validada.
+A execução nativa continua sem validação prática. Os agentes são contratos, não processos em execução. O framework não chama APIs de inferência nem controla permissões ou cobrança do cliente. Para experimentar esta versão ainda não integrada, escolha explicitamente a branch `feat/godot-platformer-inventory` e revise o commit.
 
 ## Como funciona
 
 ![Arquitetura pretendida do estúdio](docs/assets/studio-architecture.svg)
 
-O Studio Director seleciona um especialista, suas skills e, para tarefas materiais, um revisor distinto. O Context Architect e o Chief Knowledge Officer são funções previstas de suporte à memória e ao contexto; o fluxo automatizado completo ainda não existe.
+O Studio Director seleciona um especialista, suas skills e, para tarefas materiais, um revisor distinto. O Context Architect e o Chief Knowledge Officer apoiam a seleção de contexto e a memória revisada. O Runtime coordena propostas e reservas; o produtor confirma e o cliente executa manualmente.
 
 ## Pré-requisitos
 
 Git; Python 3 (recomendado 3.10 ou superior) com SQLite FTS5; terminal. Obsidian é opcional, assim como Codex ou Claude Code. O núcleo não exige pip, chave de API, Docker nem serviço pago. Clientes de IA externos podem ter limites ou custos próprios: não são necessários para executar os scripts locais.
 
-## Instalação
+## Instalação pelo próprio cliente de IA
+
+Abra seu projeto no Codex, Claude Code ou Antigravity e envie:
+
+> Instale o Game Studio Pro Max de https://github.com/Pexex/game-studio-pro-max. Leia INSTALL.md na revisão que eu aprovar, use apenas o cliente atual e me mostre a prévia antes de aplicar. Não altere permissões globais nem instale serviços pagos.
+
+O cliente precisa ter terminal e acesso autorizado aos arquivos locais. Para testar o PR em rascunho, peça explicitamente a branch `feat/godot-platformer-inventory`. Veja [guia de instalação assistida](INSTALL.md). Não é um plugin de marketplace nem uma instalação silenciosa.
+
+## Instalação manual
+
+Clone o repositório, revise a revisão desejada e execute na raiz do checkout. Use três pastas existentes e separadas: framework, jogo e cofre privado.
 
 ```bash
-git clone https://github.com/Pexex/game-studio-pro-max.git
-cd game-studio-pro-max
+python -m tools.studio install --target ../meu-jogo --vault ../meu-cofre --project meu-jogo --host codex
+python -m tools.studio install --target ../meu-jogo --vault ../meu-cofre --project meu-jogo --host codex --apply --confirm-sha256 PREVIEW_SHA256
+python -m tools.studio doctor --target ../meu-jogo --vault ../meu-cofre --project meu-jogo
+python -m tools.studio --help
 ```
 
-No Windows, use `py -3` no lugar de `python` se necessário. No Linux/macOS, use `python3` quando `python` não estiver disponível. Execute os comandos na raiz do repositório.
+Substitua o hash pela prévia aprovada. Use `claude`, `antigravity` ou `all` conforme necessário. No Windows, `py -3` pode substituir `python`; no Linux/macOS, `python3`. Perfil piloto por padrão; `--profile all` instala a equipe completa. Abra o jogo no cliente e solicite que leia STUDIO_START.md e atue como Studio Director.
 
-Clone o repositório e utilize a branch principal. O instalador funciona localmente, sem chamadas a modelos.
-
-Verifique se o SQLite do Python suporta FTS5:
-
-```bash
-python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE t USING fts5(content)'); print('FTS5 OK')"
-python -m unittest discover -s tests -v
-```
-
-## Primeiros passos
-
-1. **Prepare o cofre.** Abra a pasta `vault/` como cofre no Obsidian (opcional). Para um jogo privado, crie um cofre separado e copie `vault/08-Templates/Project-State.md` e os demais templates. Nunca envie dados privados ao repositório público.
-
-2. **Indexe e recupere contexto.** Os exemplos usam o cofre de demonstração do repositório; o índice local fica em `.cache/`.
-
-```bash
-python tools/studio_context.py index vault
-python tools/studio_context.py search "project"
-python tools/studio_context.py pack "project" --char-budget 1800
-```
-
-3. **Planeje uma tarefa.** O roteador gera JSON com responsável, skills, caminhos, revisor (quando solicitado) e status `proposed`.
-
-```bash
-python tools/studio_director.py "Prototipar o saque de beach tennis" --domain 3d --acceptance "Movimento e colisão reproduzíveis" --material
-```
-
-4. **Execute com supervisão.** Revise o plano, aprove mudanças relevantes, abra apenas os arquivos indicados, execute a tarefa e registre os testes. Use `vault/08-Templates/Handoff.md` e `Decision.md` para compartilhar decisões.
-
-## Uso em Codex, Claude Code e Antigravity
-
-Para instalar no seu jogo, substitua `../my-game` pela pasta existente do projeto. Primeiro visualize as alterações, depois aplique:
-
-```bash
-python -m tools.studio_install detect
-python -m tools.studio_install install --host all --target ../my-game
-python -m tools.studio_install install --host all --target ../my-game --apply
-```
-
-Abra o projeto de destino e solicite: leia `STUDIO_START.md` e atue como Studio Director. O instalador não modifica suas permissões nem executa modelos.
-
-Abra o repositório no cliente, peça que leia `AGENTS.md` (Codex) ou `CLAUDE.md` (Claude Code), a visão do jogo e o estado atual. Use o roteador e carregue os contratos e skills indicados. O arquivo de instruções não instala nem inicia subagentes automaticamente. Em ambientes cloud, clone ou sincronize somente o cofre autorizado e use handoffs manuais se não houver suporte nativo.
-
-```text
-Atue como Studio Director. Leia AGENTS.md e o estado do projeto. Selecione o domínio e o menor conjunto de skills. Proponha um plano com critérios de aceitação, aguarde minha aprovação antes de mudanças relevantes e registre as evidências de QA. Use apenas ferramentas gratuitas.
-```
+[Primeiros passos](docs/QUICKSTART.md) · [Instalação e atualização](docs/STUDIO_SETUP.md) · [Runtime](docs/STUDIO_DIRECTOR_RUNTIME.md) · [Handoff nativo](docs/NATIVE_HOST_BRIDGE.md)
 
 ## Fluxo supervisionado
 
 ![Fluxo de trabalho supervisionado](docs/assets/studio-workflow.svg)
 
-O diagrama representa o processo desejado; hoje o roteamento e a recuperação local são scripts separados, e os handoffs são manuais.
+O diagrama representa o fluxo supervisionado. As propostas, reservas e inspeções são integradas pelo Runtime; o handoff nativo e a aprovação continuam manuais.
 
 ## Economia de contexto e privacidade
 

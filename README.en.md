@@ -10,83 +10,48 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Early MVP: 41 agent role contracts (not running agents), 40 skills and deterministic routing across 45 domains. Local SQLite FTS5 text search and context packing. The local Markdown task lifecycle records approvals, submissions and reviews through a CLI. Native orchestration, MCP and concurrent synchronization remain under development. The local queue sorts priorities and blocks tasks with unfinished dependencies. Local checkpoints preserve summaries, decisions and evidence; resuming detects task changes and checks current blockers. The context engine adds a lightweight skill catalog, character budgets, source manifests, deduplication and version comparison. The installer generates native agent definitions and selected skills per project for Codex and Claude Code; client execution still needs validation. The Studio MCP Hub exposes read-only local project tools for tasks, checkpoints, skills and notes. It makes no model inference calls. The Studio Plugin Registry recommends tools by role and capability, checks local availability, and keeps external integrations disabled by default. All 41 roles have specialized contracts; the parent session coordinates the other 40 through explicit routes. A library of 73 reusable mechanic patterns and 32 genre templates with suggested teams and tests. The Mechanics Composer combines patterns, reports dependencies and review questions, and produces a proposed GDD outline. The expanded library contains 73 mechanics, 32 genre templates and 16 experience styles. The Game Design Atlas searches paginated metadata; the Composer combines multiple genres, records mechanic provenance and includes style principles and review prompts. The anti-pattern library offers 16 review cards; the Simulation Lab includes three deterministic combat, stamina and economy models. Simulation Lab now includes six models and one-parameter sensitivity sweeps, including weighted loot with hard pity, progression and cooldown. The advanced lab compares combat builds and calculates ideal projectile trajectories with net clearance checks. The implementation library includes a first Godot candidate pack with five GDScript components, a training demo and unexecuted headless checks. The implementation library now has nine Godot component candidates, including platformer and inventory.
+Release candidate in preparation (draft PR 5): 41 role contracts, 40 skills, 45 domains, 73 mechanics, 32 genres, 16 styles and 19 local read-only MCP tools. Includes Markdown tasks/checkpoints, selective context, reviewed memory, native model/effort selection, local budgets, supervised waves, session observations, Godot lab and managed setup.
 
-To preview new PR features before merging, use `git switch feat/godot-platformer-inventory`.
-
-The framework uses the selected client's native intelligence and subagents. It makes no direct inference API calls, requires no model API keys, and includes no separate AI server. The installer now also generates native Antigravity configuration without launching the client. Live execution in all three environments still needs validation.
+Live native execution remains unverified. Roles are contracts, not running processes. The framework does not call inference APIs or control client permissions or billing. To try the unmerged version, explicitly select branch `feat/godot-platformer-inventory` and review the commit.
 
 ## How it works
 
 ![Target studio architecture](docs/assets/studio-architecture.svg)
 
-The Studio Director selects a specialist, skills and, for material tasks, a distinct reviewer. The Context Architect and Chief Knowledge Officer are planned support roles for context and memory; the complete automated workflow is not implemented yet.
+The Studio Director selects a specialist, skills and, for material tasks, a distinct reviewer. The Context Architect and Chief Knowledge Officer support selective context and reviewed memory. The Runtime coordinates proposals and reservations; the producer confirms and the client executes manually.
 
 ## Requirements
 
 Git; Python 3 (3.10 or newer recommended) with SQLite FTS5; a terminal. Obsidian, Codex and Claude Code are optional. The core needs no pip packages, API key, Docker or paid service. External AI clients may have their own limits or costs and are not needed to run the local scripts.
 
-## Installation
+## Install from your AI client
+
+Open your game in Codex, Claude Code or Antigravity and ask:
+
+> Install Game Studio Pro Max from https://github.com/Pexex/game-studio-pro-max. Read INSTALL.md at the revision I approve, use only the current client and show the preview before applying. Do not change global permissions or install paid services.
+
+The client needs local terminal and authorized filesystem access. To try the draft PR, explicitly request branch `feat/godot-platformer-inventory`. See [assisted installation guide](INSTALL.md). This is not a marketplace plugin or silent installer.
+
+## Manual installation
+
+Clone the repository, review the desired revision and run from the checkout root. Use three existing separate directories: framework, game and private vault.
 
 ```bash
-git clone https://github.com/Pexex/game-studio-pro-max.git
-cd game-studio-pro-max
+python -m tools.studio install --target ../my-game --vault ../private-vault --project my-game --host codex
+python -m tools.studio install --target ../my-game --vault ../private-vault --project my-game --host codex --apply --confirm-sha256 PREVIEW_SHA256
+python -m tools.studio doctor --target ../my-game --vault ../private-vault --project my-game
+python -m tools.studio --help
 ```
 
-On Windows use `py -3` instead of `python` if needed. On Linux/macOS use `python3` when `python` is unavailable. Run commands from the repository root.
+Replace the hash with the approved preview digest. Choose `claude`, `antigravity` or `all` as needed. On Windows use `py -3` if necessary; on Linux/macOS use `python3`. Pilot profile by default; `--profile all` installs the full team. Open the game in the client and ask it to read STUDIO_START.md and act as Studio Director.
 
-Clone the repository and use the main branch. The installer runs locally without model calls.
-
-Check that your Python SQLite build supports FTS5:
-
-```bash
-python -c "import sqlite3; c=sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE t USING fts5(content)'); print('FTS5 OK')"
-python -m unittest discover -s tests -v
-```
-
-## Quickstart
-
-1. **Set up the vault.** Open `vault/` as an Obsidian vault (optional). For a private game, create a separate vault and copy `vault/08-Templates/Project-State.md` and the other templates. Never publish private data to the public repository.
-
-2. **Index and retrieve context.** These examples use the repository's sample vault; the local index is stored in `.cache/`.
-
-```bash
-python tools/studio_context.py index vault
-python tools/studio_context.py search "project"
-python tools/studio_context.py pack "project" --char-budget 1800
-```
-
-3. **Plan a task.** The router returns JSON with an owner, skills, paths, reviewer (if requested) and `proposed` status.
-
-```bash
-python tools/studio_director.py "Prototype a beach tennis serve" --domain 3d --acceptance "Repeatable movement and collision" --material
-```
-
-4. **Execute under supervision.** Review the plan, approve material changes, load only the listed files, perform the task and record tests. Use `vault/08-Templates/Handoff.md` and `Decision.md` to share decisions.
-
-## Using Codex, Claude Code and Antigravity
-
-To install in your game, replace `../my-game` with the existing project directory. Preview changes first, then apply:
-
-```bash
-python -m tools.studio_install detect
-python -m tools.studio_install install --host all --target ../my-game
-python -m tools.studio_install install --host all --target ../my-game --apply
-```
-
-Open the target project and ask the client to read `STUDIO_START.md` and act as Studio Director. The installer does not modify permissions or run models.
-
-Open the repository in your client and ask it to read `AGENTS.md` (Codex) or `CLAUDE.md` (Claude Code), the game vision and current state. Use the router and load the selected contracts and skills. The instruction file does not install or launch subagents automatically. In cloud environments, clone or sync only the authorized vault and use manual handoffs when native support is unavailable.
-
-```text
-Act as Studio Director. Read AGENTS.md and the project state. Select a domain and the smallest relevant skill set. Propose a plan with acceptance criteria, wait for my approval before material changes, and record QA evidence. Use free tools only.
-```
+[Quickstart](docs/QUICKSTART.md) · [Setup and updates](docs/STUDIO_SETUP.md) · [Runtime](docs/STUDIO_DIRECTOR_RUNTIME.md) · [Native handoff](docs/NATIVE_HOST_BRIDGE.md)
 
 ## Supervised workflow
 
 ![Supervised workflow](docs/assets/studio-workflow.svg)
 
-The diagram shows the intended process; currently routing and local retrieval are separate scripts and handoffs are manual.
+The diagram shows the supervised workflow. Runtime integrates proposals, reservations and inspections; native handoffs and approvals remain manual.
 
 ## Context efficiency and privacy
 
