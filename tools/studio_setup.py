@@ -159,6 +159,8 @@ def setup(target, vault, project, *, config=None, update=False, apply=False,
             raise ValueError("Selection differs; use existing selection or reconcile manually")
     owned = dict(previous["owned"]) if previous else {}
     output = desired(config, root)
+    if len(set(owned) | set(output)) > MAX_FILES:
+        raise ValueError("Managed file history exceeds limit; reconcile retired files manually")
     rows = inspect_files(target, output, owned)
     # Setup creates only a missing state note. Never overwrite a user's note.
     note = safe_path(vault, "03-Projects/" + project + "/State.md")
@@ -166,9 +168,10 @@ def setup(target, vault, project, *, config=None, update=False, apply=False,
     note_raw = read_bytes(safe_path(root, "vault/08-Templates/Project-State.md"))
     policy_path = safe_path(vault, "03-Projects/" + project + "/.studio-budget/policy.json")
     policy_before = current(policy_path)
-    existing_policy = None
+    existing_policy, attempts = None, []
     if project_root.is_dir():
-        existing_policy, _ = state(vault, project)
+        existing_policy, attempts = state(vault, project)
+    active = sum(r["status"] == "reserved" for r in attempts)
     policy_raw = None
     if budget_policy is not None:
         validate_policy(budget_policy)
@@ -177,8 +180,9 @@ def setup(target, vault, project, *, config=None, update=False, apply=False,
         if policy_before is None:
             policy_raw = (json.dumps(budget_policy, indent=2) + "\n").encode("utf-8")
     conflicts = [r["path"] for r in rows if r["status"] == "conflict"]
-    result = {"status": "blocked" if conflicts else "preview", "selection": config,
+    result = {"status": "blocked" if conflicts or active else "preview", "selection": config,
               "project": project, "files": rows, "conflicts": conflicts,
+              "outstanding_reservations": active,
               "state_note": "preserve" if note_before is not None else "create",
               "budget": "configured" if existing_policy is not None else
                         "create" if policy_raw is not None else "unconfigured",
@@ -186,8 +190,8 @@ def setup(target, vault, project, *, config=None, update=False, apply=False,
               "limitations": "Single operator; no multi-file transaction. No global settings, native launch or automatic deletion."}
     if not apply:
         return result
-    if conflicts:
-        raise ValueError("Conflicting files; no setup changes applied")
+    if conflicts or active:
+        raise ValueError("Conflicting files or outstanding reservations; no setup changes applied")
     if current(manifest_path) != before_manifest:
         raise ValueError("Manifest changed after preview")
     for row in rows:

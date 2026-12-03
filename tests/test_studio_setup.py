@@ -169,3 +169,34 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(self.doctor(catalog=dict(catalog, observed_at=0), policy=policy)["status"], "blocked")
             self.assertEqual(self.doctor(catalog=catalog, policy=None)["status"], "blocked")
         self.assertEqual(self.manifest.read_bytes(), before)
+
+    def test_outstanding_reservations_block_setup_changes(self):
+        self.install(apply=True, budget_policy=self.budget)
+        ledger = self.note.parent / ".studio-budget/ledger.json"
+        ledger.write_text(json.dumps({"schema_version": 1, "attempts": [
+            dict(dispatch_id="DSP-" + "0"*64, task_id="TASK-" + "1"*32, phase="owner",
+                 role="gameplay-programmer", model="fixture", effort="low", reserved_tokens=4000,
+                 status="reserved", total_tokens=None, created="fixture", settled=None)
+        ]}), encoding="utf-8")
+        before = self.manifest.read_bytes()
+        result = self.update()
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(result["outstanding_reservations"], 1)
+        with self.assertRaises(ValueError):
+            self.update(apply=True)
+        self.assertEqual(self.manifest.read_bytes(), before)
+        self.assertIn("reservations", [c["check"] for c in self.doctor()["checks"]])
+
+    def test_oversize_owned_history_refuses_update(self):
+        self.install(apply=True)
+        data = json.loads(self.manifest.read_text())
+        data["owned"].update({f".agents/skills/retired-{i}/SKILL.md": "0"*64
+                              for i in range(300-len(data["owned"]))})
+        self.manifest.write_text(json.dumps(data), encoding="utf-8")
+        from tools.studio_setup import desired, ROOT
+        output = desired(self.config, ROOT)
+        output[".agents/skills/new-fixture/SKILL.md"] = b"new"
+        with patch("tools.studio_setup.desired", return_value=output):
+            with self.assertRaises(ValueError):
+                self.update(apply=True)
+        self.assertFalse((self.target / ".agents/skills/new-fixture/SKILL.md").exists())
