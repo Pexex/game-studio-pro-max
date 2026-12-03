@@ -168,3 +168,6 @@
 
 - [x] Native Execution Monitor decision core: reservation-bound plan, cumulative snapshot and clock evaluation, latched stop reasons, offline tests.
 - [ ] Live native transport, fresh-event watchdog, authenticated binding and verified interruption remain unimplemented.
+
+- [x] Model Calibration Lab candidate: predeclared matched model/effort/strategy observations, full planned-trial coverage, explicit quality and overhead gates.
+- [ ] Public synthetic benchmark fixture and controlled native experiments with producer approval; no measured savings yet.

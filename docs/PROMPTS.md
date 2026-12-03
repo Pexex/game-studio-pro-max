@@ -102,4 +102,10 @@ Consulte docs/TOOL_EXPOSURE.md e inspecione apenas a versão instalada, configur
 Antes de um teste prático, confirme a revisão aprovada do framework e use o prompt de atualização, prévia, aprovação e Doctor. Renove o catálogo expirado por descoberta real sem modificar a política ou timestamps. Consulte docs/NATIVE_EXECUTION_MONITOR.md. Teste o núcleo em fixture sintética descartável, com reserva e thread simuladas, limites explícitos e digest aprovado. Avalie contadores cumulativos, lacunas, relógio, ultrapassagem, decisão de parada e confirmação simulada. Não inicie agentes, não envie interrupções reais, não altere ledger/política do projeto e não declare monitoramento nativo validado. Informe o que falta para um controlador real.
 ```
 
+## 17. Preparar calibração controlada
+
+```text
+Confirme a revisão aprovada e siga atualização, prévia, aprovação e Doctor antes de testes práticos. Consulte docs/MODEL_CALIBRATION.md. Defina casos equivalentes, critérios obrigatórios, controles congelados e uma única dimensão de comparação. Execute calibration plan e apresente digest, ordem, escopo, limites, avaliação e condições de parada. Use somente registros sintéticos para testar calibration report sem inferência. Em testes futuros registre todas as tentativas, falhas, consumo de coordenação/revisão/avaliação e métricas desconhecidas; não promova candidatos automaticamente. Não inicie agentes nem modifique orçamento, ledger, políticas ou jogo sem autorização específica.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
