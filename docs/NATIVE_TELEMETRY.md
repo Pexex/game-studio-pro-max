@@ -34,7 +34,7 @@ python -m tools.studio telemetry inspect-codex --input /private/selected-usage.j
 
 The report includes the source SHA-256, baseline, final counters, observed difference and coverage. It deduplicates identical consecutive snapshots, refuses counter decreases and incompatible subsets, compares each cumulative advance against the last increment and flags gaps. It never sums cumulative snapshots. Positive advances are not guaranteed to equal request count. A candidate is produced only when the selected interval has positive advances, matching increments and operator-confirmed scope and stop; even then it is not independently authenticated or proof that the source is complete. Missing data remains unknown, not zero. A noncandidate observed difference is diagnostic only. Source and output remain private.
 
-Do not combine parent/child totals unless their scopes are proven disjoint. Do not reuse a thread interval across dispatches. The report does not itself enforce attribution across files or prevent cross-report duplication. It does not update any settled attempt. Reconciliation and policy governance are separate future work; preserve the historical ledger.
+Do not combine parent/child totals unless their scopes are proven disjoint. Do not reuse a thread interval across dispatches. The report does not itself enforce attribution across files or prevent cross-report duplication. It does not update any settled attempt. Use the separate explicitly approved historical reconciliation command in [Token Governor](TOKEN_GOVERNOR.md#historical-reconciliation-candidate) for complete eligible exports. Policy governance remains future work; never reset the historical ledger.
 
 ## Controller prompt
 

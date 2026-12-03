@@ -66,4 +66,10 @@ Proponha um experimento limitado, sem escrita no jogo, com uma tarefa real peque
 Use ferramentas determinísticas locais para preparar uma exportação privada de notificações de uso Codex v2 de um único dispatch e thread, conforme docs/NATIVE_TELEMETRY.md e o protocolo instalado. Registre baseline observado, versão do cliente, escopo e encerramento; não invente dados. Execute telemetry inspect-codex, compare incrementos e acumulados, informe lacunas e mantenha fonte e relatório privados. Não altere ledger, política ou jogo, não inicie agentes e não infira custos ou economia de tokens.
 ```
 
+## 11. Reconciliar consumo histórico
+
+```text
+Use o export privado completo de uma única thread e dispatch conforme docs/NATIVE_TELEMETRY.md e docs/TOKEN_GOVERNOR.md. Confirme atribuição exclusiva, baseline, encerramento e ausência de reservas pendentes. Execute budget reconcile em prévia; apresente saldo anterior e posterior, evidências e digest. Não altere política, não apague histórico, não execute agentes. Aguarde aprovação específica do produtor antes de aplicar com o digest exato e referência privada de aprovação. Verifique relatório e integridade; informe estouros integralmente e não trate a correção como cobrança ou limite nativo.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
