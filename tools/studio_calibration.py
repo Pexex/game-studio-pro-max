@@ -55,14 +55,16 @@ def validate_spec(spec):
             raise ValueError("Invalid variant")
     if {k for k in spec["baseline"] if spec["baseline"][k] != spec["candidate"][k]} != {spec["axis"]}:
         raise ValueError("Change exactly one experimental dimension")
-    seen = set()
+    seen, fixtures = set(), set()
     for c in spec["cases"]:
         if (not keys(c, "id fixture_sha256 rubric_sha256 criteria") or not ident(c["id"])
-                or c["id"] in seen or not sha(c["fixture_sha256"]) or not sha(c["rubric_sha256"])
+                or c["id"] in seen or not sha(c["fixture_sha256"]) or c["fixture_sha256"] in fixtures
+                or not sha(c["rubric_sha256"])
                 or not isinstance(c["criteria"], list) or not 1 <= len(c["criteria"]) <= 20
                 or any(not ident(k) for k in c["criteria"]) or len(set(c["criteria"])) != len(c["criteria"])):
             raise ValueError("Invalid or duplicate matched case")
         seen.add(c["id"])
+        fixtures.add(c["fixture_sha256"])
     return spec
 
 
@@ -120,7 +122,7 @@ def validate_trial(row, trial, spec, case):
     for k in ("director", "owner", "reviewer"):
         if k not in required and any(v != 0 for v in phases[k].values()):
             raise ValueError("Unexpected or unknown phase outside declared strategy")
-    if row["status"] == "completed" and any(phases[k]["requests"] == 0 for k in required):
+    if row["status"] == "completed" and any(phases[k]["requests"] == 0 or phases[k]["total_tokens"] == 0 for k in required):
         raise ValueError("Completed native phase cannot claim zero requests")
     total = lambda key: (sum(p[key] for p in phases.values())
                          if all(p[key] is not None for p in phases.values()) else None)

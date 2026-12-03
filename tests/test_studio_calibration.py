@@ -10,13 +10,13 @@ class CalibrationTests(unittest.TestCase):
                          axis="effort", controls_sha256="c"*64, repeats=1,
                          baseline=dict(model="fixture", effort="high", strategy="reviewed"),
                          candidate=dict(model="fixture", effort="low", strategy="reviewed"),
-                         cases=[dict(id="case-"+str(i), fixture_sha256="a"*64,
+                         cases=[dict(id="case-"+str(i), fixture_sha256=format(i+100,"064x"),
                                      rubric_sha256="b"*64, criteria=["correct", "safe"]) for i in range(5)])
         self.p = plan(self.spec)
         self.obs = dict(schema_version=1, plan_sha256=self.p["plan_sha256"], trials=[])
         for i, t in enumerate(self.p["plan"]["trials"]):
             n = 1000 if t["arm"] == "baseline" else 600
-            self.obs["trials"].append(dict(trial_id=t["trial_id"], fixture_sha256="a"*64,
+            self.obs["trials"].append(dict(trial_id=t["trial_id"], fixture_sha256=next(c["fixture_sha256"] for c in self.spec["cases"] if c["id"]==t["case_id"]),
                 rubric_sha256="b"*64, controls_sha256="c"*64, evidence_sha256=format(i+1,"064x"),
                 approval_ref="approval-"+str(i), scope_complete=True, settings_match=True,
                 isolation_confirmed=True, status="completed", criteria=dict(correct=True,safe=True),
@@ -113,3 +113,8 @@ class CalibrationTests(unittest.TestCase):
         self.obs["trials"][1]["phases"]["reviewer"] = self.usage(100)
         with self.assertRaises(ValueError):
             self.report()
+
+    def test_relabeling_same_fixture_not_distinct_cases(self):
+        self.spec["cases"][1]["fixture_sha256"] = self.spec["cases"][0]["fixture_sha256"]
+        with self.assertRaises(ValueError):
+            plan(self.spec)
