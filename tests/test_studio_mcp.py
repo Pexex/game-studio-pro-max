@@ -58,7 +58,7 @@ class MCPTests(unittest.TestCase):
         self.assertIn('error', self.rpc('tools/list'))
         self.init()
         tools = self.rpc('tools/list')['result']['tools']
-        self.assertEqual(len(tools), 6)
+        self.assertEqual(len(tools), 19)
         self.assertTrue(all(t['annotations']['readOnlyHint'] for t in tools))
         self.assertIn('error', self.rpc('tools/call', {'name': 'approve'}))
 

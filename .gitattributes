@@ -1,0 +1,5 @@
+# Preserve reference-lab byte fingerprints on Windows and Linux.
+examples/godot/mechanics-lab/**/*.gd text eol=lf
+examples/godot/mechanics-lab/**/*.tscn text eol=lf
+examples/godot/mechanics-lab/**/*.tres text eol=lf
+examples/godot/mechanics-lab/project.godot text eol=lf

@@ -5,8 +5,12 @@ import os
 import re
 import tempfile
 import uuid
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def now():
@@ -117,12 +121,21 @@ def create(vault, project, plan):
     if "reviewer" not in plan or plan["owner"] in ("executive-producer", plan["reviewer"]) or plan["reviewer"] == "executive-producer":
         raise ValueError("Invalid reviewer or owner")
     priority, dependencies = scheduling(plan)
+    if "evaluation_group" in plan:
+        from tools.studio_optimization import validate_group
+        validate_group(plan["evaluation_group"])
+    if "parallel_safe" in plan:
+        from tools.studio_parallel import scope
+        scope(plan)
     for dep in dependencies:
         if read(task_path(vault, project, dep))["status"] == "cancelled":
             raise ValueError("Cannot depend on a cancelled task")
     plan = {**plan, "priority": priority, "depends_on": dependencies}
     task_id = "TASK-" + uuid.uuid4().hex
     path = task_path(vault, project, task_id)
+    if "required_memory_ids" in plan:
+        from tools.studio_memory import required_sources
+        required_sources(path.parent.parent, plan)
     record = {"schema_version": 1, "id": task_id, "project": project, "status": "proposed",
               "plan": plan, "events": [{"at": now(), "action": "create", "actor": "studio-director", "note": "Proposed; approval pending"}]}
     write(path, record)
@@ -157,6 +170,9 @@ def transition(vault, project, task_id, action, actor, note):
             raise ValueError("Invalid transition, actor or current status")
         if action == "start" and blockers(vault, project, record):
             raise ValueError("Task has unfinished dependencies")
+        if action in ("approve", "start") and "required_memory_ids" in record["plan"]:
+            from tools.studio_memory import required_sources
+            required_sources(path.parent.parent, record["plan"])
         record["events"].append({"at": now(), "action": action, "actor": actor, "note": note})
         record["status"] = after
         write(path, record)

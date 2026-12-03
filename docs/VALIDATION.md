@@ -120,3 +120,114 @@ Linux / Python 3.13.5: `python -m unittest discover -s tests -v` in the local si
 Authored five Godot 4.3+ component candidates, a training model, a Control-based demo scene and a headless test script with 27 explicit check statements. Structural validation confirmed the five mechanic IDs against the published catalog and resource references against the new file set. The Godot executable and GDScript linter are unavailable locally; no GDScript parsing, runtime checks, scene rendering, input smoke or playtests were executed. No claim of passed engine tests. No changes to existing Python runtime modules or inference calls.
 
 Re-ran the existing 29 Python simulation tests in the local simulation directory: all passed. All six code/test hashes matched the unchanged blobs in this development tree. This does not validate the new GDScript code. Other suites were not rerun.
+
+## Platformer and Inventory candidate extension
+
+Added four scripts, two demo scenes and 25 explicit headless check statements. Verified mechanic IDs and all new res:// references against the prospective file tree. Engine unavailable: no Godot parsing, test execution, collision, or rendering evidence. Existing Python suites not rerun; no changes to Python modules. All nine implementation entries remain candidate-unexecuted. No new dependency or inference API.
+
+## Narrative candidate extension
+
+Three components, original example graph, dialogue scene and 23 written checks. Catalog IDs and resource references checked structurally. No engine or Python tests executed in this stage. All thirteen implementations remain candidate-unexecuted.
+
+## RPG candidate extension
+
+Three components, one demo and 24 written checks. Catalog IDs and resource paths checked structurally; no engine or Python tests executed. All fifteen candidates remain unexecuted.
+
+## Card Game candidate extension
+
+Four components, encounter model, scene and 38 explicit written checks. Mechanic IDs, unique catalog entries and resource paths checked structurally. No Godot executable or GDScript linter available; no engine or Python tests executed in this stage. All nineteen candidates remain unexecuted.
+
+## Godot validation infrastructure
+
+Executed six Python runner tests locally (six passed, Python standard library). Source/test blobs verified against local hashes. Added optional public-repository workflow for official Godot 4.3, editor import, five GDScript suites (137 written checks), six scene smoke checks. No Godot runtime locally; CI result pending. No existing Python suites rerun for this change.
+
+## First engine CI and Farming extension
+
+Run [46860394814](https://github.com/Pexex/game-studio-pro-max/actions/runs/46860394814) at e15adc298d5523102219c76a730096e7bcf3464a: official Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64; six Python runner tests, editor import, five GDScript suites (137/137 checks), six 30-frame scene smoke checks, all successful. Recorded evidence in the 19 existing catalog entries. No manual rendering/input or playtest evidence. Added three Farming candidates, one scene and 29 written checks; structural references checked; new CI pending.
+
+## Farming CI and Sports extension
+
+[Run 46862080521](https://github.com/Pexex/game-studio-pro-max/actions/runs/46862080521) at d135b37935a9540047bf9c0784d682db2e068967: six Python runner tests, editor import, six GDScript suites (166/166 checks), seven scene smokes passed on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 22 existing entries. Added two Sports candidates and 28 checks; structural references checked, new CI pending. No manual playtest or real-world calibration.
+
+## Sports CI failure and correction
+
+Run 46862655750 at e88da1b3af92941be3329df65dc413ec0b1f66a7: all 194 checks passed, but sports_lab.tscn failed (dummy mesh_get_surface_count null errors). Corrected primitive material assignment and introduced real OpenGL scene smoke checks with Xvfb and software Mesa; headless tests and strict error gate retained. Eight Python runner tests defined. New CI pending; no manual playtest.
+
+## Strategy extension
+
+Corrected run https://github.com/Pexex/game-studio-pro-max/actions/runs/46863513994 at 1bf8e3c455d13fa6afa9a8a316ab093988306894: 194/194 checks, eight OpenGL scene smokes, eight Python runner tests; 24 existing entries updated with evidence. Added 37 Strategy checks and one scene. Structural references checked. No engine result for new code or manual playtest.
+
+## Strategy CI and Persistence extension
+
+[Run 46863789783](https://github.com/Pexex/game-studio-pro-max/actions/runs/46863789783) at e73ae83f1d4e953c0fcdadb9446bae3eb3556a48: 231/231 checks, nine OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated evidence for all 28 existing catalog entries. Added 45 Persistence checks and one scene; structural references checked. No engine result for new code, fault-injection/crash testing or manual playtest. Virtual display VSync warnings observed in successful prior run; no engine errors in actual suites/scenes.
+
+Six additional Persistence checks cover future schema beyond writer range and simulated interrupted rename recovery. New CI pending; not real power-loss testing.
+
+## Persistence baseline and Integration Kit
+
+[Run 46865092712](https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712) at 3d39db2b887dec39cdd4535fef35f3d002454b84: 276/276 GDScript checks, ten OpenGL scene smokes, eight Python runner tests on Godot 4.3.stable.official.77dcf97d8, Ubuntu 24.04 x86_64. Updated all 29 catalog entries. Recorded 64 runtime blob fingerprints from the successful commit tree. Thirteen new Python planner tests defined; CI pending. No actual pilot integration or manual playtest.
+
+## Integration Kit verification and release gate
+
+[Run 46866831525](https://github.com/Pexex/game-studio-pro-max/actions/runs/46866831525) at `2feede06788bae62c32b541616bb15934b08180a`: 13/13 Integration Kit Python tests, 8/8 validation runner tests, 276/276 GDScript checks, editor import and ten OpenGL scene smoke checks passed on official Godot 4.3, Ubuntu 24.04 x86_64.
+The full Python suite is now requested by CI, not yet recorded as passing at the new head. Reference-lab verification does not certify native host integration, supported Godot versions or real-project playability.
+
+## MCP design library extension (validation deferred)
+
+Four read-only tools added to the six-tool baseline. Atlas metadata, paginated composition and Godot integration proposals, and bounded reference-by-ID reads. Proposal and document digests support consistency checks across pages. Existing tool-count assertion updated for the new public interface; no new test suite or manual execution performed. Commit requests CI skip; historical evidence remains tied to earlier commits. No real game modified.
+
+## Native model catalog discovery (candidate, validation deferred)
+
+Added opt-in Codex metadata-only stdio discovery, operator picker import, one-hour snapshot freshness, separate authorized policy intersection, optional MCP startup binding and director guidance. No subprocess, model query, inference or new test executed during development. No change to prior evidence; [skip ci] requested. Claude/Antigravity discovery remains operator-assisted, all actual native controls unverified.
+
+## Native Task Dispatcher (candidate; tests deferred)
+
+Added task/role/dependency gating, native catalog/policy resolution, explicit context pack, model/effort preview, exact approved write-path proposal, content digests and structural result inspection. MCP now exposes twelve tools; existing count assertion updated, not executed. No client, native agent, test or actual game launched. No automatic task transition, permissions, acceptance or verified savings. [skip ci] requested.
+
+## Automated validation resumed
+
+The producer clarified that only real Codex client/pilot validation is deferred. Automated Python, MCP protocol, mocked native metadata and Godot regression checks continue normally. Added 20 offline test methods covering design views, model/effort selection, policy filtering, catalog freshness, mocked app-server pagination, task handoffs, result inspection and bound MCP policy. CI requested without a skip marker. Results pending; no real native agent or model invocation.
+
+## Automated regression and Smart Context Router
+
+[Run 46913143362](https://github.com/Pexex/game-studio-pro-max/actions/runs/46913143362) at 5dfeea8a487fa9bd887ff71789e7f86c2f188483: full Python regression passed (158 tests); Godot installation and headless/OpenGL validation step succeeded. Smart Context Router adds local lexical ranking and scope bounds, mandatory-note preservation, role-scoped skill proposals, opt-in dispatcher and included-source delta. New automated tests requested in CI; results pending. No real Codex invocation or token measurement.
+
+## Token Governor validation
+
+[CI 46914466735](https://github.com/Pexex/game-studio-pro-max/actions/runs/46914466735) at dcfb0d0: full Python and Godot headless/OpenGL steps succeeded. Added 12 offline Token Governor tests for reservation, settlement, unknown usage, overrun, review pool, cross-task budgets, retry escalation, stale packet, locking, legacy behavior and invalid data. New CI requested; results pending. No real native invocation or verified usage.
+
+## Shared Memory validation
+
+Token Governor commit 47f6624 has no visible CI run at last inspection; do not promote its 12 tests to passed. Shared Memory adds 11 offline regression tests for proposal/review, provenance gates, conflicts, supersession, required context, MCP isolation and locking. New CI requested by normal commit; results pending. Last confirmed successful full CI: 46914466735 (169 Python tests, 276 Godot checks, ten scenes).
+
+Follow-up: preserve direct-script compatibility for task/pack CLIs and validate required memory IDs at task creation, approval and start. Added one more offline test (12 memory tests total). CI remains unconfirmed.
+
+## Parallel scheduling validation
+
+Thirteen new offline tests added. Full CI requested by normal commit. Token Governor and Shared Memory CI still unconfirmed; last successful run 46914466735. No native Codex test executed. Local container cannot resolve github.com for checkout; no local full-suite claim.
+
+Follow-up binds parallel scope into actual dispatcher packets and adds one integration regression test (14 new tests for parallel orchestration in total). CI not yet confirmed.
+
+## Adaptive Optimization validation
+
+Confirmed Token Governor CI 46925283683: 181 Python tests and Godot steps passed. Shared Memory CI 46932485538: 193 Python tests and Godot steps passed. Parallel head 7824010 not yet confirmed. New optimization tests are offline fixtures only; native Codex pilot remains deferred.
+
+Twelve optimization tests added, including historical packet binding, full task cost, missing/unknown usage, quality, minimum samples, stale ledger and untracked started task coverage. CI pending.
+
+## Studio Director Runtime validation
+
+CI 46946761120 on 0adaea4 passed 219 Python tests, 9 Godot suites / 276 checks / 10 scenes. This validates parallel orchestration and adaptive optimization. Runtime adds 14 offline regression methods; new head CI pending. No live Codex session or model calls.
+
+Follow-up adds two regressions for locked snapshot confirmation and stale-reservation recovery visibility (16 new runtime tests total). CI pending for follow-up head.
+
+CI 47087765216 on 85f81d6 passed 235 Python tests and all Godot steps (9 suites, 276 checks, 10 scenes). Native Host Bridge adds 12 offline tests using fictional native settings; new head CI pending. No actual native session or API calls.
+
+Two follow-up bridge tests cover malformed original results and rehashed mismatched handoffs (14 new bridge tests total). CI pending.
+
+Initial bridge CI 47088340326 ran 247 tests with one error: the test fixture shallow-copied a nested usage dictionary and mutated the hashed handoff template. The integrity check correctly rejected it. Deep-copy the template in the test; rerun the full suite, including Godot. No production integrity check relaxed.
+
+Native bridge CI 47088503549 on fba4003 passed 249 Python tests and all Godot steps (9 suites, 276 checks, 10 scenes). Studio Setup adds 12 offline regression methods covering previews, private state, managed updates, unmanaged conflicts, retired/missing files, budget preservation, path boundaries and diagnostics. New CI pending.
+
+Setup follow-up adds two tests for outstanding-reservation blocking and managed-history bounds (14 new setup tests total). Full CI pending.
+
+Studio Setup final CI 47089221186 on e0b1efa passed 263 Python tests, 276 Godot checks and 10 scenes. Consolidation adds a fixed unified CLI, client-assisted INSTALL.md, optional exact setup preview confirmation, refreshed multilingual README and architecture. Seven new offline test methods cover command help/forwarding, unknown command rejection, CLI install/doctor and preview drift. New CI pending. No native client launched.

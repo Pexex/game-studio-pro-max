@@ -4,6 +4,10 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import sys
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = "AGENTS.md"
@@ -63,8 +67,14 @@ def make_pack(plan, vault, required_notes, optional_notes, budget=12000, root=RO
         raise ValueError("Reviewer contract missing from plan")
     if not required_notes:
         raise ValueError("Explicit project-state note required")
+    from tools.studio_memory import required_sources, DIRECTORY
+    memory = required_sources(vault, plan)
+    if any(DIRECTORY.casefold() in [part.casefold() for part in PurePosixPath(p).parts]
+           for p in [*required_notes, *optional_notes]):
+        raise ValueError("Use approved memory IDs, not raw memory registry notes")
     sources = [("studio", POLICY, True), *[("studio", p, True) for p in paths],
                *[("vault", p, True) for p in required_notes],
+               *[("memory", p, True) for p in memory],
                *[("vault", p, False) for p in optional_notes]]
     manifest, blocks, seen_paths, included_hashes = [], [], set(), set()
     task = json.dumps({k: plan.get(k) for k in ("task", "acceptance", "owner", "reviewer", "status", "cost_policy")},
@@ -81,7 +91,7 @@ def make_pack(plan, vault, required_notes, optional_notes, budget=12000, root=RO
         if key in seen_paths:
             continue
         seen_paths.add(key)
-        content = safe_file(root if scope == "studio" else vault, rel).read_text(encoding="utf-8")
+        content = memory[rel] if scope == "memory" else safe_file(root if scope == "studio" else vault, rel).read_text(encoding="utf-8")
         sha = hashlib.sha256(content.encode("utf-8")).hexdigest()
         block = f"\n--- SOURCE {key} ---\n{content}\n"
         entry = {"key": key, "sha256": sha, "chars": len(content), "required": required}
@@ -105,9 +115,14 @@ def delta(previous, current):
     """Compare selected source sets; never assume old text is cached."""
     old = {e["key"]: e["sha256"] for e in previous["manifest"]}
     new = {e["key"]: e["sha256"] for e in current["manifest"]}
-    return {"added": sorted(new.keys() - old.keys()), "removed": sorted(old.keys() - new.keys()),
-            "changed": sorted(k for k in old.keys() & new.keys() if old[k] != new[k]),
-            "unchanged": sorted(k for k in old.keys() & new.keys() if old[k] == new[k])}
+    def compare(a, b):
+        return {"added": sorted(b.keys() - a.keys()), "removed": sorted(a.keys() - b.keys()),
+                "changed": sorted(k for k in a.keys() & b.keys() if a[k] != b[k]),
+                "unchanged": sorted(k for k in a.keys() & b.keys() if a[k] == b[k])}
+    old_included = {e["key"]: e["sha256"] for e in previous["manifest"] if e["status"] == "included"}
+    new_included = {e["key"]: e["sha256"] for e in current["manifest"] if e["status"] == "included"}
+    return {**compare(old, new), "included": compare(old_included, new_included),
+            "cache_verified": False}
 
 
 def main():

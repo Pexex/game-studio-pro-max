@@ -42,3 +42,7 @@ python -m unittest discover -s tests -v
 ```
 
 Synthetic fixture: 28 skill files, 40 notes, one role and policy. Manually selected two skills and three notes. Measured: 114795 baseline context characters, 8835 selected characters (92.30% reduction), five of five expected markers retained. This is an intentionally controlled comparison with a full-corpus baseline. It does not measure actual model tokens, automatic retrieval relevance, quality, latency or billing. Future benchmarks must compare actual agent outcomes and provider-reported token usage or a compatible local tokenizer on real tasks.
+
+## Smart Context Router
+
+See [Smart Context Router](SMART_CONTEXT_ROUTER.md) for local task-aware optional note ranking, explicit mandatory plan notes, role-scoped skill suggestions and dispatcher opt-in. Delta additionally reports included-source changes and explicitly does not verify native caching.

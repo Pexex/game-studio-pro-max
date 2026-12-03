@@ -12,7 +12,7 @@ def markdown_files(root):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError(f'Not a directory: {root}')
-    return sorted(p for p in root.rglob('*.md') if not any(part in IGNORE for part in p.relative_to(root).parts) and p.is_file())
+    return sorted(p for p in root.rglob('*.md') if not any(part in IGNORE or part.casefold() == 'shared memory' for part in p.relative_to(root).parts) and p.is_file())
 
 def snippets(path, max_chars=2400):
     text = path.read_text(encoding='utf-8')

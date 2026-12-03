@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "3d39db2b887dec39cdd4535fef35f3d002454b84",
+    "run": "https://github.com/Pexex/game-studio-pro-max/actions/runs/46865092712",
+    "engine": "4.3.stable.official.77dcf97d8",
+    "platform": "Ubuntu 24.04 x86_64",
+    "scope": "headless suite; associated OpenGL scene smoke when present; not playtested"
+  },
+  "hash_format": "git-blob-sha1",
+  "files": {
+    "examples/godot/mechanics-lab/components/ballistics_3d.gd": "8b2353806eeeb275bf5cb8e564c1730848180d86",
+    "examples/godot/mechanics-lab/components/card_costs.gd": "7359bacc4f3b9afa2c85a357039f771c09086f0c",
+    "examples/godot/mechanics-lab/components/card_effects.gd": "3a2eb6a4d1a03c4d15a03abffd4662338c0e64e6",
+    "examples/godot/mechanics-lab/components/card_zones.gd": "59745ef88b69a98321c4350a0d71290af19e52ca",
+    "examples/godot/mechanics-lab/components/charge.gd": "c5985d916d1d7236c1bf2cff2a004e6e5d6a1b88",
+    "examples/godot/mechanics-lab/components/cooldown.gd": "4ce10cc22842a83e91f21a7311fc962668c2cb15",
+    "examples/godot/mechanics-lab/components/court_impact.gd": "3c8f16b439014a023aeabd550b2d13372f117c74",
+    "examples/godot/mechanics-lab/components/crop_plot.gd": "9b2f9719658fe6ed32111fd65516b1b17a93375f",
+    "examples/godot/mechanics-lab/components/deck_rules.gd": "68d6071d45e544cd831223c76203bd8ef3f8e3e9",
+    "examples/godot/mechanics-lab/components/dialogue.gd": "141a0b17115e27c2f2ef47b552aa3cca4eca8951",
+    "examples/godot/mechanics-lab/components/farm_calendar.gd": "2bba2eb64832f815ce059c64c8263bbc7dcb3c83",
+    "examples/godot/mechanics-lab/components/farm_weather.gd": "46293f46c1aadbe60f8d25488c41d9ad3424a4fd",
+    "examples/godot/mechanics-lab/components/grid_visibility.gd": "2c4d6d5a9722fbc21af91eb55af98bff50043964",
+    "examples/godot/mechanics-lab/components/health.gd": "24f02aaf199cec2a52c0bb5a2e73afbfc04b4438",
+    "examples/godot/mechanics-lab/components/inventory.gd": "388666ce088f8cd177644793e5518d0c1db67bca",
+    "examples/godot/mechanics-lab/components/jump_window.gd": "84f623d6b880c9a834ca82c2877dab50d2e8cfa5",
+    "examples/godot/mechanics-lab/components/loadout.gd": "b8212190a61eea6490b69f0599121f6ee9f1f623",
+    "examples/godot/mechanics-lab/components/platform_controller.gd": "9fbe29e3b99731752d207d483afa69aefbb3422e",
+    "examples/godot/mechanics-lab/components/progression.gd": "f6f16e5dc9bb603507f3574c3acf1fa018519ec9",
+    "examples/godot/mechanics-lab/components/quest_state.gd": "9dcecf639793bc3f2fef35e5a80f771b4400178d",
+    "examples/godot/mechanics-lab/components/recipe.gd": "861e2fa57c2b2061925c17452fbf599eba34c142",
+    "examples/godot/mechanics-lab/components/round_score.gd": "d0f27875038b163e29ed8b5fe2d9438606787aa4",
+    "examples/godot/mechanics-lab/components/save_store.gd": "2caad46ada9d5988511720aeb3ef70db378b2e53",
+    "examples/godot/mechanics-lab/components/stamina.gd": "ddeb5b7c6a2a3cb315b39a6b442c118d621b4e6e",
+    "examples/godot/mechanics-lab/components/status_effects.gd": "cc3d88fac0a6a7edfa9aaf9a96713eb4640fd46d",
+    "examples/godot/mechanics-lab/components/story_state.gd": "43d9353e9f5e45d82fb025c116f7687b4b4524ff",
+    "examples/godot/mechanics-lab/components/tactical_grid.gd": "53ec1996231ce44486e09ad3bd848585f0a5c5c2",
+    "examples/godot/mechanics-lab/components/turn_cycle.gd": "6fd63c62945b9e840abc7d6ab05ca6145eb432df",
+    "examples/godot/mechanics-lab/demo/card_battle.gd": "40e2bc148f2f15fdd96b1c22450a6d7721b8375c",
+    "examples/godot/mechanics-lab/demo/card_lab.gd": "e9ba1cdd1f79592e36be17d449c1d0e98ffd42ca",
+    "examples/godot/mechanics-lab/demo/card_lab.tscn": "991ee2d69c0af9c163ca650076e48f9961dcf1dc",
+    "examples/godot/mechanics-lab/demo/farm_lab.gd": "eb7f514618dde9c74a7220037b243ace31f745ed",
+    "examples/godot/mechanics-lab/demo/farm_lab.tscn": "1fc929ebc7c05683ee78c4d8509bedaed4182955",
+    "examples/godot/mechanics-lab/demo/farm_model.gd": "30a7744a92cd1fd7498e6536219140c7b38586dd",
+    "examples/godot/mechanics-lab/demo/inventory_lab.gd": "a310218110d697f4465f53628930c5fbba57990b",
+    "examples/godot/mechanics-lab/demo/inventory_lab.tscn": "44dbbfdba0b460fa47178e020816c2bd8d80c626",
+    "examples/godot/mechanics-lab/demo/narrative_lab.gd": "5898433e1efb7c392ab38062385017528c43d0ad",
+    "examples/godot/mechanics-lab/demo/narrative_lab.tscn": "9d3a5e498eab918d2b7b81e23d9020b0fab65a02",
+    "examples/godot/mechanics-lab/demo/persistence_lab.gd": "1ed073d6639e6ebdeebad389ae13c47dba0e2d9f",
+    "examples/godot/mechanics-lab/demo/persistence_lab.tscn": "b3af97ce2790280f0f4f6f1d50890de4b58cf508",
+    "examples/godot/mechanics-lab/demo/persistence_model.gd": "cc6307252b320c40fc2183f96ea84976fd450dbd",
+    "examples/godot/mechanics-lab/demo/platformer.tscn": "1777f3c750cabc1c510f5bc3ba9a392724dbb399",
+    "examples/godot/mechanics-lab/demo/rpg_lab.gd": "00e02f0ff569945dc284c73094a3f19a0d9d4721",
+    "examples/godot/mechanics-lab/demo/rpg_lab.tscn": "cbfed416846a7091fae75a22f7129f11965b94f9",
+    "examples/godot/mechanics-lab/demo/sports_lab.gd": "5cfd188d0ee0537f3c51711d0bd659113165f597",
+    "examples/godot/mechanics-lab/demo/sports_lab.tscn": "990e309ecd76f1db0ec8796617f8164862df9be1",
+    "examples/godot/mechanics-lab/demo/sports_model.gd": "27c4aac1a2e78b69d6a177c06d959090ba1d4e02",
+    "examples/godot/mechanics-lab/demo/story_example.gd": "e02799047a48f7ec7d443022c39aea57b80e2df9",
+    "examples/godot/mechanics-lab/demo/strategy_lab.gd": "66e2abeeb013dab1b4b9c18b4a44d29515f5d886",
+    "examples/godot/mechanics-lab/demo/strategy_lab.tscn": "b674f7b7290777f3f9cb49a5ab68dc095f6481ee",
+    "examples/godot/mechanics-lab/demo/strategy_model.gd": "ca16ec486df926f06d0ce808c9d89729293bde59",
+    "examples/godot/mechanics-lab/demo/training.gd": "d3c160781f443b1dc3d9ba18dd121b1504ed0202",
+    "examples/godot/mechanics-lab/demo/training.tscn": "a12775a8c58d3cc315a04a020a2ef387f08d50da",
+    "examples/godot/mechanics-lab/demo/training_model.gd": "ea54f90b0490659d97fbeb9eeefc3b2bd4a84238",
+    "examples/godot/mechanics-lab/project.godot": "c4533e7f70b5343fe339f5a08fd3c4c479737d75",
+    "examples/godot/mechanics-lab/tests/test_cards.gd": "94df448fd9c5b1917cd6b1bc4d915ddeaf0f12f5",
+    "examples/godot/mechanics-lab/tests/test_farming.gd": "18bce21ac65e853571fc3204918ae5e78ebb8b19",
+    "examples/godot/mechanics-lab/tests/test_mechanics.gd": "e350c31609d755e935b71fb6bba6ee5837d11189",
+    "examples/godot/mechanics-lab/tests/test_narrative.gd": "c2c3db1bfab6a3fe79742d3de2940b1af9c5d417",
+    "examples/godot/mechanics-lab/tests/test_persistence.gd": "f9ee8200069313b83f9146a7e0852d5f60e8da23",
+    "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd": "a06b9093fd815a6c2dcfb279915b7bfbc83387c9",
+    "examples/godot/mechanics-lab/tests/test_rpg.gd": "9a253e918b8807acb6f18a9e6376c2d9ea503282",
+    "examples/godot/mechanics-lab/tests/test_sports.gd": "eb563da526d906f66859fbf31d45e8b9fa5524d3",
+    "examples/godot/mechanics-lab/tests/test_strategy.gd": "59bf9c3b63ba0339bacfbfdfe1e982b3514da7ae"
+  },
+  "entries": [
+    {
+      "mechanic": "health-damage",
+      "path": "examples/godot/mechanics-lab/components/health.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd"
+    },
+    {
+      "mechanic": "stamina",
+      "path": "examples/godot/mechanics-lab/components/stamina.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd"
+    },
+    {
+      "mechanic": "cooldown",
+      "path": "examples/godot/mechanics-lab/components/cooldown.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd"
+    },
+    {
+      "mechanic": "aim-and-charge",
+      "path": "examples/godot/mechanics-lab/components/charge.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd"
+    },
+    {
+      "mechanic": "objective-score",
+      "path": "examples/godot/mechanics-lab/components/round_score.gd",
+      "demo": "examples/godot/mechanics-lab/demo/training.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_mechanics.gd"
+    },
+    {
+      "mechanic": "movement",
+      "path": "examples/godot/mechanics-lab/components/platform_controller.gd",
+      "demo": "examples/godot/mechanics-lab/demo/platformer.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd"
+    },
+    {
+      "mechanic": "jump-platforming",
+      "path": "examples/godot/mechanics-lab/components/jump_window.gd",
+      "demo": "examples/godot/mechanics-lab/demo/platformer.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd"
+    },
+    {
+      "mechanic": "inventory",
+      "path": "examples/godot/mechanics-lab/components/inventory.gd",
+      "demo": "examples/godot/mechanics-lab/demo/inventory_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd"
+    },
+    {
+      "mechanic": "crafting",
+      "path": "examples/godot/mechanics-lab/components/recipe.gd",
+      "demo": "examples/godot/mechanics-lab/demo/inventory_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_platformer_inventory.gd"
+    },
+    {
+      "mechanic": "relationship",
+      "path": "examples/godot/mechanics-lab/components/story_state.gd",
+      "demo": "examples/godot/mechanics-lab/demo/narrative_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_narrative.gd"
+    },
+    {
+      "mechanic": "quest-state",
+      "path": "examples/godot/mechanics-lab/components/quest_state.gd",
+      "demo": null,
+      "test": "examples/godot/mechanics-lab/tests/test_narrative.gd"
+    },
+    {
+      "mechanic": "dialogue-choice",
+      "path": "examples/godot/mechanics-lab/components/dialogue.gd",
+      "demo": "examples/godot/mechanics-lab/demo/narrative_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_narrative.gd"
+    },
+    {
+      "mechanic": "equipment-loadout",
+      "path": "examples/godot/mechanics-lab/components/loadout.gd",
+      "demo": "examples/godot/mechanics-lab/demo/rpg_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_rpg.gd"
+    },
+    {
+      "mechanic": "status-effects",
+      "path": "examples/godot/mechanics-lab/components/status_effects.gd",
+      "demo": "examples/godot/mechanics-lab/demo/rpg_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_rpg.gd"
+    },
+    {
+      "mechanic": "progression",
+      "path": "examples/godot/mechanics-lab/components/progression.gd",
+      "demo": "examples/godot/mechanics-lab/demo/rpg_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_rpg.gd"
+    },
+    {
+      "mechanic": "deck-construction",
+      "path": "examples/godot/mechanics-lab/components/deck_rules.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd"
+    },
+    {
+      "mechanic": "deck-zones",
+      "path": "examples/godot/mechanics-lab/components/card_zones.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd"
+    },
+    {
+      "mechanic": "card-costs",
+      "path": "examples/godot/mechanics-lab/components/card_costs.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd"
+    },
+    {
+      "mechanic": "effect-resolution",
+      "path": "examples/godot/mechanics-lab/components/card_effects.gd",
+      "demo": "examples/godot/mechanics-lab/demo/card_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_cards.gd"
+    },
+    {
+      "mechanic": "day-night",
+      "path": "examples/godot/mechanics-lab/components/farm_calendar.gd",
+      "demo": "examples/godot/mechanics-lab/demo/farm_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_farming.gd"
+    },
+    {
+      "mechanic": "weather",
+      "path": "examples/godot/mechanics-lab/components/farm_weather.gd",
+      "demo": "examples/godot/mechanics-lab/demo/farm_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_farming.gd"
+    },
+    {
+      "mechanic": "crop-growth",
+      "path": "examples/godot/mechanics-lab/components/crop_plot.gd",
+      "demo": "examples/godot/mechanics-lab/demo/farm_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_farming.gd"
+    },
+    {
+      "mechanic": "projectile-ballistics",
+      "path": "examples/godot/mechanics-lab/components/ballistics_3d.gd",
+      "demo": "examples/godot/mechanics-lab/demo/sports_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_sports.gd"
+    },
+    {
+      "mechanic": "collision-response",
+      "path": "examples/godot/mechanics-lab/components/court_impact.gd",
+      "demo": "examples/godot/mechanics-lab/demo/sports_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_sports.gd"
+    },
+    {
+      "mechanic": "grid-movement",
+      "path": "examples/godot/mechanics-lab/components/tactical_grid.gd",
+      "demo": "examples/godot/mechanics-lab/demo/strategy_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_strategy.gd"
+    },
+    {
+      "mechanic": "cover-line-of-sight",
+      "path": "examples/godot/mechanics-lab/components/grid_visibility.gd",
+      "demo": "examples/godot/mechanics-lab/demo/strategy_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_strategy.gd"
+    },
+    {
+      "mechanic": "turn-order",
+      "path": "examples/godot/mechanics-lab/components/turn_cycle.gd",
+      "demo": "examples/godot/mechanics-lab/demo/strategy_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_strategy.gd"
+    },
+    {
+      "mechanic": "action-points",
+      "path": "examples/godot/mechanics-lab/components/card_costs.gd",
+      "demo": "examples/godot/mechanics-lab/demo/strategy_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_strategy.gd"
+    },
+    {
+      "mechanic": "save-checkpoint",
+      "path": "examples/godot/mechanics-lab/components/save_store.gd",
+      "demo": "examples/godot/mechanics-lab/demo/persistence_lab.tscn",
+      "test": "examples/godot/mechanics-lab/tests/test_persistence.gd"
+    }
+  ]
+}
