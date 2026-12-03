@@ -46,3 +46,7 @@ Declare exact read/write scopes and parallel_safe before task approval. Use stud
 ## Evidence-driven optimization
 
 Declare evaluation_group before approval for comparable work. Retain private packets/results, settle every attempt, independently review and close tasks, then record producer quality evidence. Review cohort reports and propose controlled pilots; never silently lower model capability, required context or review. See [Adaptive Optimization](ADAPTIVE_OPTIMIZATION.md).
+
+## Supervised runtime
+
+Use [Studio Director Runtime](STUDIO_DIRECTOR_RUNTIME.md) to inspect the queue, build and confirm a wave, reserve atomically, inspect structured results and settle reported usage. Existing task transitions remain explicit. Keep private wave/result files for optimization and recovery; never launch native agents without operator confirmation.

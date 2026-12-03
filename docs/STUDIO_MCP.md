@@ -125,3 +125,7 @@ Sixteen read-only tools. studio_parallel previews a bounded wave of started task
 ## Adaptive Optimization (MCP 0.10.0)
 
 Seventeen read-only tools. studio_optimization compares reviewed task-level observations by declared evaluation group. No policy change or model invocation. See [Adaptive Optimization](ADAPTIVE_OPTIMIZATION.md).
+
+## Director Runtime (MCP 0.11.0)
+
+Nineteen read-only tools. studio_runtime_status reports suggested next actions, scheduler and accounting. studio_runtime_wave takes a bounded request_json string and uses the operator-bound catalog/policy to preview an explicit wave; returns summary only. No writes, reservation or settlement via MCP. See [Studio Director Runtime](STUDIO_DIRECTOR_RUNTIME.md).

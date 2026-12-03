@@ -213,3 +213,7 @@ Follow-up binds parallel scope into actual dispatcher packets and adds one integ
 Confirmed Token Governor CI 46925283683: 181 Python tests and Godot steps passed. Shared Memory CI 46932485538: 193 Python tests and Godot steps passed. Parallel head 7824010 not yet confirmed. New optimization tests are offline fixtures only; native Codex pilot remains deferred.
 
 Twelve optimization tests added, including historical packet binding, full task cost, missing/unknown usage, quality, minimum samples, stale ledger and untracked started task coverage. CI pending.
+
+## Studio Director Runtime validation
+
+CI 46946761120 on 0adaea4 passed 219 Python tests, 9 Godot suites / 276 checks / 10 scenes. This validates parallel orchestration and adaptive optimization. Runtime adds 14 offline regression methods; new head CI pending. No live Codex session or model calls.

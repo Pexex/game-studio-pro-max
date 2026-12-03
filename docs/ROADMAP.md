@@ -135,3 +135,6 @@
 
 - [x] Adaptive Optimization Engine: producer-reviewed task-level observations, cohort comparison, retry-inclusive accounting and controlled-pilot suggestions
 - [ ] Controlled experiments for skills/context/parallel throughput, policy calibration and live native validation
+
+- [x] Studio Director Runtime: supervised wave planning, exact-bundle confirmation, atomic reservation, result inspection and explicit settlement
+- [ ] Native launch adapters, live host confirmation, controlled pilot and recovery validation (deferred)
