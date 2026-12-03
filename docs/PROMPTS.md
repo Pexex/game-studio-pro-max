@@ -72,4 +72,10 @@ Use ferramentas determinísticas locais para preparar uma exportação privada d
 Use o export privado completo de uma única thread e dispatch conforme docs/NATIVE_TELEMETRY.md e docs/TOKEN_GOVERNOR.md. Confirme atribuição exclusiva, baseline, encerramento e ausência de reservas pendentes. Execute budget reconcile em prévia; apresente saldo anterior e posterior, evidências e digest. Não altere política, não apague histórico, não execute agentes. Aguarde aprovação específica do produtor antes de aplicar com o digest exato e referência privada de aprovação. Verifique relatório e integridade; informe estouros integralmente e não trate a correção como cobrança ou limite nativo.
 ```
 
+## 12. Governar alterações de orçamento
+
+```text
+Inspecione budget policy e o relatório do Governor. Se a política for legada, proponha primeiro adoção dos valores atuais, sem ratificar mudanças anteriores. Depois prepare um arquivo privado de proposta schema 1, com justificativa, valores anteriores e posteriores, impacto no saldo e reservas de revisão. Execute a prévia; aguarde aprovação específica do produtor e use digest exato e referência única. Não altere manualmente policy.json, não reinicie ledger, não inicie agentes e não aplique sem aprovação. Informe limitações de autenticação e preserve backups privados.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

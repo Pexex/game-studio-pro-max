@@ -153,3 +153,6 @@
 
 - [x] Historical budget reconciliation candidate: digest-bound preview, locked atomic amendment, duplicate-thread rejection and versioned history.
 - [ ] Private real-export verification and policy-change governance.
+
+- [x] Optional budget policy governance candidate: explicit adoption, exact preview, separate approval, atomic active policy and history.
+- [ ] Validate migration and actual private approvals in native pilot; evaluate mandatory enforcement and native model policy governance.
