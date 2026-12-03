@@ -265,6 +265,8 @@ def reservation_row(vault, project, packet, policy, rows):
             or contract["project"] != project or packet["authorization"] != "none"
             or contract["context_sha256"] != digest(packet["context"])):
         raise ValueError("Inconsistent dispatch packet")
+    from tools.studio_context_governor import require_context
+    require_context(packet)
     path = task_path(vault, project, contract["task_id"])
     task = read(path)
     phase, role = contract["phase"], contract["role"]

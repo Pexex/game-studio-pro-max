@@ -13,7 +13,7 @@ from tools.studio_parallel import preview as parallel_preview, active_slots, MAX
 from tools.studio_tasks import task_path, read, scheduling
 
 TASK_KEYS = {"task_id", "complexity", "risk", "required_notes"}
-OPTIONAL_KEYS = {"optional_notes", "operation", "cross_domain", "uncertain", "auto_context"}
+OPTIONAL_KEYS = {"optional_notes", "operation", "cross_domain", "uncertain", "auto_context", "context_limits"}
 
 
 def validate_request(request):
@@ -32,6 +32,9 @@ def validate_request(request):
                 or any(type(spec.get(k, False)) is not bool for k in
                        ("cross_domain", "uncertain", "auto_context"))):
             raise ValueError("Invalid or duplicate runtime task specification")
+        if "context_limits" in spec:
+            from tools.studio_context_governor import validate_limits
+            validate_limits(spec["context_limits"])
         for key, minimum in (("required_notes", 1), ("optional_notes", 0)):
             notes = spec.get(key, [])
             if (not isinstance(notes, list) or not minimum <= len(notes) <= 10
@@ -146,6 +149,7 @@ def wave_summary(bundle):
             "packets": [{"dispatch_id": p["dispatch_id"],
                          **{k: p["contract"][k] for k in ("task_id", "phase", "role", "host",
                                                          "profile", "model", "effort", "context_chars")},
+                         **({"context_governor": p["context_governor"]} if "context_governor" in p else {}),
                          "write_path_count": len(p["contract"]["write_paths"]),
                          "write_path_preview": p["contract"]["write_paths"][:3],
                          "parallel_scope_declared": p["contract"]["parallel_scope"] is not None}

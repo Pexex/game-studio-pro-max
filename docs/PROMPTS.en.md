@@ -84,4 +84,10 @@ Inspect budget policy and the Governor report. If legacy, first propose adoption
 Before requesting native inference, classify the work. Read docs/DETERMINISTIC_EXECUTOR.md and use python -m tools.studio t0 for supported operations with approved private inputs and explicit scope. Keep hashes, read-only status, budget, telemetry and structural validation in the controller. Give specialists only the compact brief and necessary evidence. Structural validation is not acceptance. Do not run arbitrary generated commands, change state or policy, or launch agents without approval. Report blockers.
 ```
 
+## 14. Govern specialist context
+
+```text
+Read docs/CONTEXT_GOVERNOR.md. Propose per-task context_limits considering profile and necessary evidence. Show compact preview with characters, bytes, required/optional sources and complete brief digest. Do not reserve if limits are exceeded; never remove required evidence or increase limits automatically. After approval use only the compact brief, verify size and digest, and inspect the untruncated result. Separate framework size, unknown native overhead and measured tokens. Do not launch agents without authorization.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

@@ -10,6 +10,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Opt-in Context Governor limits for selected context, complete worker brief, source count and result bytes, with exact brief digest and preserved required evidence.
+
 - Seven bounded read-only T0 controller operations for task/wave/budget/brief/result/telemetry summaries and explicit file integrity checks.
 
 - Optional governed budget policy adoption and digest-approved policy changes with atomic active values/history, explicit review-reserve disclosure and legacy compatibility.

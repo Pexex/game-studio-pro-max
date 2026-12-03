@@ -251,3 +251,20 @@ class BridgeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             specialist_brief(self.vault, self.project, self.bundle, self.dispatch,
                              catalog=dict(self.catalog, observed_at=0), policy=self.policy)
+
+    def test_governed_brief_matches_preflight_utf8_and_digest(self):
+        import hashlib
+        self.note.write_text("Evidência — informação", encoding="utf-8")
+        request = copy.deepcopy(self.bundle["wave"]["request"])
+        request["tasks"][0]["context_limits"] = dict(max_pack_chars=10000,
+            max_brief_bytes=50000, max_sources=20, max_result_bytes=5000)
+        self.bundle = plan_wave(self.vault, self.project, request, catalog=self.catalog, policy=self.policy)
+        packet = self.bundle["wave"]["packets"][0]
+        self.dispatch = packet["dispatch_id"]
+        metrics = packet["context_governor"]["metrics"]
+        self.reserve()
+        brief = self.brief()
+        self.assertEqual(metrics["brief_chars"], len(brief))
+        self.assertEqual(metrics["brief_utf8_bytes"], len(brief.encode("utf-8")))
+        self.assertEqual(metrics["brief_sha256"], hashlib.sha256(brief.encode("utf-8")).hexdigest())
+        self.assertIn("Evidência — informação", brief)
