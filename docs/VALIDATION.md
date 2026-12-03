@@ -221,3 +221,5 @@ CI 46946761120 on 0adaea4 passed 219 Python tests, 9 Godot suites / 276 checks /
 Follow-up adds two regressions for locked snapshot confirmation and stale-reservation recovery visibility (16 new runtime tests total). CI pending for follow-up head.
 
 CI 47087765216 on 85f81d6 passed 235 Python tests and all Godot steps (9 suites, 276 checks, 10 scenes). Native Host Bridge adds 12 offline tests using fictional native settings; new head CI pending. No actual native session or API calls.
+
+Two follow-up bridge tests cover malformed original results and rehashed mismatched handoffs (14 new bridge tests total). CI pending.

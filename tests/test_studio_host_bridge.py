@@ -188,3 +188,19 @@ class BridgeTests(unittest.TestCase):
         transition(self.vault, self.project, self.task, "submit", "gameplay-programmer", "fixture")
         with self.assertRaises(ValueError):
             self.collect(h, s)
+
+    def test_malformed_original_result_not_hidden_by_normalization(self):
+        h, s = self.records()
+        result = self.result(h)
+        result["usage"] = {}
+        with self.assertRaises(ValueError):
+            self.collect(h, s, result)
+
+    def test_rehashed_handoff_and_session_must_match_packet(self):
+        h, s = self.records()
+        h["body"]["context"] = "Different context"
+        h["sha256"] = digest(h["body"])
+        s["body"]["handoff_sha256"] = h["sha256"]
+        s["sha256"] = digest(s["body"])
+        with self.assertRaises(ValueError):
+            self.collect(h, s)

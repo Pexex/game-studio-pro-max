@@ -10,7 +10,7 @@ import re
 
 from tools.studio_budget import state, identifier
 from tools.studio_checkpoint import digest
-from tools.studio_dispatch import native_preview, USAGE_KEYS
+from tools.studio_dispatch import native_preview, inspect_payload, USAGE_KEYS
 from tools.studio_intelligence import ROOT
 from tools.studio_memory import required_sources
 from tools.studio_native_catalog import read_json, catalog_keys, validate_pair, MAX_BYTES
@@ -175,6 +175,15 @@ def collect(vault, project, bundle, handoff_record, session_record, specialist_r
             or h["reservation_sha256"] != digest(row) or s["reservation_sha256"] != digest(row)):
         raise ValueError("Session is not bound to this outstanding dispatch")
     c = packet["contract"]
+    if (h["schema_version"] != 1 or s["schema_version"] != 1
+            or h["host"] != c["host"] or h["role"] != c["role"]
+            or h["requested_pair"] != {"model": c["model"], "effort": c["effort"]}
+            or h["native_preview"] != native_preview(c["host"], c["role"], c["model"], c["effort"])
+            or h["instructions"] != packet["instructions"]
+            or h["context"] != packet["context"]["context"]
+            or h["write_paths"] != c["write_paths"] or h["parallel_scope"] != c["parallel_scope"]
+            or h["reservation_tokens"] != row["reserved_tokens"]):
+        raise ValueError("Handoff does not match reserved packet")
     start = validate_observation(s["observation"])
     end = validate_observation(observation, end=True)
     if (start["host"] != c["host"] or end["host"] != c["host"]
@@ -183,6 +192,8 @@ def collect(vault, project, bundle, handoff_record, session_record, specialist_r
         raise ValueError("Session or host mismatch")
     if not isinstance(specialist_result, dict) or specialist_result.get("dispatch_id") != h["dispatch_id"]:
         raise ValueError("Specialist result dispatch mismatch")
+    # Validate the original structure before replacing untrusted telemetry fields.
+    inspect_payload(packet, specialist_result)
     # Agent self-reports are not telemetry. Preserve the original digest and
     # replace model/effort/usage with the separately supplied operator observation.
     normalized = dict(specialist_result, actual_model=end["model"], actual_effort=end["effort"], usage=end["usage"])
