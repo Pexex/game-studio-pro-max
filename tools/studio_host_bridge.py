@@ -10,6 +10,7 @@ import re
 
 from tools.studio_budget import state, identifier
 from tools.studio_checkpoint import digest
+from tools.studio_context_governor import render_brief, result_template, require_context
 from tools.studio_dispatch import native_preview, inspect_payload, USAGE_KEYS
 from tools.studio_intelligence import ROOT
 from tools.studio_memory import required_sources
@@ -97,10 +98,8 @@ def handoff(vault, project, bundle, dispatch_id, *, catalog, policy, root=ROOT):
         raise ValueError("Reserved policy or native catalog changed/expired; reconcile before launch")
     recheck_sources(vault, project, packet, task, root)
     preview = native_preview(c["host"], c["role"], c["model"], c["effort"])
-    template = {"dispatch_id": dispatch_id, "status": "partial", "summary": "",
-                "files": [], "evidence": [], "decisions": [], "blockers": [], "next_step": "",
-                "actual_model": None, "actual_effort": None,
-                "usage": {k: None for k in sorted(USAGE_KEYS)}}
+    require_context(packet)
+    template = result_template(dispatch_id)
     body = {"schema_version": 1, "project": project, "wave_sha256": bundle["wave_sha256"],
             "reservation_sha256": digest(row), "dispatch_id": dispatch_id,
             "host": c["host"], "role": c["role"], "agent": preview["agent"],
@@ -128,23 +127,7 @@ def specialist_brief(vault, project, bundle, dispatch_id, *, catalog, policy, ro
     """
     record = handoff(vault, project, bundle, dispatch_id, catalog=catalog, policy=policy, root=root)
     h = record["body"]
-    scope = {"write_paths": h["write_paths"], "parallel_scope": h["parallel_scope"]}
-    compact = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
-    return "\n".join([
-        "Specialist assignment: " + h["role"],
-        "Complete only this assignment; return one result JSON to the controller.",
-        "The controller handles status, reservations, telemetry and session administration. "
-        "Do not discover administrative tools, change task status, or re-read the full dispatch/wave/handoff envelope. "
-        "Use only necessary approved evidence; report blockers rather than expand scope.",
-        h["instructions"],
-        "Approved-scope proposal (host permissions still required): " + compact(scope),
-        "BEGIN SELECTED CONTEXT",
-        h["context"],
-        "END SELECTED CONTEXT",
-        "Result JSON template (fill substantive fields; leave unobserved settings/usage null):",
-        compact(h["result_template"]),
-        ""
-    ])
+    return render_brief(h)
 
 
 

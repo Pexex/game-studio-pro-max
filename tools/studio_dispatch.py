@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from tools.studio_checkpoint import digest
+from tools.studio_context_governor import validate_limits, context_report, result_bytes
 from tools.studio_intelligence import recommend, ROOT, HOSTS
 from tools.studio_native_catalog import read_json, resolve
 from tools.studio_pack import make_pack, safe_file, SKILL
@@ -74,7 +75,8 @@ def native_preview(host, role, model, effort):
 def prepare(vault, project, task_id, host, complexity, risk, required_notes,
             optional_notes=(), *, phase="owner", operation="implement",
             failures=0, cross_domain=False, uncertain=False,
-            catalog=None, policy=None, root=ROOT, auto_context=False):
+            catalog=None, policy=None, root=ROOT, auto_context=False, context_limits=None):
+    limits = validate_limits(context_limits) if context_limits is not None else None
     path = task_path(vault, project, task_id)
     task = read(path)
     plan = task["plan"]
@@ -135,8 +137,8 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
     brief = dict(plan, owner=role, reviewer=None, context_paths=selected)
     if phase == "review":
         brief["task"] = "Independently review the submitted work for: " + plan["task"]
-    pack = make_pack(brief, project_root, required_notes, optional_notes,
-                     route["context_budget_chars"], root)
+    pack_budget = min(route["context_budget_chars"], limits["max_pack_chars"]) if limits else route["context_budget_chars"]
+    pack = make_pack(brief, project_root, required_notes, optional_notes, pack_budget, root)
     if ranked is not None:
         actual = {m["key"]: m["sha256"] for m in pack["manifest"]}
         if any(actual.get("vault:" + r["path"]) != r["sha256"] for r in ranked["candidates"]):
@@ -155,13 +157,15 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
         "policy_sha256": digest(policy),
         "context_sha256": digest(pack),
         "context_chars": pack["context_chars"],
-        "context_budget_chars": route["context_budget_chars"],
+        "context_budget_chars": pack_budget,
         "output_target_chars": route["output_target_chars"],
         "write_paths": allowed, "parallel_scope": contract_scope(plan, phase),
         "mode": "scoped-edit-proposal" if allowed else "read-only-advisory",
         "result_fields": sorted(RESULT_KEYS),
         "usage_fields": sorted(USAGE_KEYS),
     }
+    if limits is not None:
+        contract["context_limits"] = limits
     if budget["enabled"]:
         contract["budget"] = budget_binding(budget)
     dispatch_id = "DSP-" + digest(contract)
@@ -178,7 +182,7 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
         "Use null for unobservable usage or settings; never estimate tokens from character counts. "
         "Return concise facts and evidence references rather than private chain of thought."
     )
-    return {"status": "awaiting-native-confirmation", "dispatch_id": dispatch_id,
+    packet = {"status": "awaiting-native-confirmation", "dispatch_id": dispatch_id,
             "contract": contract, "route": route, "context": pack, "budget": budget,
             "native_preview": native_preview(host, role, contract["model"], contract["effort"]),
             "context_routing": {"automatic_optional": auto_context,
@@ -191,6 +195,13 @@ def prepare(vault, project, task_id, host, complexity, risk, required_notes,
                          "active native account and included usage confirmation",
                          "supported exact model and effort", "host permissions and isolated write scope"],
             "limitations": "Preview only. Context budget covers the pack, not host/system/tool overhead. Path scope and result checks are advisory, not a sandbox or authentication."}
+    if limits is not None:
+        report = context_report(packet)
+        if report["violations"]:
+            return {"status": "blocked", "reason": "context-governor", "task_id": task_id,
+                    "context_governor": report, "authorization": "none"}
+        packet["context_governor"] = report
+    return packet
 
 
 def inspect_result(vault, project, task_id, packet, result):
@@ -241,6 +252,8 @@ def inspect_payload(packet, result):
     chars = len(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     if chars > contract["output_target_chars"]:
         issues.append("output-target-exceeded")
+    if "context_limits" in contract and result_bytes(result) > validate_limits(contract["context_limits"])["max_result_bytes"]:
+        issues.append("result-byte-limit-exceeded")
     return {"dispatch_id": packet["dispatch_id"],
             "status": "needs-reconciliation" if issues or result["status"] != "completed" else "candidate-for-human-review",
             "issues": issues, "result_chars": chars, "usage": usage,
@@ -266,6 +279,7 @@ def main():
     cmd.add_argument("--required-note", action="append", default=[])
     cmd.add_argument("--auto-context", action="store_true")
     cmd.add_argument("--note", action="append", default=[])
+    cmd.add_argument("--context-limits", type=Path, help="Optional private JSON limits")
     cmd.add_argument("--catalog", type=Path, required=True)
     cmd.add_argument("--policy", type=Path, required=True)
     check = sub.add_parser("inspect")
@@ -277,7 +291,8 @@ def main():
             data = prepare(a.vault, a.project, a.task, a.host, a.complexity, a.risk,
                            a.required_note, a.note, phase=a.phase, operation=a.operation,
                            failures=a.failures, cross_domain=a.cross_domain, uncertain=a.uncertain,
-                           catalog=read_json(a.catalog), policy=read_json(a.policy), auto_context=a.auto_context)
+                           catalog=read_json(a.catalog), policy=read_json(a.policy), auto_context=a.auto_context,
+                           context_limits=read_json(a.context_limits) if a.context_limits else None)
         else:
             data = inspect_result(a.vault, a.project, a.task, read_json(a.packet), read_json(a.result))
     except (OSError, ValueError, KeyError, TypeError) as exc:
