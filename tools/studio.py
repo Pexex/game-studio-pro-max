@@ -24,6 +24,7 @@ COMMANDS = {
     "parallel": ("studio_parallel", (), "Supervised wave proposals"),
     "optimization": ("studio_optimization", (), "Reviewed pilot observations"),
     "runtime": ("studio_runtime", (), "Plan/reserve/settle supervised waves"),
+    "telemetry": ("studio_telemetry", (), "Inspect private native usage evidence"),
     "bridge": ("studio_host_bridge", (), "Portable native handoffs/receipts"),
     "atlas": ("studio_atlas", (), "Search design library"),
     "compose": ("studio_composer", (), "Compose game design proposal"),

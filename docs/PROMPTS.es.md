@@ -60,4 +60,10 @@ Actúa como Studio Director. Audita los registros privados del piloto completado
 Propón un experimento limitado de solo lectura con una tarea real pequeña, criterios objetivos, un especialista y un revisor distinto. Selecciona candidatos observados y autorizados de menor capacidad suficiente; explica elección, escalada y coste relativo sin deducir capacidad de los nombres. Para comparar pares, conserva línea base, contexto, criterios, cliente y herramientas equivalentes, aísla sesiones y usa la misma rúbrica. Si no se observan ajustes efectivos o tokens, limita las conclusiones a calidad, evidencias y volumen de contexto; no afirmes ahorros de tokens. Presenta presupuesto incremental propuesto, vistas previas, reservas de revisión y condiciones de parada. Espera aprobación antes de cambiar política, reservar o ejecutar. Registra resultados en privado; no hagas merge ni modifiques el juego.
 ```
 
+## 10. Inspeccionar telemetría nativa
+
+```text
+Usa herramientas deterministas locales para preparar una exportación privada de notificaciones de uso Codex v2 de un único dispatch e hilo, según docs/NATIVE_TELEMETRY.md y el protocolo instalado. Registra línea base observada, versión, alcance y cierre; no inventes datos. Ejecuta telemetry inspect-codex, compara incrementos y acumulados, informa lagunas y conserva fuente e informe privados. No cambies registro, política ni juego, no inicies agentes ni infieras costes o ahorro de tokens.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

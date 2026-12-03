@@ -91,3 +91,5 @@ Abre una issue o pull request con alcance, evidencias de pruebas y fuentes. El c
 ## Protocolo de pilotos
 
 [Integration Kit](docs/INTEGRATION_KIT.md) · [Protocolo de pilotos](docs/PILOT_PROTOCOL.md)
+
+[Native Telemetry](docs/NATIVE_TELEMETRY.md) — offline Codex usage evidence inspection (candidate).
