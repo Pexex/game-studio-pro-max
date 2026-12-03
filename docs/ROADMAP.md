@@ -165,3 +165,6 @@
 
 - [x] Tool Exposure Optimizer candidate: explicit MCP process allowlist, compact schema-size preview, list/call enforcement.
 - [ ] Validate installed host's per-worker isolation and tool visibility; native overhead and savings remain unverified.
+
+- [x] Native Execution Monitor decision core: reservation-bound plan, cumulative snapshot and clock evaluation, latched stop reasons, offline tests.
+- [ ] Live native transport, fresh-event watchdog, authenticated binding and verified interruption remain unimplemented.

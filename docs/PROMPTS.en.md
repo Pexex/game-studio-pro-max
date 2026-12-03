@@ -96,4 +96,10 @@ Read docs/CONTEXT_GOVERNOR.md. Propose per-task context_limits considering profi
 Read docs/TOOL_EXPOSURE.md and inspect only the installed version, authorized configuration and existing current-client records. Identify built-in, MCP and plugin tools, global/project/agent/invocation scope, names and serialized volume when observable. Distinguish hiding schemas from denying execution. Use mcp --describe-tools to preview framework subsets; do not launch a server or agents. Propose isolated specialist tools without affecting the controller or losing required evidence. Do not change configuration, game, ledger or permissions, use paid APIs or expose private data. Mark unverified controls unknown.
 ```
 
+## 16. Evaluate native execution thresholds
+
+```text
+Before a practical test, verify the approved framework revision and use the update, preview, approval and Doctor prompt. Refresh expired catalog by actual discovery without modifying policy or timestamps. Read docs/NATIVE_EXECUTION_MONITOR.md. Test the core in a disposable synthetic fixture with simulated reservation and thread, explicit limits and reviewed digest. Evaluate cumulative counters, gaps, clock, overshoot, stop decisions and simulated confirmation. Do not launch agents, send real interrupts, change project ledger/policy or claim validated native monitoring. Report remaining requirements for a real controller.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

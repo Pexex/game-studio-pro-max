@@ -96,4 +96,10 @@ Consulte docs/CONTEXT_GOVERNOR.md. Proponha context_limits por tarefa consideran
 Consulte docs/TOOL_EXPOSURE.md e inspecione apenas a versão instalada, configuração autorizada e registros existentes do cliente atual. Identifique ferramentas internas, MCP e plugins, escopo global/projeto/agente/invocação, nomes e volume serializado quando observável. Diferencie ocultar schemas de bloquear execução. Use mcp --describe-tools para prévia de subconjuntos do framework; não inicie servidor ou agentes. Proponha isolamento de ferramentas por especialista sem afetar o controlador, preservando evidências necessárias. Não altere configurações, jogo, ledger ou permissões, não use APIs pagas e não exponha dados privados. Informe controles não comprovados como desconhecidos.
 ```
 
+## 16. Avaliar limites de execução nativa
+
+```text
+Antes de um teste prático, confirme a revisão aprovada do framework e use o prompt de atualização, prévia, aprovação e Doctor. Renove o catálogo expirado por descoberta real sem modificar a política ou timestamps. Consulte docs/NATIVE_EXECUTION_MONITOR.md. Teste o núcleo em fixture sintética descartável, com reserva e thread simuladas, limites explícitos e digest aprovado. Avalie contadores cumulativos, lacunas, relógio, ultrapassagem, decisão de parada e confirmação simulada. Não inicie agentes, não envie interrupções reais, não altere ledger/política do projeto e não declare monitoramento nativo validado. Informe o que falta para um controlador real.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

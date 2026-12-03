@@ -96,4 +96,10 @@ Consulta docs/CONTEXT_GOVERNOR.md. Propón context_limits por tarea según perfi
 Consulta docs/TOOL_EXPOSURE.md e inspecciona solo la versión instalada, configuración autorizada y registros existentes del cliente actual. Identifica herramientas internas, MCP y plugins, alcance global/proyecto/agente/invocación, nombres y volumen serializado observable. Distingue ocultar schemas de denegar ejecución. Usa mcp --describe-tools para previsualizar subconjuntos; no inicies servidor ni agentes. Propón aislamiento sin afectar al controlador ni perder evidencias. No cambies configuración, juego, registro o permisos, no uses APIs de pago ni expongas datos privados. Marca controles no comprobados como desconocidos.
 ```
 
+## 16. Evaluar límites de ejecución nativa
+
+```text
+Antes de una prueba práctica, confirma la revisión aprobada del framework y usa el prompt de actualización, vista previa, aprobación y Doctor. Renueva catálogo caducado mediante descubrimiento real sin modificar política ni fechas. Consulta docs/NATIVE_EXECUTION_MONITOR.md. Prueba el núcleo en fixture sintética desechable, con reserva e hilo simulados, límites explícitos y digest revisado. Evalúa contadores acumulados, lagunas, reloj, excesos, decisiones de parada y confirmación simulada. No inicies agentes, envíes interrupciones reales, cambies registro/política del proyecto ni declares monitorización nativa validada. Informa requisitos pendientes.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
