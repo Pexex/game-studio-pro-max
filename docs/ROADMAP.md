@@ -171,3 +171,6 @@
 
 - [x] Model Calibration Lab candidate: predeclared matched model/effort/strategy observations, full planned-trial coverage, explicit quality and overhead gates.
 - [ ] Public synthetic benchmark fixture and controlled native experiments with producer approval; no measured savings yet.
+
+- [x] Public Game Studio Benchmark v1: five engine-independent data-only fixtures, deterministic rubric scoring and calibration specification.
+- [ ] Controlled native matched pair, complete telemetry and review; live interruption and broader holdout cases remain pending.

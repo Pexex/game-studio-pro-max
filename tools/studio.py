@@ -22,6 +22,7 @@ COMMANDS = {
     "budget": ("studio_budget", (), "Local token accounting"),
     "memory": ("studio_memory", (), "Reviewed project memory"),
     "parallel": ("studio_parallel", (), "Supervised wave proposals"),
+    "benchmark": ("studio_benchmark", (), "Public data-only game studio benchmark"),
     "calibration": ("studio_calibration", (), "Plan and report matched offline calibration"),
     "optimization": ("studio_optimization", (), "Reviewed pilot observations"),
     "runtime": ("studio_runtime", (), "Plan/reserve/settle supervised waves"),
