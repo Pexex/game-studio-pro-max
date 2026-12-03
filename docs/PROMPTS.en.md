@@ -66,4 +66,10 @@ Propose a bounded read-only experiment with one small real task, objective accep
 Use deterministic local tools to prepare a private Codex v2 usage notification export for one dispatch and thread, following docs/NATIVE_TELEMETRY.md and the installed protocol. Record observed baseline, client version, scope and stop evidence; do not fabricate data. Run telemetry inspect-codex, compare increments and cumulative totals, report gaps and keep source and report private. Do not change ledger, policy or game, launch agents, or infer billing or token savings.
 ```
 
+## 11. Reconcile historical usage
+
+```text
+Use a complete private export for one thread and dispatch following docs/NATIVE_TELEMETRY.md and docs/TOKEN_GOVERNOR.md. Confirm unique attribution, baseline, stop and no outstanding reservations. Preview budget reconcile; show before/after balance, evidence and digest. Do not change policy, erase history or launch agents. Wait for specific producer approval before applying with exact digest and private approval reference. Verify report and integrity; report overruns in full without treating the correction as billing or a native cap.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

@@ -23,6 +23,38 @@ POLICY_KEYS = {"schema_version", "project_tokens", "task_tokens", "role_tokens",
 ROW_KEYS = {"dispatch_id", "task_id", "phase", "role", "model", "effort",
             "reserved_tokens", "status", "total_tokens", "created", "settled"}
 OUTCOMES = ("completed", "failed", "abandoned")
+AMENDMENT_KEYS = {"original_row_sha256", "source_sha256", "thread_sha256",
+                  "evidence_sha256", "preview_sha256", "usage", "approval_ref", "reconciled_at"}
+USAGE_KEYS = {"input_tokens", "cached_input_tokens", "output_tokens", "reasoning_tokens", "total_tokens"}
+HEX = re.compile(r"[0-9a-f]{64}\Z")
+APPROVAL_REF = re.compile(r"[A-Za-z0-9_.:-]{1,128}\Z")
+
+
+def validate_amendment(row):
+    amendment = row["reconciliation"]
+    if (not isinstance(amendment, dict) or set(amendment) != AMENDMENT_KEYS
+            or any(not isinstance(amendment[k], str) or not HEX.fullmatch(amendment[k])
+                   for k in AMENDMENT_KEYS if k.endswith("_sha256"))
+            or not isinstance(amendment["approval_ref"], str)
+            or not APPROVAL_REF.fullmatch(amendment["approval_ref"])
+            or not isinstance(amendment["reconciled_at"], str)
+            or not 1 <= len(amendment["reconciled_at"]) <= 100):
+        raise ValueError("Invalid reconciliation record")
+    usage = amendment["usage"]
+    if (not isinstance(usage, dict) or set(usage) != USAGE_KEYS
+            or any(not integer(v) for v in usage.values())
+            or usage["total_tokens"] != usage["input_tokens"] + usage["output_tokens"]
+            or usage["cached_input_tokens"] > usage["input_tokens"]
+            or usage["reasoning_tokens"] > usage["output_tokens"]
+            or row["status"] not in OUTCOMES
+            or row["total_tokens"] != usage["total_tokens"]):
+        raise ValueError("Inconsistent reconciled usage")
+    original = {k: row[k] for k in ROW_KEYS}
+    original["total_tokens"] = None
+    if digest(original) != amendment["original_row_sha256"]:
+        raise ValueError("Original attempt digest mismatch")
+    return amendment
+
 
 
 def integer(value, low=0, high=MAX_TOKENS):
@@ -73,14 +105,16 @@ def validate_policy(policy):
 
 
 def validate_ledger(data):
-    if not isinstance(data, dict) or set(data) != {"schema_version", "attempts"} or type(data["schema_version"]) is not int or data["schema_version"] != 1:
+    if not isinstance(data, dict) or set(data) != {"schema_version", "attempts"} or type(data["schema_version"]) is not int or data["schema_version"] not in (1, 2):
         raise ValueError("Invalid budget ledger schema")
     rows = data["attempts"]
     if not isinstance(rows, list) or len(rows) > MAX_ROWS:
         raise ValueError("Invalid budget ledger length")
     seen = set()
+    evidence_seen, threads_seen, sources_seen = set(), set(), set()
     for row in rows:
-        if (not isinstance(row, dict) or set(row) != ROW_KEYS
+        if (not isinstance(row, dict) or (set(row) != ROW_KEYS and not (
+                data["schema_version"] == 2 and set(row) == ROW_KEYS | {"reconciliation"}))
                 or not identifier(row["dispatch_id"], "DSP-", 64)
                 or not identifier(row["task_id"], "TASK-", 32)
                 or row["phase"] not in ("owner", "review")
@@ -96,6 +130,13 @@ def validate_ledger(data):
                 raise ValueError("Unsettled attempt cannot have usage")
         elif not isinstance(row["settled"], str) or not 1 <= len(row["settled"]) <= 100:
             raise ValueError("Settled attempt requires timestamp")
+        if "reconciliation" in row:
+            amendment = validate_amendment(row)
+            for key, used in (("evidence_sha256", evidence_seen), ("thread_sha256", threads_seen),
+                              ("source_sha256", sources_seen)):
+                if amendment[key] in used:
+                    raise ValueError("Duplicate reconciliation attribution")
+                used.add(amendment[key])
         seen.add(row["dispatch_id"])
     return rows
 
@@ -190,7 +231,7 @@ def locked(vault, project):
 
 
 def save(path, rows):
-    data = {"schema_version": 1, "attempts": rows}
+    data = {"schema_version": 2 if any("reconciliation" in r for r in rows) else 1, "attempts": rows}
     validate_ledger(data)
     raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if len(raw) > MAX_BYTES:
@@ -313,15 +354,25 @@ def main():
     done.add_argument("--dispatch-id", required=True)
     done.add_argument("--outcome", choices=OUTCOMES, required=True)
     done.add_argument("--total-tokens", type=int)
+    rec = sub.add_parser("reconcile", help="Preview or approve a settled unknown-usage correction")
+    rec.add_argument("--input", type=Path, required=True, help="Selected private Codex telemetry export")
+    rec.add_argument("--apply", action="store_true")
+    rec.add_argument("--actor")
+    rec.add_argument("--confirm-sha256")
+    rec.add_argument("--approval-ref", help="Private reference to explicit producer approval")
     a = p.parse_args()
     try:
         if a.command == "report":
             result = report(a.vault, a.project, a.task)
         elif a.command == "reserve":
             result = reserve(a.vault, a.project, load(a.packet))
-        else:
+        elif a.command == "settle":
             result = settle(a.vault, a.project, a.dispatch_id, a.outcome, a.total_tokens)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+        else:
+            from tools.studio_reconciliation import reconcile
+            result = reconcile(a.vault, a.project, a.input, apply=a.apply, actor=a.actor,
+                               confirm_sha256=a.confirm_sha256, approval_ref=a.approval_ref)
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError, RecursionError) as exc:
         p.exit(2, "Budget operation refused: %s\n" % exc)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

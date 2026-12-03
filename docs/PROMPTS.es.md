@@ -66,4 +66,10 @@ Propón un experimento limitado de solo lectura con una tarea real pequeña, cri
 Usa herramientas deterministas locales para preparar una exportación privada de notificaciones de uso Codex v2 de un único dispatch e hilo, según docs/NATIVE_TELEMETRY.md y el protocolo instalado. Registra línea base observada, versión, alcance y cierre; no inventes datos. Ejecuta telemetry inspect-codex, compara incrementos y acumulados, informa lagunas y conserva fuente e informe privados. No cambies registro, política ni juego, no inicies agentes ni infieras costes o ahorro de tokens.
 ```
 
+## 11. Conciliar consumo histórico
+
+```text
+Usa una exportación privada completa de un único hilo y dispatch según docs/NATIVE_TELEMETRY.md y docs/TOKEN_GOVERNOR.md. Confirma atribución exclusiva, línea base, cierre y ausencia de reservas pendientes. Previsualiza budget reconcile; muestra saldo anterior y posterior, evidencias y digest. No cambies política, borres historial ni inicies agentes. Espera aprobación específica del productor antes de aplicar con digest exacto y referencia privada. Verifica informe e integridad; registra excesos completos sin confundir corrección con facturación o límite nativo.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

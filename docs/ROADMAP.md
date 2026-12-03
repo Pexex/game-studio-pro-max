@@ -150,3 +150,6 @@
 - [x] Native telemetry offline candidate: explicit Codex v2 export, cumulative/last comparison, scope and stop assertions, conservative coverage report.
 - [ ] Validate against version-matched private native exports; live monitoring and interruption are separate work.
 - [ ] Historical budget reconciliation and policy-change governance; do not reset ledger.
+
+- [x] Historical budget reconciliation candidate: digest-bound preview, locked atomic amendment, duplicate-thread rejection and versioned history.
+- [ ] Private real-export verification and policy-change governance.
