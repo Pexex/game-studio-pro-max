@@ -34,7 +34,7 @@ O cliente precisa ter terminal e acesso autorizado aos arquivos locais. Para tes
 
 ## Instalação manual
 
-Clone o repositório, revise a revisão desejada e execute na raiz do checkout. Use três pastas existentes e separadas: framework, jogo e cofre privado.
+Clone o repositório, revise a revisão desejada e execute na raiz do checkout. Use três pastas existentes: framework separado, jogo e cofre privado. Um cofre existente dentro do jogo pode ser reutilizado com `--allow-nested-vault` em install, update e doctor, após revisar privacidade no Git e na sincronização. Não é necessário criar outro cofre.
 
 ```bash
 python -m tools.studio install --target ../meu-jogo --vault ../meu-cofre --project meu-jogo --host codex

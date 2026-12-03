@@ -233,3 +233,90 @@ class SetupTests(unittest.TestCase):
             setup(other, self.vault, self.project, config=self.config, apply=True,
                   confirm_sha256=preview["preview_sha256"])
         self.assertFalse(list(other.iterdir()))
+
+    def test_existing_nested_vault_preview_apply_update_doctor(self):
+        self.vault = self.target / "cofre de contexto" / "projeto-axé"
+        self.vault.mkdir(parents=True)
+        self.note = self.vault / "03-Projects" / self.project / "State.md"
+        original = self.vault / "00 - Início.md"
+        original.write_text("# Existing knowledge", encoding="utf-8")
+        config = self.vault / ".obsidian"
+        config.mkdir()
+        settings = config / "app.json"
+        settings.write_bytes(b'{"existing":true}')
+        before = {p.relative_to(self.vault): p.read_bytes() for p in self.vault.rglob("*") if p.is_file()}
+        preview = self.install(allow_nested_vault=True)
+        self.assertEqual(preview["status"], "preview")
+        self.assertEqual(preview["vault_layout"], "nested")
+        self.assertFalse(self.manifest.exists())
+        self.assertFalse(self.note.exists())
+        self.install(allow_nested_vault=True, apply=True, confirm_sha256=preview["preview_sha256"])
+        self.assertTrue(self.note.exists())
+        self.assertTrue(self.manifest.exists())
+        self.note.write_text("[[00 - Início]]", encoding="utf-8")
+        update = self.update(allow_nested_vault=True)
+        self.update(allow_nested_vault=True, apply=True, confirm_sha256=update["preview_sha256"])
+        self.assertEqual(self.note.read_text(encoding="utf-8"), "[[00 - Início]]")
+        for path, raw in before.items():
+            self.assertEqual((self.vault / path).read_bytes(), raw)
+        checks = {row["check"]: row for row in self.doctor(allow_nested_vault=True)["checks"]}
+        self.assertEqual(checks["installation"]["status"], "ok")
+        self.assertEqual(checks["vault-layout"]["status"], "unverified")
+        self.assertEqual(checks["project-state"]["status"], "ok")
+        with self.assertRaises(ValueError):
+            self.doctor()
+
+    def test_nested_vault_requires_opt_in_and_disjoint_framework(self):
+        nested = self.target / "vault"
+        nested.mkdir()
+        for target, vault, root in (
+            (self.target, self.target, self.target.parent / "framework"),
+            (nested, self.target, self.target.parent / "framework"),
+            (self.target, nested, nested),
+            (self.target, nested, self.target),
+        ):
+            root.mkdir(exist_ok=True)
+            with self.assertRaises(ValueError):
+                setup(target, vault, self.project, root=root, config=self.config, allow_nested_vault=True)
+        with self.assertRaises(ValueError):
+            self.install(allow_nested_vault=True)
+        with self.assertRaises(ValueError):
+            setup(self.target, nested, self.project, config=self.config)
+        self.assertFalse(self.manifest.exists())
+
+    def test_nested_vault_rejects_reserved_paths(self):
+        for name in (".git", ".CoDeX", ".agents", ".claude"):
+            nested = self.target / name / "vault"
+            nested.mkdir(parents=True)
+            with self.assertRaises(ValueError):
+                setup(self.target, nested, self.project, config=self.config, allow_nested_vault=True)
+        self.assertFalse(self.manifest.exists())
+
+    def test_nested_vault_refuses_symlink_alias(self):
+        nested = self.target / "real"
+        nested.mkdir()
+        alias = self.target / "alias"
+        try:
+            alias.symlink_to(nested, target_is_directory=True)
+        except OSError:
+            self.skipTest("Symlinks unavailable")
+        with self.assertRaises(ValueError):
+            setup(self.target, alias, self.project, config=self.config, allow_nested_vault=True)
+        self.assertFalse(self.manifest.exists())
+
+    def test_nested_vault_conflict_and_digest_binding(self):
+        nested = self.target / "vault"
+        nested.mkdir()
+        preview = setup(self.target, nested, self.project, config=self.config, allow_nested_vault=True)
+        other = self.target / "other"
+        other.mkdir()
+        with self.assertRaises(ValueError):
+            setup(self.target, other, self.project, config=self.config, allow_nested_vault=True,
+                  apply=True, confirm_sha256=preview["preview_sha256"])
+        self.start.write_text("User file", encoding="utf-8")
+        result = setup(self.target, nested, self.project, config=self.config, allow_nested_vault=True)
+        self.assertEqual(result["status"], "blocked")
+        with self.assertRaises(ValueError):
+            setup(self.target, nested, self.project, config=self.config, allow_nested_vault=True, apply=True)
+        self.assertFalse(list(nested.iterdir()))
+        self.assertFalse(self.manifest.exists())

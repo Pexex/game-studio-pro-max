@@ -1,6 +1,6 @@
 # Studio Setup — project-local installation and diagnostics
 
-Use Python 3.10+ and a framework checkout. No pip packages, paid inference API, client installation, or global configuration. Create three separate, existing, non-nested directories: framework checkout, game project and private vault. The vault is ordinary Markdown; Obsidian is optional. Keep it out of public repositories. Setup does not check whether the vault is publicly synced.
+Use Python 3.10+ and a framework checkout. No pip packages, paid inference API, client installation, or global configuration. Use three existing directories: framework checkout, game project and private vault. The framework must remain separate from both. An existing vault strictly inside the game is supported with explicit --allow-nested-vault on install, update and doctor; the game cannot equal or be inside the vault. The vault is ordinary Markdown; Obsidian is optional. Keep it out of public repositories. Setup does not check whether the vault is publicly synced.
 
 ## Install
 
@@ -38,3 +38,7 @@ Doctor checks Python, optional Git, installation drift, PATH presence of selecte
 Setup blocks all apply operations while the selected project's ledger contains outstanding reservations. Stop and reconcile native sessions first. Managed history is bounded to 300 paths including retained retired files. Do not remove ledger records to bypass the gate.
 
 For client-assisted setup, use [INSTALL.md](../INSTALL.md) and the unified python -m tools.studio install/update/doctor commands. Every preview returns preview_sha256. Pass --apply --confirm-sha256 PREVIEW_SHA256 with the actual reviewed digest to reject changed destinations, selection, generated file hashes, manifest, state note or requested budget. Legacy explicit --apply remains supported for manual use. This is a point-in-time consistency check, not a signature, permission boundary or transaction. The client must obtain real human approval and respect host permissions.
+
+## Reuse an existing nested Obsidian vault
+
+Pass `--allow-nested-vault` on preview, digest-confirmed apply, update and doctor, using the same existing vault directory. The opt-in does not move or copy existing notes or modify Obsidian configuration. It rejects overlap with managed agent/VCS paths, aliases and reparse points along the nested vault path. Setup still only initializes missing State.md and an explicitly requested budget; existing state is preserved. Before approval, inspect Git tracking (including already-tracked files), remote access and sync settings. Neither the installer nor doctor guarantees privacy or changes ignore rules. Keep the same approved vault path across sessions. Use existing vault-relative note paths in required context and declared context directories; wiki links are not automatically expanded by the context pack. Do not duplicate or migrate notes automatically.

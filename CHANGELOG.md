@@ -4,6 +4,10 @@
 
 No release or tag has been published by this entry. See [candidate gates](docs/RELEASE_CANDIDATE.md) for release policy and evidence requirements.
 
+### Fixed
+
+- Explicit opt-in to reuse an existing vault strictly inside a game, preserving notes and keeping the framework disjoint. Nested layout is reported by setup and doctor; Git/sync privacy remains unverified.
+
 ### Added
 
 - Portable specialist contracts, domain routing, reusable game design skills, genre/style catalog, mechanics composition, anti-pattern reviews and local simulations.
