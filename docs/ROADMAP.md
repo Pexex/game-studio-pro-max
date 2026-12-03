@@ -142,5 +142,6 @@
 - [x] Native Host Bridge: portable manual handoffs, session attestations and normalized result receipts for three hosts
 - [x] Installation/update diagnostics and streamlined setup (managed hashes, private state, optional explicit budget, no native launch)
 - [x] Consolidate entry points and architecture documentation; client-assisted setup with exact preview confirmation
-- [ ] Prepare release candidate, distribution and final full regression
+- [x] Prepare release candidate policy and unreleased changelog ([release gates](RELEASE_CANDIDATE.md), [changelog](../CHANGELOG.md))
+- [ ] Execute offline release gates at the final candidate commit, review source archive and obtain explicit publication approval
 - [ ] Live native client pilot (deferred; required before claiming verified native execution)
