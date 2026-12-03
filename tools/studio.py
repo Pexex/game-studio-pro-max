@@ -25,6 +25,7 @@ COMMANDS = {
     "optimization": ("studio_optimization", (), "Reviewed pilot observations"),
     "runtime": ("studio_runtime", (), "Plan/reserve/settle supervised waves"),
     "t0": ("studio_t0", (), "Bounded deterministic controller operations"),
+    "monitor": ("studio_execution_monitor", (), "Inspect native execution stop thresholds"),
     "telemetry": ("studio_telemetry", (), "Inspect private native usage evidence"),
     "bridge": ("studio_host_bridge", (), "Portable native handoffs/receipts"),
     "atlas": ("studio_atlas", (), "Search design library"),

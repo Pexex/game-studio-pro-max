@@ -41,3 +41,5 @@ Do not combine parent/child totals unless their scopes are proven disjoint. Do n
 "Use deterministic local tools to extract the selected usage notifications for one dispatch and thread, using the installed protocol schema. Record the observed baseline and stop evidence; do not invent missing records. Run telemetry inspect-codex, compare increments and cumulative deltas, report incomplete coverage, and retain the private source and report. Do not change ledger, policy or game files, launch agents, or infer billing or token savings."
 
 The CLI accepts only a bounded regular JSON file (1 MiB, 2,000 events). No live host testing is claimed. See [Token Governor](TOKEN_GOVERNOR.md) and [Native Host Bridge](NATIVE_HOST_BRIDGE.md).
+
+See [Native Execution Monitor](NATIVE_EXECUTION_MONITOR.md) for the offline stop-decision core. No native event subscription or interruption is performed.
