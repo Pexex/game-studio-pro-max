@@ -6,7 +6,7 @@ import unittest
 
 from tools.studio_budget import paths, report
 from tools.studio_checkpoint import digest
-from tools.studio_host_bridge import handoff, bind_session, collect
+from tools.studio_host_bridge import handoff, bind_session, collect, specialist_brief
 from tools.studio_native_catalog import snapshot
 from tools.studio_runtime import plan_wave, reserve_wave, settle_result
 from tools.studio_tasks import create, task_path, transition
@@ -204,3 +204,50 @@ class BridgeTests(unittest.TestCase):
         s["sha256"] = digest(s["body"])
         with self.assertRaises(ValueError):
             self.collect(h, s)
+
+    def brief(self):
+        return specialist_brief(self.vault, self.project, self.bundle, self.dispatch,
+                                catalog=self.catalog, policy=self.policy)
+
+    def test_specialist_brief_requires_reservation(self):
+        with self.assertRaises(ValueError):
+            self.brief()
+
+    def test_specialist_brief_preserves_context_contract_and_scope(self):
+        self.reserve()
+        h = self.handoff()["body"]
+        before = self.ledger.read_bytes()
+        brief = self.brief()
+        self.assertEqual(brief, self.brief())
+        self.assertIn(h["instructions"], brief)
+        self.assertIn(h["context"], brief)
+        self.assertEqual(brief.count(h["context"]), 1)
+        self.assertIn(self.dispatch, brief)
+        scope = json.loads(brief.split("Approved-scope proposal (host permissions still required): ", 1)[1].splitlines()[0])
+        self.assertEqual(scope, {"write_paths": h["write_paths"], "parallel_scope": h["parallel_scope"]})
+        result = json.loads(brief.split("Result JSON template (fill substantive fields; leave unobserved settings/usage null):\n", 1)[1])
+        self.assertEqual(result, h["result_template"])
+        self.assertEqual(self.ledger.read_bytes(), before)
+
+    def test_specialist_brief_omits_controller_metadata(self):
+        self.reserve()
+        h = self.handoff()
+        brief = self.brief()
+        for key in ("wave_sha256", "reservation_sha256", "native_preview",
+                    "reservation_tokens", "operator_steps", "requested_pair"):
+            self.assertNotIn('"' + key + '"', brief)
+        self.assertNotIn(h["sha256"], brief)
+        self.assertLess(len(brief), len(json.dumps(h, ensure_ascii=False, indent=2)))
+        self.assertIn("Do not discover administrative tools", brief)
+
+    def test_specialist_brief_rejects_stale_source(self):
+        self.reserve()
+        self.note.write_text("Changed", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.brief()
+
+    def test_specialist_brief_rejects_expired_catalog(self):
+        self.reserve()
+        with self.assertRaises(ValueError):
+            specialist_brief(self.vault, self.project, self.bundle, self.dispatch,
+                             catalog=dict(self.catalog, observed_at=0), policy=self.policy)

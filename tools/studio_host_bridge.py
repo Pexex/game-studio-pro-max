@@ -120,6 +120,34 @@ def handoff(vault, project, bundle, dispatch_id, *, catalog, policy, root=ROOT):
     return envelope("native-handoff", body)
 
 
+def specialist_brief(vault, project, bundle, dispatch_id, *, catalog, policy, root=ROOT):
+    """Project the revalidated, reserved handoff into a single worker-facing brief.
+
+    The full handoff/session protocol remains with the controller. No permission,
+    launch, state change or token-limit enforcement is implied by the brief.
+    """
+    record = handoff(vault, project, bundle, dispatch_id, catalog=catalog, policy=policy, root=root)
+    h = record["body"]
+    scope = {"write_paths": h["write_paths"], "parallel_scope": h["parallel_scope"]}
+    compact = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return "\n".join([
+        "Specialist assignment: " + h["role"],
+        "Complete only this assignment; return one result JSON to the controller.",
+        "The controller handles status, reservations, telemetry and session administration. "
+        "Do not discover administrative tools, change task status, or re-read the full dispatch/wave/handoff envelope. "
+        "Use only necessary approved evidence; report blockers rather than expand scope.",
+        h["instructions"],
+        "Approved-scope proposal (host permissions still required): " + compact(scope),
+        "BEGIN SELECTED CONTEXT",
+        h["context"],
+        "END SELECTED CONTEXT",
+        "Result JSON template (fill substantive fields; leave unobserved settings/usage null):",
+        compact(h["result_template"]),
+        ""
+    ])
+
+
+
 def validate_observation(value, *, end=False):
     keys = {"host", "session_ref", "model", "effort", "settings_source"}
     keys |= {"stopped", "usage", "usage_source"} if end else {"included_usage_confirmed", "permissions_confirmed"}
@@ -217,13 +245,13 @@ def main():
     p.add_argument("--vault", required=True)
     p.add_argument("--project", required=True)
     sub = p.add_subparsers(dest="command", required=True)
-    for name in ("handoff", "bind-session", "collect"):
+    for name in ("handoff", "brief", "bind-session", "collect"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--wave", type=Path, required=True)
-        if name in ("handoff", "bind-session"):
+        if name in ("handoff", "brief", "bind-session"):
             cmd.add_argument("--catalog", type=Path, required=True)
             cmd.add_argument("--policy", type=Path, required=True)
-        if name == "handoff":
+        if name in ("handoff", "brief"):
             cmd.add_argument("--dispatch-id", required=True)
         else:
             cmd.add_argument("--handoff", type=Path, required=True)
@@ -237,9 +265,10 @@ def main():
     a = p.parse_args()
     try:
         bundle = read_json(a.wave)
-        if a.command == "handoff":
-            output = handoff(a.vault, a.project, bundle, a.dispatch_id,
-                             catalog=read_json(a.catalog), policy=read_json(a.policy))
+        if a.command in ("handoff", "brief"):
+            export = handoff if a.command == "handoff" else specialist_brief
+            output = export(a.vault, a.project, bundle, a.dispatch_id,
+                            catalog=read_json(a.catalog), policy=read_json(a.policy))
         elif a.command == "bind-session":
             output = bind_session(a.vault, a.project, bundle, read_json(a.handoff), read_json(a.observation),
                                   actor=a.actor, confirm_sha256=a.confirm_sha256,
@@ -249,7 +278,10 @@ def main():
                              read_json(a.result), read_json(a.observation))
     except (OSError, ValueError, KeyError, TypeError, UnicodeError) as exc:
         p.exit(2, "Native bridge refused: %s\n" % exc)
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+    if a.command == "brief":
+        print(output, end="")
+    else:
+        print(json.dumps(output, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

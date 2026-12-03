@@ -34,3 +34,17 @@ Settings/usage sources are native-ui, native-log or unavailable. Start settings 
 No native process invocation, account authentication, telemetry parser, session uniqueness registry, persistent bridge database, automatic recovery, sandbox or hard token cap. All observation fields are operator assertions; digests are not signatures. Keep one supervising operator; do not reuse a session across dispatches. Repeated read-only export/collection is possible until settlement, which the existing ledger permits only once. A stale/expired catalog at binding or changed task requires manual reconciliation. Source checks are point-in-time, not transactional. Never publish wave, handoff, session or result JSON containing private project data. Actual Codex, Claude Code and Antigravity adapters and end-to-end host validation remain unverified. No live host invoked by automated tests.
 
 Bind the session immediately after selecting/opening the isolated session and before allowing task work. The original specialist result must satisfy the result schema before observation normalization; a malformed self-report is not silently repaired. Collection also compares the saved handoff's core scope, settings, instructions and context against the reserved packet. This is consistency checking, not authentication.
+
+## Compact specialist brief (optional)
+
+For the controller, retain the full handoff JSON and existing bind/collect workflow. After reserve, export only the worker-facing plain text using the same approved inputs:
+
+```bash
+python -m tools.studio bridge --vault /private/vault --project demo brief --wave /private/wave.json --dispatch-id DSP_ID --catalog /private/catalog.json --policy /private/native-policy.json > /private/brief.txt
+```
+
+This read-only projection performs the same reservation, task, catalog, policy and source checks as handoff. It includes the existing instructions, exact selected context, proposed write/read scope and result template, without the wave/reservation digests, routing preview, budget envelope or controller steps. Give the specialist the brief alone, not the full wave, handoff or ledger. Keep approval, status changes, accounting, telemetry collection and session binding with the controller. The worker returns a single result object; it need not discover administrative tools or print an entire envelope. Do not remove required primary evidence merely to shorten a brief.
+
+Example controller prompt: "Prepare and approve the existing dispatch as documented. Export the full handoff for controller records and a compact brief for the worker. Use the isolated approved native role; supply only the brief as assignment context. Keep administrative operations in the controller. Collect and review evidence, settings and usage separately. Do not claim the brief is a hard context cap or bypass approval."
+
+This does not remove host-injected instructions, installed role definitions, tool schemas or native history. It does not change host permissions, cap inference, guarantee one model request, verify telemetry or prove token savings. Plain text length is not a token count. Use actual measured input/output and equivalent baselines to evaluate the improvement. Keep the brief private like the full handoff.
