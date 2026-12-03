@@ -223,3 +223,5 @@ Follow-up adds two regressions for locked snapshot confirmation and stale-reserv
 CI 47087765216 on 85f81d6 passed 235 Python tests and all Godot steps (9 suites, 276 checks, 10 scenes). Native Host Bridge adds 12 offline tests using fictional native settings; new head CI pending. No actual native session or API calls.
 
 Two follow-up bridge tests cover malformed original results and rehashed mismatched handoffs (14 new bridge tests total). CI pending.
+
+Initial bridge CI 47088340326 ran 247 tests with one error: the test fixture shallow-copied a nested usage dictionary and mutated the hashed handoff template. The integrity check correctly rejected it. Deep-copy the template in the test; rerun the full suite, including Godot. No production integrity check relaxed.

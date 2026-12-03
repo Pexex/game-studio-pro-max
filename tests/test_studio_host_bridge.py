@@ -64,7 +64,7 @@ class BridgeTests(unittest.TestCase):
         return h, self.bind(h)
 
     def result(self, h):
-        return dict(h["body"]["result_template"], status="completed", summary="Fixture",
+        return dict(copy.deepcopy(h["body"]["result_template"]), status="completed", summary="Fixture",
                     evidence=["test"], next_step="Review", actual_model="fixture", actual_effort="low")
 
     def end(self, **kwargs):
