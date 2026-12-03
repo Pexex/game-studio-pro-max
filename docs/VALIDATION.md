@@ -217,3 +217,5 @@ Twelve optimization tests added, including historical packet binding, full task 
 ## Studio Director Runtime validation
 
 CI 46946761120 on 0adaea4 passed 219 Python tests, 9 Godot suites / 276 checks / 10 scenes. This validates parallel orchestration and adaptive optimization. Runtime adds 14 offline regression methods; new head CI pending. No live Codex session or model calls.
+
+Follow-up adds two regressions for locked snapshot confirmation and stale-reservation recovery visibility (16 new runtime tests total). CI pending for follow-up head.

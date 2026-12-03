@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.studio_budget import paths, report
+from tools.studio_budget import paths, report, reserve_many
 from tools.studio_checkpoint import digest
 from tools.studio_mcp import Hub
 from tools.studio_native_catalog import snapshot
@@ -213,3 +213,21 @@ class RuntimeTests(unittest.TestCase):
         self.assertFalse(self.ledger.exists())
         with self.assertRaises(ValueError):
             Hub(self.vault, self.project).call("studio_runtime_wave", {"request_json": json.dumps(self.request())})
+
+    def test_locked_budget_snapshot_confirmation(self):
+        bundle = self.plan()
+        with self.assertRaises(ValueError):
+            reserve_many(self.vault, self.project, bundle["wave"]["packets"],
+                         expected_ledger_sha256="wrong",
+                         expected_policy_sha256=bundle["wave"]["budget_policy_sha256"])
+        self.assertFalse(self.ledger.exists())
+
+    def test_recovery_status_keeps_stale_reservation_visible(self):
+        bundle = self.plan()
+        self.reserve(bundle)
+        transition(self.vault, self.project, self.first, "submit", "gameplay-programmer", "fixture")
+        current = status(self.vault, self.project)
+        self.assertEqual(current["scheduler"]["reason"], "outstanding-reservation-reconciliation")
+        self.assertEqual(current["active_attempt_count"], 1)
+        self.assertEqual(current["active_attempts"][0]["dispatch_id"], bundle["wave"]["packets"][0]["dispatch_id"])
+        self.assertEqual(current["actions"][0]["action"], "reconcile-native-session")

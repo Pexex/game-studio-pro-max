@@ -9,7 +9,7 @@ from tools.studio_checkpoint import digest
 from tools.studio_dispatch import prepare, inspect_result
 from tools.studio_intelligence import HOSTS, COMPLEXITY, RISK, ROOT
 from tools.studio_native_catalog import read_json, MAX_BYTES
-from tools.studio_parallel import preview as parallel_preview, MAX_ACTIVE
+from tools.studio_parallel import preview as parallel_preview, active_slots, MAX_ACTIVE, MAX_TASKS
 from tools.studio_tasks import task_path, read, scheduling
 
 TASK_KEYS = {"task_id", "complexity", "risk", "required_notes"}
@@ -42,13 +42,26 @@ def validate_request(request):
 
 
 def status(vault, project, limit=4):
-    wave = parallel_preview(vault, project, limit)
+    if type(limit) is not int or not 1 <= limit <= MAX_ACTIVE:
+        raise ValueError("Parallel limit must be 1..4")
     policy, rows = state(vault, project)
     active = [r for r in rows if r["status"] == "reserved"]
+    try:
+        active_slots(vault, project, rows)
+    except (ValueError, OSError, KeyError, TypeError):
+        # Preserve visibility of outstanding reservations even when scheduling is unsafe.
+        wave = {"status": "blocked", "reason": "outstanding-reservation-reconciliation",
+                "candidates": [], "authorization": "none"}
+    else:
+        wave = parallel_preview(vault, project, limit)
     directory = task_path(vault, project, "TASK-" + "0"*32).parent
     actions = []
-    # parallel_preview already enforces the bounded task scan.
-    for path in sorted(directory.glob("TASK-*.md")):
+    paths = []
+    for path in directory.glob("TASK-*.md"):
+        paths.append(path)
+        if len(paths) > MAX_TASKS:
+            raise ValueError("Task scan limit exceeded")
+    for path in sorted(paths):
         task = read(task_path(vault, project, path.stem))
         task_rows = [r for r in rows if r["task_id"] == task["id"]]
         if any(r["status"] == "reserved" for r in task_rows):
@@ -77,7 +90,7 @@ def status(vault, project, limit=4):
                         "priority": scheduling(task["plan"])[0]})
     actions.sort(key=lambda r: (-r["priority"], r["task_id"]))
     return {"status": "advisory", "budget_configured": policy is not None,
-            "totals": totals(rows), "active_attempts": active,
+            "totals": totals(rows), "active_attempt_count": len(active), "active_attempts": active[:MAX_ACTIVE],
             "scheduler": wave, "action_count": len(actions), "actions": actions[:20],
             "authorization": "none",
             "limitations": "Suggested next steps, not verified acceptance or current native session status. No task transition."}
@@ -132,8 +145,10 @@ def wave_summary(bundle):
             "reservation_tokens": body["reservation_tokens"],
             "packets": [{"dispatch_id": p["dispatch_id"],
                          **{k: p["contract"][k] for k in ("task_id", "phase", "role", "host",
-                                                         "profile", "model", "effort", "context_chars",
-                                                         "write_paths", "parallel_scope")}}
+                                                         "profile", "model", "effort", "context_chars")},
+                         "write_path_count": len(p["contract"]["write_paths"]),
+                         "write_path_preview": p["contract"]["write_paths"][:3],
+                         "parallel_scope_declared": p["contract"]["parallel_scope"] is not None}
                         for p in body["packets"]],
             "authorization": "none",
             "limitations": "Summary only. Use CLI plan to retain complete packets before reserving."}
@@ -156,7 +171,9 @@ def reserve_wave(vault, project, bundle, *, actor, confirm_sha256, catalog, poli
     fresh = plan_wave(vault, project, body["request"], catalog=catalog, policy=policy, root=root)
     if fresh != bundle:
         raise ValueError("Wave changed; inspect a fresh plan before reserving")
-    result = reserve_many(vault, project, fresh["wave"]["packets"])
+    result = reserve_many(vault, project, fresh["wave"]["packets"],
+                          expected_ledger_sha256=body["ledger_sha256"],
+                          expected_policy_sha256=body["budget_policy_sha256"])
     return {"status": "reserved-awaiting-native-launch", "wave_sha256": bundle["wave_sha256"],
             "attempts": result["attempts"], "authorization": "none",
             "next_step": "Retain original wave; operator confirms included usage and host permissions before manual native launch.",

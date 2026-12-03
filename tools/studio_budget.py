@@ -251,7 +251,7 @@ def reservation_row(vault, project, packet, policy, rows):
             "total_tokens": None, "created": now(), "settled": None}
 
 
-def reserve_many(vault, project, packets):
+def reserve_many(vault, project, packets, *, expected_ledger_sha256=None, expected_policy_sha256=None):
     from tools.studio_parallel import MAX_ACTIVE
     if not isinstance(packets, list) or not 1 <= len(packets) <= MAX_ACTIVE:
         raise ValueError("Expected 1..4 dispatch packets")
@@ -259,6 +259,9 @@ def reserve_many(vault, project, packets):
         raise ValueError("A batch must use the same native host")
     with locked(vault, project) as ledger:
         policy, rows = state(vault, project)
+        if ((expected_ledger_sha256 is not None and digest(rows) != expected_ledger_sha256)
+                or (expected_policy_sha256 is not None and digest(policy) != expected_policy_sha256)):
+            raise ValueError("Confirmed wave budget snapshot changed; prepare a fresh wave")
         added = []
         for packet in packets:
             added.append(reservation_row(vault, project, packet, policy, rows + added))

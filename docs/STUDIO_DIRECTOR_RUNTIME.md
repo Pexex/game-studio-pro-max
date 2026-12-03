@@ -43,3 +43,5 @@ The result must match an outstanding reservation and unchanged task revision. Co
 ## 4. Recovery and limitations
 
 The ledger is the existing source of reservation state, not a new runtime database. Repeated reserve/settle is refused. If a receipt is lost after a successful write, inspect status/ledger and the original wave; do not re-reserve. No automatic recovery, task transaction, native session ID, process launch, hard token cap, filesystem sandbox, or proof of acceptance. The status view suggests next steps based on lifecycle and ledger, not proof that a particular completion belongs to the current review cycle. Use manual evidence review. Native pilot remains deferred.
+
+The confirmed ledger and budget policy digests are also checked inside the reservation lock. Status preserves outstanding reservation IDs when scheduling is blocked by stale task state. MCP wave summaries show at most three write paths per packet and the full count; inspect the complete CLI bundle before approval. This does not make notes or task files transactional.
