@@ -90,4 +90,10 @@ Antes de solicitar inferencia nativa, clasifica el trabajo. Consulta docs/DETERM
 Consulta docs/CONTEXT_GOVERNOR.md. Propón context_limits por tarea según perfil y evidencias necesarias. Muestra vista previa compacta con caracteres, bytes, fuentes obligatorias/opcionales y digest del brief completo. No reserves si se superan límites; no elimines evidencias obligatorias ni aumentes límites automáticamente. Tras aprobación usa solo el brief compacto, verifica tamaño y digest e inspecciona resultado sin truncar. Separa tamaño del framework, sobrecarga nativa desconocida y tokens medidos. No inicies agentes sin autorización.
 ```
 
+## 15. Diagnosticar exposición de herramientas
+
+```text
+Consulta docs/TOOL_EXPOSURE.md e inspecciona solo la versión instalada, configuración autorizada y registros existentes del cliente actual. Identifica herramientas internas, MCP y plugins, alcance global/proyecto/agente/invocación, nombres y volumen serializado observable. Distingue ocultar schemas de denegar ejecución. Usa mcp --describe-tools para previsualizar subconjuntos; no inicies servidor ni agentes. Propón aislamiento sin afectar al controlador ni perder evidencias. No cambies configuración, juego, registro o permisos, no uses APIs de pago ni expongas datos privados. Marca controles no comprobados como desconocidos.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

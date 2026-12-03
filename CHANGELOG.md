@@ -10,6 +10,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Optional per-process MCP tool allowlist and exposure preview with canonical schema-byte counts; no host configuration changes.
+
 - Opt-in Context Governor limits for selected context, complete worker brief, source count and result bytes, with exact brief digest and preserved required evidence.
 
 - Seven bounded read-only T0 controller operations for task/wave/budget/brief/result/telemetry summaries and explicit file integrity checks.

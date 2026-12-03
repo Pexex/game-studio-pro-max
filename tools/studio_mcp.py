@@ -10,6 +10,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.studio_tasks import queue, read, task_path, blockers
+from tools.studio_tool_exposure import select_tools, exposure_report
 from tools.studio_checkpoint import resume
 from tools.studio_pack import catalog, make_pack, safe_file
 from tools.studio_mcp_design import DESIGN_NAMES, design_call
@@ -191,7 +192,7 @@ def page(rows, limit, offset):
 
 
 class Hub:
-    def __init__(self, vault, project, root=ROOT, *, native_catalog=None, native_policy=None):
+    def __init__(self, vault, project, root=ROOT, *, native_catalog=None, native_policy=None, allowed_tools=None):
         self.vault = Path(vault).resolve(strict=True)
         self.project = project
         self.project_root = task_path(self.vault, project, 'TASK-' + '0'*32).parent.parent
@@ -202,9 +203,13 @@ class Hub:
             raise ValueError('Configure both native catalog and policy')
         self.native_catalog = Path(native_catalog).resolve(strict=True) if native_catalog is not None else None
         self.native_policy = Path(native_policy).resolve(strict=True) if native_policy is not None else None
+        self._tools = select_tools(TOOLS, allowed_tools)
+        self._allowed = frozenset(t['name'] for t in self._tools)
         self.phase = 'new'
 
     def call(self, name, args):
+        if name not in self._allowed:
+            raise ValueError('Tool not exposed by this server')
         validate_args(name, args)
         if name == 'studio_runtime_status':
             return runtime_status(self.vault, self.project, **args)
@@ -295,9 +300,9 @@ class Hub:
         if method == 'tools/list':
             if params:
                 return error(rid, -32602, 'No pagination cursor for tool list')
-            return result(rid, {'tools': TOOLS})
+            return result(rid, {'tools': list(self._tools)})
         name = params.get('name')
-        if not isinstance(name, str) or name not in SCHEMAS:
+        if not isinstance(name, str) or name not in self._allowed:
             return error(rid, -32602, 'Unknown tool')
         try:
             data = self.call(name, params.get('arguments', {}))
@@ -338,14 +343,24 @@ def serve(hub, stdin, stdout):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--vault', required=True)
-    parser.add_argument('--project', required=True)
+    parser.add_argument('--vault')
+    parser.add_argument('--project')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--tool', action='append', help='Expose only these exact tool names (repeatable)')
+    group.add_argument('--no-tools', action='store_true', help='Expose no tools')
+    parser.add_argument('--describe-tools', action='store_true', help='Print exposure preview and exit without opening the vault')
     parser.add_argument('--native-catalog', help='Operator-selected native picker snapshot')
     parser.add_argument('--native-policy', help='Operator-selected local capability and inclusion policy')
     args = parser.parse_args()
+    allowed = [] if args.no_tools else args.tool
     try:
+        if args.describe_tools:
+            print(json.dumps(exposure_report(TOOLS, allowed), ensure_ascii=False, indent=2))
+            return
+        if not args.vault or not args.project:
+            raise ValueError('Server mode requires vault and project')
         hub = Hub(args.vault, args.project, native_catalog=args.native_catalog,
-                  native_policy=args.native_policy)
+                  native_policy=args.native_policy, allowed_tools=allowed)
     except (OSError, ValueError):
         parser.exit(2, 'MCP startup failed: check vault and project directory\n')
     serve(hub, sys.stdin.buffer, sys.stdout.buffer)
