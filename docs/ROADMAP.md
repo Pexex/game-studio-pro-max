@@ -140,6 +140,6 @@
 - [ ] Native launch adapters, live host confirmation, controlled pilot and recovery validation (deferred)
 
 - [x] Native Host Bridge: portable manual handoffs, session attestations and normalized result receipts for three hosts
-- [ ] Installation/update diagnostics and streamlined setup
+- [x] Installation/update diagnostics and streamlined setup (managed hashes, private state, optional explicit budget, no native launch)
 - [ ] Consolidate entry points, release documentation and full regression
 - [ ] Live native client pilot (deferred; required before claiming verified native execution)

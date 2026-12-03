@@ -1,0 +1,36 @@
+# Studio Setup — project-local installation and diagnostics
+
+Use Python 3.10+ and a framework checkout. No pip packages, paid inference API, client installation, or global configuration. Create three separate, existing, non-nested directories: framework checkout, game project and private vault. The vault is ordinary Markdown; Obsidian is optional. Keep it out of public repositories. Setup does not check whether the vault is publicly synced.
+
+## Install
+
+From the framework checkout, preview, then repeat with explicit apply:
+
+```bash
+python -m tools.studio_setup install --target ../my-game --vault ../private-vault --project my-game --host codex
+python -m tools.studio_setup install --target ../my-game --vault ../private-vault --project my-game --host codex --apply
+python -m tools.studio_setup doctor --target ../my-game --vault ../private-vault --project my-game
+```
+
+Use claude, antigravity, both or all instead of codex. Default pilot installs eight roles per host and associated skills; use --profile all for the full team, or --profile custom --role NAME with selected roles. Write-capable role definitions require explicit --enable-write; this is not a sandbox. Existing host configuration and instructions are never edited. Open the game in the native client and ask the parent session to read STUDIO_START.md. Keep running framework commands from the framework checkout.
+
+Setup creates the missing private 03-Projects/my-game/State.md from the template, preserving an existing note. It records project slug, selection and hashes of files it created in the game-local .studio-install.json manifest, not vault paths or credentials. Identical pre-existing files remain unmanaged; differing files block the entire preflight. The manifest is local bookkeeping, not authenticated ownership.
+
+## Update
+
+After intentionally updating the framework checkout, preview then apply:
+
+```bash
+python -m tools.studio_setup update --target ../my-game --vault ../private-vault --project my-game
+python -m tools.studio_setup update --target ../my-game --vault ../private-vault --project my-game --apply
+```
+
+Update preserves the recorded host/profile/role/skill/write selection. Only managed files whose current bytes match the last installed hash may be replaced. Missing managed files can be restored. User modifications and differing unmanaged files block writes. Retired files are reported and retained, never deleted. Back up/commit the game before updating; reconcile conflicts or retired files manually. Existing legacy studio_install installations are not automatically adopted: identical files remain unmanaged and differing files need explicit manual reconciliation. Do not fabricate a manifest to bypass a conflict.
+
+Writes are per-file, not a transaction. Run with one supervising operator and no concurrent edits. If interrupted, inspect the preview and manifest before retrying; newly created files from an interrupted run may remain unmanaged. No automatic rollback or uninstall. Symlinks below selected roots are refused; this is not a filesystem sandbox.
+
+## Configure budget and native policy
+
+Pass --budget-policy /private/budget.json to install or update to initialize an explicitly chosen local allowance. See [TOKEN_GOVERNOR.md](TOKEN_GOVERNOR.md) for the schema and accounting rules. No arbitrary default allowances; an existing differing policy is never overwritten. Configure native catalog and policy separately as in [NATIVE_MODEL_DISCOVERY.md](NATIVE_MODEL_DISCOVERY.md). Diagnose them with doctor --catalog /private/catalog.json --policy /private/native-policy.json.
+
+Doctor checks Python, optional Git, installation drift, PATH presence of selected clients, state note, budget ledger and optional native policy intersection. Missing clients on PATH may still be usable via GUI. No process is launched, no account/quota verified, no permission granted. A local-checks-passed status does not imply a native session works. See [STUDIO_DIRECTOR_RUNTIME.md](STUDIO_DIRECTOR_RUNTIME.md) and [NATIVE_HOST_BRIDGE.md](NATIVE_HOST_BRIDGE.md) for supervised execution.

@@ -62,3 +62,5 @@ No MCP servers are automatically enabled by the installer; no paid providers, mo
 Seven fixture-based tests exercise native file generation, TOML parsing on Python 3.11+, selected skills, advisory defaults, opt-in writing, QA separation, idempotence, conflicts, invalid role names, symlinks and conservative detection. Native client execution and complete repository integration are separate validation steps.
 
 For Antigravity-specific permissions and startup, see [ANTIGRAVITY.md](ANTIGRAVITY.md). The Antigravity generator adds four fixture tests; native execution has not been verified.
+
+For new installations use [Studio Setup](STUDIO_SETUP.md), which wraps the existing definition generator with a managed-file manifest, private project state initialization and read-only diagnostics. The low-level studio_install command remains unchanged and does not adopt or update existing files.
