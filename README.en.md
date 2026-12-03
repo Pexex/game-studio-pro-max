@@ -89,3 +89,5 @@ Open an issue or pull request with scope, test evidence and sources. Original co
 ## Pilot protocol
 
 [Integration Kit](docs/INTEGRATION_KIT.md) · [Pilot protocol](docs/PILOT_PROTOCOL.md)
+
+[Native Telemetry](docs/NATIVE_TELEMETRY.md) — offline Codex usage evidence inspection (candidate).

@@ -60,4 +60,10 @@ Act as Studio Director. Audit private records of the completed pilot without rep
 Propose a bounded read-only experiment with one small real task, objective acceptance criteria, one specialist and a distinct reviewer. Choose observed authorized candidates of the lowest sufficient capability; explain selection, escalation and relative cost without inferring capability from model names. For pair comparisons, keep baseline, context, criteria, host and tools equivalent, isolate sessions and use the same rubric. If effective settings or token usage cannot be observed, limit conclusions to quality, evidence and context volume; do not claim token savings. Present the proposed incremental budget, previews, review reserves and stop conditions. Wait for approval before changing policy, reserving or executing. Record results privately; do not merge or modify the game.
 ```
 
+## 10. Inspect native telemetry
+
+```text
+Use deterministic local tools to prepare a private Codex v2 usage notification export for one dispatch and thread, following docs/NATIVE_TELEMETRY.md and the installed protocol. Record observed baseline, client version, scope and stop evidence; do not fabricate data. Run telemetry inspect-codex, compare increments and cumulative totals, report gaps and keep source and report private. Do not change ledger, policy or game, launch agents, or infer billing or token savings.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

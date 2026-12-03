@@ -145,3 +145,8 @@
 - [x] Prepare release candidate policy and unreleased changelog ([release gates](RELEASE_CANDIDATE.md), [changelog](../CHANGELOG.md))
 - [ ] Execute offline release gates at the final candidate commit, review source archive and obtain explicit publication approval
 - [ ] Live native client pilot (deferred; required before claiming verified native execution)
+
+- [x] Compact specialist brief: controller keeps operational envelope; worker receives selected context and result schema (PR 8 merged).
+- [x] Native telemetry offline candidate: explicit Codex v2 export, cumulative/last comparison, scope and stop assertions, conservative coverage report.
+- [ ] Validate against version-matched private native exports; live monitoring and interruption are separate work.
+- [ ] Historical budget reconciliation and policy-change governance; do not reset ledger.
