@@ -34,7 +34,7 @@ The client needs local terminal and authorized filesystem access. To try the dra
 
 ## Manual installation
 
-Clone the repository, review the desired revision and run from the checkout root. Use three existing separate directories: framework, game and private vault.
+Clone the repository, review the desired revision and run from the checkout root. Use three existing directories: separate framework, game and private vault. Reuse an existing vault inside the game with `--allow-nested-vault` on install, update and doctor after reviewing Git/sync privacy.
 
 ```bash
 python -m tools.studio install --target ../my-game --vault ../private-vault --project my-game --host codex

@@ -34,6 +34,8 @@ El cliente necesita terminal local y acceso autorizado a los archivos. Para prob
 
 ## Instalación manual
 
+Si el cofre existente está dentro del juego, reutilízalo con `--allow-nested-vault` en install, update y doctor tras revisar la privacidad de Git y sincronización. El framework debe permanecer separado.
+
 Clona el repositorio, revisa la revisión deseada y ejecuta desde su raíz. Usa tres directorios existentes y separados: framework, juego y bóveda privada.
 
 ```bash

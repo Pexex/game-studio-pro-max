@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import sys
 import tempfile
 
@@ -52,13 +53,36 @@ def current(path):
     return None
 
 
-def roots(target, vault, project, root):
+def roots(target, vault, project, root, *, allow_nested_vault=False):
+    supplied_vault = Path(vault).absolute()
     target, vault, root = (Path(p).resolve(strict=True) for p in (target, vault, root))
     if not all(p.is_dir() for p in (target, vault, root)):
         raise ValueError("Target, private vault and framework must be existing directories")
-    for a, b in ((target, vault), (target, root), (vault, root)):
-        if a.is_relative_to(b) or b.is_relative_to(a):
-            raise ValueError("Use separate, non-nested game, private vault and framework directories")
+    # The framework must remain disjoint; never allow the vault to contain
+    # the game or to be the game root itself.
+    if any(a.is_relative_to(b) or b.is_relative_to(a)
+           for a, b in ((target, root), (vault, root))) or target.is_relative_to(vault):
+        raise ValueError("Framework must be separate; vault cannot equal or contain the game")
+    if vault.is_relative_to(target):
+        if not allow_nested_vault:
+            raise ValueError("Vault is inside the game; explicitly use --allow-nested-vault after reviewing privacy")
+        # Do not allow aliases or overlap with managed definitions or VCS metadata.
+        # Refuse junctions/reparse points on Windows as well as ordinary symlinks.
+        if supplied_vault != vault:
+            raise ValueError("Use the real nested vault path, without links or aliases")
+        relative = vault.relative_to(target)
+        reserved = {".git", ".hg", ".svn", ".codex", ".claude", ".agents",
+                    ".studio-install.json", "studio_start.md"}
+        if any(part.casefold() in reserved for part in relative.parts):
+            raise ValueError("Nested vault overlaps reserved game metadata")
+        cursor = target
+        for part in relative.parts:
+            cursor = cursor / part
+            attrs = getattr(cursor.lstat(), "st_file_attributes", 0)
+            if cursor.is_symlink() or attrs & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400):
+                raise ValueError("Nested vault path must not use symlinks or reparse points")
+    elif allow_nested_vault:
+        raise ValueError("--allow-nested-vault requires an existing vault strictly inside the game")
     project_root = task_path(vault, project, "TASK-" + "0"*32).parent.parent
     if any(p.exists() and not p.is_dir() for p in (project_root, project_root.parent)):
         raise ValueError("Project vault directory is blocked")
@@ -144,8 +168,8 @@ def write_checked(path, raw, expected):
 
 
 def setup(target, vault, project, *, config=None, update=False, apply=False,
-          budget_policy=None, confirm_sha256=None, root=ROOT):
-    target, vault, project_root, root = roots(target, vault, project, root)
+          budget_policy=None, confirm_sha256=None, root=ROOT, allow_nested_vault=False):
+    target, vault, project_root, root = roots(target, vault, project, root, allow_nested_vault=allow_nested_vault)
     previous = manifest(target, project)
     manifest_path = safe_path(target, MANIFEST)
     before_manifest = current(manifest_path)
@@ -183,6 +207,8 @@ def setup(target, vault, project, *, config=None, update=False, apply=False,
     conflicts = [r["path"] for r in rows if r["status"] == "conflict"]
     result = {"status": "blocked" if conflicts or active else "preview", "selection": config,
               "project": project, "files": rows, "conflicts": conflicts,
+              "vault_layout": "nested" if allow_nested_vault else "external",
+              "vault_privacy": "Unverified; review Git tracking, remote and sync settings before applying" if allow_nested_vault else "Unverified",
               "outstanding_reservations": active,
               "state_note": "preserve" if note_before is not None else "create",
               "budget": "configured" if existing_policy is not None else
@@ -194,6 +220,7 @@ def setup(target, vault, project, *, config=None, update=False, apply=False,
     result["preview_sha256"] = digest({
         "target": str(target), "vault": str(vault), "framework": str(root),
         "project": project, "selection": config, "update": update,
+        "allow_nested_vault": allow_nested_vault,
         "manifest_before": before_manifest, "files": rows,
         "state_before": note_before, "state_template": sha(note_raw),
         "budget_before": policy_before,
@@ -227,14 +254,17 @@ def setup(target, vault, project, *, config=None, update=False, apply=False,
     return result
 
 
-def doctor(target, vault, project, *, catalog=None, policy=None, root=ROOT):
-    target, vault, project_root, root = roots(target, vault, project, root)
+def doctor(target, vault, project, *, catalog=None, policy=None, root=ROOT, allow_nested_vault=False):
+    target, vault, project_root, root = roots(target, vault, project, root, allow_nested_vault=allow_nested_vault)
     checks = []
     def add(name, status, detail):
         checks.append({"check": name, "status": status, "detail": detail})
     add("python", "ok" if sys.version_info >= (3, 10) else "blocked", "Python 3.10+ required")
     add("git", "ok" if shutil.which("git") else "optional", "Git recommended for version control")
     add("obsidian", "optional", "Open the private vault in Obsidian if desired; not required")
+    add("vault-layout", "unverified" if allow_nested_vault else "ok",
+        "Nested vault explicitly selected; Git tracking, remote and sync privacy unverified" if allow_nested_vault else
+        "External vault; privacy is not verified")
     previous = None
     try:
         previous = manifest(target, project)
@@ -296,6 +326,8 @@ def main():
         cmd.add_argument("--target", required=True)
         cmd.add_argument("--vault", required=True)
         cmd.add_argument("--project", required=True)
+        cmd.add_argument("--allow-nested-vault", action="store_true",
+                         help="Explicitly reuse an existing vault inside the game; review Git/sync privacy first")
         if name != "doctor":
             cmd.add_argument("--apply", action="store_true")
             cmd.add_argument("--confirm-sha256", help="Require exact previously reviewed preview digest")
@@ -313,12 +345,13 @@ def main():
     try:
         if a.command == "doctor":
             result = doctor(a.target, a.vault, a.project, catalog=read_json(a.catalog) if a.catalog else None,
-                            policy=read_json(a.policy) if a.policy else None)
+                            policy=read_json(a.policy) if a.policy else None,
+                            allow_nested_vault=a.allow_nested_vault)
         else:
             config = selection(a.host, a.profile, a.role, a.skill, a.enable_write) if a.command == "install" else None
             result = setup(a.target, a.vault, a.project, config=config, update=a.command == "update",
                            apply=a.apply, budget_policy=read_json(a.budget_policy) if a.budget_policy else None,
-                           confirm_sha256=a.confirm_sha256)
+                           confirm_sha256=a.confirm_sha256, allow_nested_vault=a.allow_nested_vault)
     except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
         p.exit(2, "Setup refused: %s\n" % exc)
     print(json.dumps(result, ensure_ascii=False, indent=2))
