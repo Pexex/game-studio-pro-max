@@ -10,9 +10,9 @@ Organize specialists with defined roles, reusable skills, persistent Obsidian-co
 
 ## Current status
 
-Release candidate in preparation (draft PR 5): 41 role contracts, 40 skills, 45 domains, 73 mechanics, 32 genres, 16 styles and 19 local read-only MCP tools. Includes Markdown tasks/checkpoints, selective context, reviewed memory, native model/effort selection, local budgets, supervised waves, session observations, Godot lab and managed setup.
+Release candidate in preparation (PRs 5 and 6 merged): 41 role contracts, 40 skills, 45 domains, 73 mechanics, 32 genres, 16 styles and 19 local read-only MCP tools. Includes Markdown tasks/checkpoints, selective context, reviewed memory, native model/effort selection, local budgets, supervised waves, session observations, Godot lab and managed setup.
 
-Live native execution remains unverified. Roles are contracts, not running processes. The framework does not call inference APIs or control client permissions or billing. To try the unmerged version, explicitly select branch `feat/godot-platformer-inventory` and review the commit.
+Live native execution remains unverified. Roles are contracts, not running processes. The framework does not call inference APIs or control client permissions or billing. To try the merged version, use an approved revision of `main`.
 
 ## How it works
 
@@ -30,7 +30,9 @@ Open your game in Codex, Claude Code or Antigravity and ask:
 
 > Install Game Studio Pro Max from https://github.com/Pexex/game-studio-pro-max. Read INSTALL.md at the revision I approve, use only the current client and show the preview before applying. Do not change global permissions or install paid services.
 
-The client needs local terminal and authorized filesystem access. To try the draft PR, explicitly request branch `feat/godot-platformer-inventory`. See [assisted installation guide](INSTALL.md). This is not a marketplace plugin or silent installer.
+The client needs local terminal and authorized filesystem access. Choose an approved revision before installing. See [assisted installation guide](INSTALL.md). This is not a marketplace plugin or silent installer.
+
+[Prompt library](docs/PROMPTS.en.md) — installation, configuration, pilot, resume and update.
 
 ## Manual installation
 

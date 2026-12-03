@@ -10,9 +10,9 @@ Organiza especialistas con funciones definidas, skills reutilizables, memoria pe
 
 ## Estado actual
 
-Versión candidata en preparación (PR 5 en borrador): 41 contratos de roles, 40 skills, 45 dominios, 73 mecánicas, 32 géneros, 16 estilos y 19 herramientas MCP locales de solo lectura. Incluye tareas y checkpoints Markdown, contexto selectivo, memoria revisada, selección de modelo/esfuerzo nativo, presupuesto local, oleadas supervisadas, observaciones de sesión, laboratorio Godot e instalación gestionada.
+Versión candidata en preparación (PRs 5 y 6 integrados): 41 contratos de roles, 40 skills, 45 dominios, 73 mecánicas, 32 géneros, 16 estilos y 19 herramientas MCP locales de solo lectura. Incluye tareas y checkpoints Markdown, contexto selectivo, memoria revisada, selección de modelo/esfuerzo nativo, presupuesto local, oleadas supervisadas, observaciones de sesión, laboratorio Godot e instalación gestionada.
 
-La ejecución nativa sigue sin validación práctica. Los roles son contratos, no procesos activos. El framework no llama a APIs de inferencia ni controla permisos o facturación del cliente. Para probar la versión sin integrar, selecciona explícitamente la rama `feat/godot-platformer-inventory` y revisa el commit.
+La ejecución nativa sigue sin validación práctica. Los roles son contratos, no procesos activos. El framework no llama a APIs de inferencia ni controla permisos o facturación del cliente. Para probar la versión integrada, usa una revisión aprobada de `main`.
 
 ## Cómo funciona
 
@@ -30,13 +30,15 @@ Abre tu juego en Codex, Claude Code o Antigravity y solicita:
 
 > Instala Game Studio Pro Max desde https://github.com/Pexex/game-studio-pro-max. Lee INSTALL.md en la revisión que apruebe, usa solo el cliente actual y muestra la vista previa antes de aplicar. No cambies permisos globales ni instales servicios de pago.
 
-El cliente necesita terminal local y acceso autorizado a los archivos. Para probar el PR en borrador, solicita explícitamente la rama `feat/godot-platformer-inventory`. Consulta la [guía de instalación asistida](INSTALL.md). No es un plugin de marketplace ni una instalación silenciosa.
+El cliente necesita terminal local y acceso autorizado a los archivos. Elige una revisión aprobada antes de instalar. Consulta la [guía de instalación asistida](INSTALL.md). No es un plugin de marketplace ni una instalación silenciosa.
+
+[Biblioteca de prompts](docs/PROMPTS.es.md) — instalación, configuración, piloto, reanudación y actualización.
 
 ## Instalación manual
 
 Si el cofre existente está dentro del juego, reutilízalo con `--allow-nested-vault` en install, update y doctor tras revisar la privacidad de Git y sincronización. El framework debe permanecer separado.
 
-Clona el repositorio, revisa la revisión deseada y ejecuta desde su raíz. Usa tres directorios existentes y separados: framework, juego y bóveda privada.
+Clona el repositorio, revisa la revisión deseada y ejecuta desde su raíz. Usa tres directorios existentes: framework separado, juego y bóveda privada.
 
 ```bash
 python -m tools.studio install --target ../mi-juego --vault ../boveda-privada --project mi-juego --host codex

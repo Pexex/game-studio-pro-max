@@ -1,0 +1,63 @@
+# Biblioteca de prompts — Game Studio Pro Max
+
+[Português](PROMPTS.md) · [English](PROMPTS.en.md) · [Español](PROMPTS.es.md)
+
+Copie um bloco por etapa no cliente de IA que tem acesso autorizado ao projeto. Substitua os campos entre colchetes por valores aprovados. Os prompts não concedem permissões, não provam execução e não substituem o protocolo oficial. Escolha o perfil pilot por padrão; all é opcional. Use somente o cliente atual e ferramentas gratuitas, respeitando os limites da assinatura.
+
+## 1. Instalação assistida
+
+```text
+Instale o Game Studio Pro Max de https://github.com/Pexex/game-studio-pro-max na revisão que eu aprovar. Leia INSTALL.md. Identifique o cliente atual, raiz do jogo, slug do projeto, cofre existente e checkout externo do framework. Use o perfil pilot, ou all se eu solicitar. Preserve arquivos e configurações, não habilite escrita dos agentes sem autorização e não utilize APIs pagas. Mostre a prévia e o preview_sha256; aguarde minha aprovação antes de aplicar com o digest exato. Execute doctor e informe os códigos de saída, conflitos e limitações. Não altere o código do jogo.
+```
+
+## 2. Reutilizar cofre existente
+
+```text
+Reutilize o cofre Obsidian existente. Não crie outro cofre, não mova, renomeie, copie ou sobrescreva notas ou configurações. Se ele estiver estritamente dentro do jogo, verifique a exposição no Git e na sincronização, peça autorização explícita e use --allow-nested-vault no install, update e doctor. Mantenha o framework separado. Proponha links da State.md para os índices, decisões, pendências e histórico já existentes; não substitua uma State.md existente. Use os caminhos relativos das notas como fontes explícitas de contexto. Compare hashes dos arquivos existentes antes e depois, se autorizado. Informe alterações e limitações.
+```
+
+## 3. Configuração operacional
+
+```text
+Leia STUDIO_START.md, docs/NATIVE_MODEL_DISCOVERY.md, docs/TOKEN_GOVERNOR.md e docs/STUDIO_DIRECTOR_RUNTIME.md na revisão instalada. Atue como Studio Director. Identifique modelos e esforços observados no cliente atual: no Codex, use discover-codex se autorizado; nos demais, importe o seletor observado conforme a documentação. Não invente identificadores, direitos de uso, custos ou métricas. Proponha mapeamento dos perfis T0–T4 e política de pares autorizados, priorizando suficiência e custo relativo; peça aprovação antes de gravar. Proponha orçamento cumulativo por projeto, tarefa, função e tentativa com reserva para revisão, sem valores presumidos ou reset automático. Guarde catálogo, política e ledger em local privado conforme a documentação. Execute doctor com os arquivos aprovados, informe pendências e diferencie metadados de execução validada. Não inicie tarefas nem altere o jogo.
+```
+
+## 4. Diagnóstico inicial do jogo
+
+```text
+Atue como Studio Director. Faça uma leitura autorizada e limitada da arquitetura, tecnologias, estado e mecânicas do projeto. Utilize o State.md e somente as notas necessárias. Selecione a menor equipe e skills suficientes; identifique riscos, inconsistências, oportunidades e proponha backlog priorizado com critérios de aceitação. Diferencie recomendações de delegações realmente executadas; não simule agentes como se fossem processos reais. Não altere código, não reserve nem execute trabalho sem aprovação.
+```
+
+## 5. Primeiro piloto controlado
+
+```text
+Leia docs/PILOT_PROTOCOL.md e docs/STUDIO_DIRECTOR_RUNTIME.md. Proponha uma tarefa pequena [objetivo], com baseline, escopo, critérios de aceitação, especialista e revisor distinto. Use uma cópia/worktree descartável quando houver edição. Apresente fontes de contexto, modelo/esforço observado e autorizado, orçamento e prévia do pacote/onda; aguarde aprovação. Reserve somente após aprovação e verificação de capacidade. Se o cliente não puder delegar ou aplicar as configurações, informe o bloqueio e ofereça handoff manual explícito. Registre evidências, testes, revisão independente e discrepâncias; confirme que a sessão nativa terminou antes de liquidar a reserva. Use consumo real por tentativa somente se observável, senão deixe desconhecido. Não faça merge, deploy ou aceite automático.
+```
+
+## 6. Retomar sessão
+
+```text
+Leia STUDIO_START.md, State.md e o checkpoint relevante. Revalide revisão do jogo, tarefa, dependências, permissões, catálogo/política e reservas pendentes. Resuma fatos, decisões, bloqueios e próximo passo; não trate o checkpoint como aprovação vigente. Não carregue o cofre inteiro. Solicite aprovação para novas ações materiais e não repita trabalho já comprovado.
+```
+
+## 7. Atualizar o framework
+
+```text
+Verifique a origem e revisão atual do checkout externo. Proponha a revisão de destino e aguarde aprovação; não faça reset ou sobrescreva alterações locais. Execute update em prévia, com --allow-nested-vault se aplicável, e preserve a seleção existente. Não aplique se houver conflito ou reserva ativa. Mostre o digest e aguarde aprovação; aplique com --confirm-sha256, execute doctor e compare integridade. Não exclua arquivos retirados nem altere o jogo.
+```
+
+## 8. Relatar falha ou resultado do piloto
+
+```text
+Registre revisão do framework, host, plataforma, perfil, comando sanitizado, código de saída, resultado esperado/observado, contagens de arquivos, testes, bloqueios e evidências disponíveis. Separe configuração, instalação, delegação real, qualidade e consumo de tokens. Informe o que não foi verificado. Remova nomes de conta, caminhos privados, conteúdo do jogo, segredos e dados de sessão antes de compartilhar no repositório público. Não alegue economia de tokens sem comparação válida.
+```
+
+## 9. Calibração de delegação, raciocínio e orçamento
+
+```text
+Atue como Studio Director. Audite os registros privados do piloto já concluído sem repetir as delegações. Distinga agente instalado, sessão nativa realmente executada, modelo/esforço solicitado, configuração efetiva comprovada e consumo por tentativa observado. Marque como desconhecido o que não puder verificar. Compare os valores reservados, contabilizados por falta de telemetria e efetivamente medidos; inclua tentativas, revisões e overhead do coordenador quando observável, sem transformar caracteres em tokens reais. Verifique se mudanças de política e reservas de revisão tiveram aprovação explícita. Não apague o ledger, não libere contabilização histórica sem mecanismo documentado e não altere o orçamento ou os ranks automaticamente.
+
+Proponha um experimento limitado, sem escrita no jogo, com uma tarefa real pequena e critérios objetivos, um especialista e um revisor distinto. Escolha candidatos observados e autorizados de menor capacidade suficiente; explique as razões de escolha, escalada e custo relativo, sem inferir capacidade pelos nomes dos modelos. Para comparar pares, mantenha baseline, contexto, critérios, host e ferramentas equivalentes, isole sessões e use a mesma rubrica. Se configurações efetivas ou tokens não forem observáveis, limite a conclusão à qualidade, evidências e volume de contexto; não alegue economia de tokens. Mostre o orçamento incremental proposto, prévias, reservas de revisão e condições de parada. Aguarde aprovação antes de modificar política, reservar ou executar. Registre resultados privados, não faça merge ou altere o jogo.
+```
+
+[INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
