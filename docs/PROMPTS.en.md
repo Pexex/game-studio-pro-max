@@ -78,4 +78,10 @@ Use a complete private export for one thread and dispatch following docs/NATIVE_
 Inspect budget policy and the Governor report. If legacy, first propose adoption of current values without ratifying historical changes. Then prepare a private schema-1 proposal with justification, before/after values, remaining allowance and review protection impact. Preview; wait for specific producer approval and use the exact digest and unique approval reference. Do not edit policy.json manually, reset the ledger, launch agents or apply without approval. Report authentication limitations and retain private backups.
 ```
 
+## 13. Execute deterministic T0 operations
+
+```text
+Before requesting native inference, classify the work. Read docs/DETERMINISTIC_EXECUTOR.md and use python -m tools.studio t0 for supported operations with approved private inputs and explicit scope. Keep hashes, read-only status, budget, telemetry and structural validation in the controller. Give specialists only the compact brief and necessary evidence. Structural validation is not acceptance. Do not run arbitrary generated commands, change state or policy, or launch agents without approval. Report blockers.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
