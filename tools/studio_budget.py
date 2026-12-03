@@ -147,7 +147,8 @@ def state(vault, project):
         if directory.exists():
             raise ValueError("Budget directory exists but policy is missing; restore it")
         return None, []
-    policy = validate_policy(load(policy_path))
+    from tools.studio_policy_governance import active_policy
+    policy = active_policy(load(policy_path))
     rows = validate_ledger(load(ledger_path)) if ledger_path.exists() else []
     return policy, rows
 
@@ -210,7 +211,11 @@ def report(vault, project, task_id=None):
     if task_id is not None:
         read(task_path(vault, project, task_id))
         rows = [r for r in rows if r["task_id"] == task_id]
+    from tools.studio_policy_governance import governance_summary
+    _, policy_path, _, _ = paths(vault, project)
+    governance = governance_summary(load(policy_path)) if policy is not None else {"status": "unconfigured"}
     return {"enabled": policy is not None, "task_id": task_id, "policy": policy,
+            "policy_governance": governance,
             "totals": totals(rows), "by_role": {role: totals([r for r in rows if r["role"] == role])
                                                for role in sorted({r["role"] for r in rows})},
             "authorization": "none",
@@ -360,6 +365,13 @@ def main():
     rec.add_argument("--actor")
     rec.add_argument("--confirm-sha256")
     rec.add_argument("--approval-ref", help="Private reference to explicit producer approval")
+    gov = sub.add_parser("policy", help="Inspect or propose an approved policy change")
+    gov.add_argument("--input", type=Path, help="Proposed plain schema-1 budget policy")
+    gov.add_argument("--reason", help="Reason for adoption or change")
+    gov.add_argument("--apply", action="store_true")
+    gov.add_argument("--actor")
+    gov.add_argument("--confirm-sha256")
+    gov.add_argument("--approval-ref")
     a = p.parse_args()
     try:
         if a.command == "report":
@@ -368,6 +380,16 @@ def main():
             result = reserve(a.vault, a.project, load(a.packet))
         elif a.command == "settle":
             result = settle(a.vault, a.project, a.dispatch_id, a.outcome, a.total_tokens)
+        elif a.command == "policy":
+            from tools.studio_policy_governance import change_policy, inspect_policy
+            if a.input is None:
+                if any(x is not None for x in (a.reason, a.actor, a.confirm_sha256, a.approval_ref)) or a.apply:
+                    raise ValueError("Policy change arguments require --input")
+                result = inspect_policy(a.vault, a.project)
+            else:
+                result = change_policy(a.vault, a.project, a.input, reason=a.reason,
+                                       apply=a.apply, actor=a.actor, confirm_sha256=a.confirm_sha256,
+                                       approval_ref=a.approval_ref)
         else:
             from tools.studio_reconciliation import reconcile
             result = reconcile(a.vault, a.project, a.input, apply=a.apply, actor=a.actor,

@@ -72,4 +72,10 @@ Usa herramientas deterministas locales para preparar una exportación privada de
 Usa una exportación privada completa de un único hilo y dispatch según docs/NATIVE_TELEMETRY.md y docs/TOKEN_GOVERNOR.md. Confirma atribución exclusiva, línea base, cierre y ausencia de reservas pendientes. Previsualiza budget reconcile; muestra saldo anterior y posterior, evidencias y digest. No cambies política, borres historial ni inicies agentes. Espera aprobación específica del productor antes de aplicar con digest exacto y referencia privada. Verifica informe e integridad; registra excesos completos sin confundir corrección con facturación o límite nativo.
 ```
 
+## 12. Gobernar cambios de presupuesto
+
+```text
+Inspecciona budget policy y el informe del Governor. Si es legado, propone primero adoptar los valores actuales sin ratificar cambios históricos. Luego prepara una propuesta privada schema 1 con justificación, valores anteriores y posteriores, saldo e impacto sobre la reserva de revisión. Previsualiza; espera aprobación específica del productor y usa digest exacto y referencia única. No edites policy.json manualmente, reinicies registro, inicies agentes ni apliques sin aprobación. Informa limitaciones de autenticación y conserva copias privadas.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

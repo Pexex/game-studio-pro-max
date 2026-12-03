@@ -72,4 +72,10 @@ Use deterministic local tools to prepare a private Codex v2 usage notification e
 Use a complete private export for one thread and dispatch following docs/NATIVE_TELEMETRY.md and docs/TOKEN_GOVERNOR.md. Confirm unique attribution, baseline, stop and no outstanding reservations. Preview budget reconcile; show before/after balance, evidence and digest. Do not change policy, erase history or launch agents. Wait for specific producer approval before applying with exact digest and private approval reference. Verify report and integrity; report overruns in full without treating the correction as billing or a native cap.
 ```
 
+## 12. Govern budget changes
+
+```text
+Inspect budget policy and the Governor report. If legacy, first propose adoption of current values without ratifying historical changes. Then prepare a private schema-1 proposal with justification, before/after values, remaining allowance and review protection impact. Preview; wait for specific producer approval and use the exact digest and unique approval reference. Do not edit policy.json manually, reset the ledger, launch agents or apply without approval. Report authentication limitations and retain private backups.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

@@ -10,6 +10,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Optional governed budget policy adoption and digest-approved policy changes with atomic active values/history, explicit review-reserve disclosure and legacy compatibility.
+
 - Historical unknown-usage reconciliation from selected Codex telemetry evidence, with producer-approved preview, atomic version 2 ledger amendments and preserved original reservations/outcomes.
 
 - Compact specialist brief export (PR 8) and offline Codex v2 telemetry inspection from selected private exports; no ledger mutation or live monitoring.
