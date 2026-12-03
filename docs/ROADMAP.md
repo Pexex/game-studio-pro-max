@@ -159,3 +159,6 @@
 
 - [x] T0 controller candidate: seven fixed read-only operations, compact outputs and explicit file verification.
 - [ ] Context Governor: measure and constrain framework-side context/outputs; native overhead remains separate.
+
+- [x] Context Governor candidate: per-dispatch pack/brief/source/result limits, exact worker brief measurements, pre-reservation and handoff checks.
+- [ ] Native tool exposure, request monitoring and measured comparison remain pending.

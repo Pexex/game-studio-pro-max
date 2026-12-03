@@ -84,4 +84,10 @@ Inspecciona budget policy y el informe del Governor. Si es legado, propone prime
 Antes de solicitar inferencia nativa, clasifica el trabajo. Consulta docs/DETERMINISTIC_EXECUTOR.md y usa python -m tools.studio t0 para operaciones soportadas con entradas privadas autorizadas y alcance explícito. Mantén hashes, estado de solo lectura, presupuesto, telemetría y validación estructural en el controlador. Entrega solo el brief compacto y evidencias necesarias. Validación estructural no es aceptación. No ejecutes comandos arbitrarios generados, cambies estado o política ni inicies agentes sin aprobación. Informa bloqueos.
 ```
 
+## 14. Gobernar el contexto del especialista
+
+```text
+Consulta docs/CONTEXT_GOVERNOR.md. Propón context_limits por tarea según perfil y evidencias necesarias. Muestra vista previa compacta con caracteres, bytes, fuentes obligatorias/opcionales y digest del brief completo. No reserves si se superan límites; no elimines evidencias obligatorias ni aumentes límites automáticamente. Tras aprobación usa solo el brief compacto, verifica tamaño y digest e inspecciona resultado sin truncar. Separa tamaño del framework, sobrecarga nativa desconocida y tokens medidos. No inicies agentes sin autorización.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

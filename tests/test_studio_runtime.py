@@ -231,3 +231,46 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(current["active_attempt_count"], 1)
         self.assertEqual(current["active_attempts"][0]["dispatch_id"], bundle["wave"]["packets"][0]["dispatch_id"])
         self.assertEqual(current["actions"][0]["action"], "reconcile-native-session")
+
+    def limited(self, **kwargs):
+        request = self.request()
+        limits = dict(max_pack_chars=10000, max_brief_bytes=50000,
+                      max_sources=20, max_result_bytes=5000) | kwargs
+        request["tasks"][0]["context_limits"] = limits
+        return plan_wave(self.vault, self.project, request, catalog=self.catalog, policy=self.policy)
+
+    def test_context_governor_preflight_and_binding(self):
+        bundle = self.limited()
+        packet = bundle["wave"]["packets"][0]
+        self.assertEqual(packet["context_governor"]["status"], "within-framework-limits")
+        self.assertLessEqual(packet["contract"]["context_chars"], 10000)
+        self.assertFalse(self.ledger.exists())
+        self.assertEqual(bundle, self.limited())
+        changed = copy.deepcopy(bundle)
+        changed["wave"]["request"]["tasks"][0]["context_limits"]["max_sources"] = 19
+        changed["wave_sha256"] = digest(changed["wave"])
+        with self.assertRaises(ValueError):
+            self.reserve(changed)
+        self.assertFalse(self.ledger.exists())
+        self.reserve(bundle)
+
+    def test_context_governor_blocks_before_reservation(self):
+        for limits in ({"max_sources": 1}, {"max_brief_bytes": 1000}, {"max_pack_chars": 1000}):
+            with self.subTest(limits=limits), self.assertRaises(ValueError):
+                self.limited(**limits)
+            self.assertFalse(self.ledger.exists())
+
+    def test_context_governor_rejects_invalid_limit(self):
+        for value in (True, -1, 200001):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.limited(max_pack_chars=value)
+
+    def test_context_governor_result_bytes_not_truncated(self):
+        bundle = self.limited(max_result_bytes=512)
+        self.reserve(bundle)
+        result = self.result(bundle)
+        result["summary"] = "é"*300
+        checked = self.inspect(bundle, result)
+        self.assertIn("result-byte-limit-exceeded", checked["issues"])
+        self.assertNotIn("completed", checked["allowed_outcomes"])
+        self.settle(bundle, result, outcome="failed")
