@@ -52,4 +52,12 @@ Verifique a origem e revisão atual do checkout externo. Proponha a revisão de 
 Registre revisão do framework, host, plataforma, perfil, comando sanitizado, código de saída, resultado esperado/observado, contagens de arquivos, testes, bloqueios e evidências disponíveis. Separe configuração, instalação, delegação real, qualidade e consumo de tokens. Informe o que não foi verificado. Remova nomes de conta, caminhos privados, conteúdo do jogo, segredos e dados de sessão antes de compartilhar no repositório público. Não alegue economia de tokens sem comparação válida.
 ```
 
+## 9. Calibração de delegação, raciocínio e orçamento
+
+```text
+Atue como Studio Director. Audite os registros privados do piloto já concluído sem repetir as delegações. Distinga agente instalado, sessão nativa realmente executada, modelo/esforço solicitado, configuração efetiva comprovada e consumo por tentativa observado. Marque como desconhecido o que não puder verificar. Compare os valores reservados, contabilizados por falta de telemetria e efetivamente medidos; inclua tentativas, revisões e overhead do coordenador quando observável, sem transformar caracteres em tokens reais. Verifique se mudanças de política e reservas de revisão tiveram aprovação explícita. Não apague o ledger, não libere contabilização histórica sem mecanismo documentado e não altere o orçamento ou os ranks automaticamente.
+
+Proponha um experimento limitado, sem escrita no jogo, com uma tarefa real pequena e critérios objetivos, um especialista e um revisor distinto. Escolha candidatos observados e autorizados de menor capacidade suficiente; explique as razões de escolha, escalada e custo relativo, sem inferir capacidade pelos nomes dos modelos. Para comparar pares, mantenha baseline, contexto, critérios, host e ferramentas equivalentes, isole sessões e use a mesma rubrica. Se configurações efetivas ou tokens não forem observáveis, limite a conclusão à qualidade, evidências e volume de contexto; não alegue economia de tokens. Mostre o orçamento incremental proposto, prévias, reservas de revisão e condições de parada. Aguarde aprovação antes de modificar política, reservar ou executar. Registre resultados privados, não faça merge ou altere o jogo.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

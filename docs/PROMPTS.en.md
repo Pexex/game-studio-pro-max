@@ -52,4 +52,12 @@ Verify origin and revision of the external checkout. Propose target revision and
 Record framework revision, host, platform, profile, sanitized command, exit code, expected/observed result, file counts, tests, blockers and available evidence. Separate configuration, installation, actual delegation, quality and token usage. State what was not verified. Remove account names, private paths, game contents, secrets and session data before sharing publicly. Do not claim token savings without a valid comparison.
 ```
 
+## 9. Calibrate delegation, reasoning and budget
+
+```text
+Act as Studio Director. Audit private records of the completed pilot without repeating delegations. Distinguish installed agent, actual native session, requested model/effort, verified effective settings and observed per-attempt usage. Mark unverifiable values unknown. Compare reserved amounts, amounts accounted for due to missing telemetry and measured usage; include attempts, reviews and coordinator overhead when observable, without converting characters into actual tokens. Check explicit approval for policy and review-reserve changes. Do not erase the ledger, release historical accounting without a documented mechanism, or change allowances or ranks automatically.
+
+Propose a bounded read-only experiment with one small real task, objective acceptance criteria, one specialist and a distinct reviewer. Choose observed authorized candidates of the lowest sufficient capability; explain selection, escalation and relative cost without inferring capability from model names. For pair comparisons, keep baseline, context, criteria, host and tools equivalent, isolate sessions and use the same rubric. If effective settings or token usage cannot be observed, limit conclusions to quality, evidence and context volume; do not claim token savings. Present the proposed incremental budget, previews, review reserves and stop conditions. Wait for approval before changing policy, reserving or executing. Record results privately; do not merge or modify the game.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

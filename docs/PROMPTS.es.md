@@ -52,4 +52,12 @@ Verifica origen y revisión del checkout externo. Propón revisión de destino y
 Registra revisión del framework, cliente, plataforma, perfil, comando anonimizado, código de salida, resultado esperado/observado, recuento de archivos, pruebas, bloqueos y evidencias. Separa configuración, instalación, delegación real, calidad y consumo de tokens. Indica lo no verificado. Elimina nombres de cuenta, rutas privadas, contenido del juego, secretos y datos de sesión antes de compartir públicamente. No afirmes ahorros de tokens sin comparación válida.
 ```
 
+## 9. Calibrar delegación, razonamiento y presupuesto
+
+```text
+Actúa como Studio Director. Audita los registros privados del piloto completado sin repetir delegaciones. Distingue agente instalado, sesión nativa ejecutada, modelo/esfuerzo solicitado, ajustes efectivos comprobados y consumo por intento observado. Marca como desconocido lo que no pueda verificarse. Compara reservas, importes contabilizados por falta de telemetría y consumo medido; incluye intentos, revisiones y sobrecarga del coordinador cuando sea observable, sin convertir caracteres en tokens reales. Comprueba aprobación explícita de cambios de política y reservas de revisión. No borres el registro, liberes contabilización histórica sin mecanismo documentado ni cambies presupuestos o rangos automáticamente.
+
+Propón un experimento limitado de solo lectura con una tarea real pequeña, criterios objetivos, un especialista y un revisor distinto. Selecciona candidatos observados y autorizados de menor capacidad suficiente; explica elección, escalada y coste relativo sin deducir capacidad de los nombres. Para comparar pares, conserva línea base, contexto, criterios, cliente y herramientas equivalentes, aísla sesiones y usa la misma rúbrica. Si no se observan ajustes efectivos o tokens, limita las conclusiones a calidad, evidencias y volumen de contexto; no afirmes ahorros de tokens. Presenta presupuesto incremental propuesto, vistas previas, reservas de revisión y condiciones de parada. Espera aprobación antes de cambiar política, reservar o ejecutar. Registra resultados en privado; no hagas merge ni modifiques el juego.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
