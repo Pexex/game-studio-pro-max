@@ -10,9 +10,9 @@ Organize especialistas com cargos definidos, skills reutilizáveis, memória per
 
 ## Estado atual
 
-Versão candidata em preparação (PR 5 em rascunho): 41 contratos de agentes, 40 skills, 45 domínios, 73 mecânicas, 32 gêneros, 16 estilos e 19 ferramentas MCP locais de somente leitura. Inclui tarefas e checkpoints Markdown, contexto seletivo, memória revisada, seleção de modelo/esforço por cliente, orçamento local, ondas supervisionadas, observações de sessão, laboratório Godot e instalação gerenciada.
+Versão candidata em preparação (PRs 5 e 6 integrados): 41 contratos de agentes, 40 skills, 45 domínios, 73 mecânicas, 32 gêneros, 16 estilos e 19 ferramentas MCP locais de somente leitura. Inclui tarefas e checkpoints Markdown, contexto seletivo, memória revisada, seleção de modelo/esforço por cliente, orçamento local, ondas supervisionadas, observações de sessão, laboratório Godot e instalação gerenciada.
 
-A execução nativa continua sem validação prática. Os agentes são contratos, não processos em execução. O framework não chama APIs de inferência nem controla permissões ou cobrança do cliente. Para experimentar esta versão ainda não integrada, escolha explicitamente a branch `feat/godot-platformer-inventory` e revise o commit.
+A execução nativa continua sem validação prática. Os agentes são contratos, não processos em execução. O framework não chama APIs de inferência nem controla permissões ou cobrança do cliente. Para experimentar a versão integrada, use uma revisão aprovada da `main`.
 
 ## Como funciona
 
@@ -30,7 +30,9 @@ Abra seu projeto no Codex, Claude Code ou Antigravity e envie:
 
 > Instale o Game Studio Pro Max de https://github.com/Pexex/game-studio-pro-max. Leia INSTALL.md na revisão que eu aprovar, use apenas o cliente atual e me mostre a prévia antes de aplicar. Não altere permissões globais nem instale serviços pagos.
 
-O cliente precisa ter terminal e acesso autorizado aos arquivos locais. Para testar o PR em rascunho, peça explicitamente a branch `feat/godot-platformer-inventory`. Veja [guia de instalação assistida](INSTALL.md). Não é um plugin de marketplace nem uma instalação silenciosa.
+O cliente precisa ter terminal e acesso autorizado aos arquivos locais. Escolha uma revisão aprovada antes de instalar. Veja [guia de instalação assistida](INSTALL.md). Não é um plugin de marketplace nem uma instalação silenciosa.
+
+[Biblioteca de prompts](docs/PROMPTS.md) — instalação, configuração, piloto, retomada e atualização.
 
 ## Instalação manual
 

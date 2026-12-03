@@ -10,6 +10,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Trilingual copy-ready prompt library for supervised installation, existing vault reuse, operational configuration, assessment, pilot, session resume, update and reporting.
+
 - Portable specialist contracts, domain routing, reusable game design skills, genre/style catalog, mechanics composition, anti-pattern reviews and local simulations.
 - Obsidian-compatible task lifecycle, checkpoints, context packs, bounded retrieval, approved memory and source provenance.
 - Godot reference library and integration planner, with ten example scenes and offline validation.

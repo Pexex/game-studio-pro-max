@@ -1,0 +1,55 @@
+# Prompt library — Game Studio Pro Max
+
+[Português](PROMPTS.md) · [English](PROMPTS.en.md) · [Español](PROMPTS.es.md)
+
+Copy one block per stage into the authorized local AI client. Replace bracketed fields with approved values. Prompts neither grant permissions nor prove execution; follow the official protocol. Default to pilot; all is optional. Use only the current client and free tools, respecting subscription limits.
+
+## 1. Assisted installation
+
+```text
+Install Game Studio Pro Max from https://github.com/Pexex/game-studio-pro-max at the revision I approve. Read INSTALL.md. Identify the current client, game root, project slug, existing vault and external framework checkout. Use pilot, or all if I request it. Preserve files and settings, do not enable agent writes without approval or use paid APIs. Show the preview and preview_sha256; wait for approval before applying with the exact digest. Run doctor and report exit codes, conflicts and limitations. Do not change game source.
+```
+
+## 2. Reuse an existing vault
+
+```text
+Reuse the existing Obsidian vault. Do not create another vault, move, rename, copy or overwrite notes or settings. If strictly inside the game, review Git and sync exposure, obtain explicit consent and use --allow-nested-vault for install, update and doctor. Keep the framework separate. Propose State.md links to existing indexes, decisions, backlog and regression history; do not replace an existing State.md. Use vault-relative note paths as explicit context sources. Compare existing file hashes before and after if authorized. Report changes and limitations.
+```
+
+## 3. Operational configuration
+
+```text
+Read STUDIO_START.md, docs/NATIVE_MODEL_DISCOVERY.md, docs/TOKEN_GOVERNOR.md and docs/STUDIO_DIRECTOR_RUNTIME.md at the installed revision. Act as Studio Director. Identify observed models and effort in the current client: for Codex use discover-codex if authorized; for others import the observed picker as documented. Do not invent identifiers, entitlements, costs or metrics. Propose T0–T4 mappings and authorized pair policy, prioritizing sufficiency and relative cost; request approval before writing. Propose cumulative project, task, role and attempt allowances with review reserve, no presumed amounts or automatic reset. Keep catalog, policy and ledger private as documented. Run doctor with approved files, report outstanding actions and distinguish metadata from validated execution. Do not start tasks or change game source.
+```
+
+## 4. Initial game assessment
+
+```text
+Act as Studio Director. Perform an authorized, bounded review of project architecture, technology, state and mechanics. Use State.md and only relevant notes. Select the smallest sufficient team and skills; identify risks and opportunities and propose a prioritized backlog with acceptance criteria. Distinguish recommendations from actual delegation; do not simulate agents as real processes. Do not modify code, reserve or execute work without approval.
+```
+
+## 5. First controlled pilot
+
+```text
+Read docs/PILOT_PROTOCOL.md and docs/STUDIO_DIRECTOR_RUNTIME.md. Propose a small task [objective], baseline, scope, acceptance criteria, owner and distinct reviewer. Use a disposable copy/worktree for edits. Present context sources, observed authorized model/effort, budget and packet/wave preview; wait for approval. Reserve only after approval and admission checks. If native delegation or settings cannot be applied, report the blocker and offer explicit manual handoff. Record evidence, tests, independent review and discrepancies; confirm native session stopped before settlement. Use actual per-attempt usage only if observable; otherwise leave unknown. No automatic merge, deployment or acceptance.
+```
+
+## 6. Resume a session
+
+```text
+Read STUDIO_START.md, State.md and relevant checkpoint. Revalidate game revision, task, dependencies, permissions, catalog/policy and outstanding reservations. Summarize facts, decisions, blockers and next step; never treat checkpoint as current approval. Do not load the entire vault. Obtain approval for new material actions and avoid repeating proven work.
+```
+
+## 7. Update the framework
+
+```text
+Verify origin and revision of the external checkout. Propose target revision and wait for approval; do not reset or overwrite local changes. Preview update with --allow-nested-vault if applicable and preserve existing selection. Do not apply with conflicts or active reservations. Show digest and wait for approval; apply with --confirm-sha256, run doctor and compare integrity. Do not delete retired files or change the game.
+```
+
+## 8. Report a failure or pilot result
+
+```text
+Record framework revision, host, platform, profile, sanitized command, exit code, expected/observed result, file counts, tests, blockers and available evidence. Separate configuration, installation, actual delegation, quality and token usage. State what was not verified. Remove account names, private paths, game contents, secrets and session data before sharing publicly. Do not claim token savings without a valid comparison.
+```
+
+[INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
