@@ -10,6 +10,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Seven bounded read-only T0 controller operations for task/wave/budget/brief/result/telemetry summaries and explicit file integrity checks.
+
 - Optional governed budget policy adoption and digest-approved policy changes with atomic active values/history, explicit review-reserve disclosure and legacy compatibility.
 
 - Historical unknown-usage reconciliation from selected Codex telemetry evidence, with producer-approved preview, atomic version 2 ledger amendments and preserved original reservations/outcomes.
@@ -21,7 +23,7 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 - Portable specialist contracts, domain routing, reusable game design skills, genre/style catalog, mechanics composition, anti-pattern reviews and local simulations.
 - Obsidian-compatible task lifecycle, checkpoints, context packs, bounded retrieval, approved memory and source provenance.
 - Godot reference library and integration planner, with ten example scenes and offline validation.
-- Local read-only MCP hub (19 tools) and unified CLI (28 commands).
+- Local read-only MCP hub (19 tools) and unified CLI (29 commands).
 - Adaptive model/effort advisory router, host-specific catalog and policy, structured task handoff, token governor, parallel wave planning and reviewed optimization observations.
 - Supervised Studio Director runtime and manual native session handoff/receipt bridge for Codex, Claude Code and Antigravity.
 - Project-local installation, update and doctor with managed hashes and optional exact preview digest confirmation; client-assisted installation guide and three-language READMEs.

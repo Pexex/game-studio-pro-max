@@ -156,3 +156,6 @@
 
 - [x] Optional budget policy governance candidate: explicit adoption, exact preview, separate approval, atomic active policy and history.
 - [ ] Validate migration and actual private approvals in native pilot; evaluate mandatory enforcement and native model policy governance.
+
+- [x] T0 controller candidate: seven fixed read-only operations, compact outputs and explicit file verification.
+- [ ] Context Governor: measure and constrain framework-side context/outputs; native overhead remains separate.

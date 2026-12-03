@@ -78,4 +78,10 @@ Use o export privado completo de uma única thread e dispatch conforme docs/NATI
 Inspecione budget policy e o relatório do Governor. Se a política for legada, proponha primeiro adoção dos valores atuais, sem ratificar mudanças anteriores. Depois prepare um arquivo privado de proposta schema 1, com justificativa, valores anteriores e posteriores, impacto no saldo e reservas de revisão. Execute a prévia; aguarde aprovação específica do produtor e use digest exato e referência única. Não altere manualmente policy.json, não reinicie ledger, não inicie agentes e não aplique sem aprovação. Informe limitações de autenticação e preserve backups privados.
 ```
 
+## 13. Executar operações determinísticas T0
+
+```text
+Antes de solicitar inferência nativa, classifique o trabalho. Consulte docs/DETERMINISTIC_EXECUTOR.md e use python -m tools.studio t0 para operações suportadas, com entradas privadas autorizadas e escopo explícito. Mantenha hashes, status consultivo, orçamento, telemetria e validação estrutural no controlador. Entregue aos especialistas apenas o brief compacto e evidências necessárias. Não confunda validação estrutural com aceite. Não execute comandos arbitrários gerados, não altere estado ou política e não inicie agentes sem aprovação. Relate bloqueios.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

@@ -78,4 +78,10 @@ Usa una exportación privada completa de un único hilo y dispatch según docs/N
 Inspecciona budget policy y el informe del Governor. Si es legado, propone primero adoptar los valores actuales sin ratificar cambios históricos. Luego prepara una propuesta privada schema 1 con justificación, valores anteriores y posteriores, saldo e impacto sobre la reserva de revisión. Previsualiza; espera aprobación específica del productor y usa digest exacto y referencia única. No edites policy.json manualmente, reinicies registro, inicies agentes ni apliques sin aprobación. Informa limitaciones de autenticación y conserva copias privadas.
 ```
 
+## 13. Ejecutar operaciones deterministas T0
+
+```text
+Antes de solicitar inferencia nativa, clasifica el trabajo. Consulta docs/DETERMINISTIC_EXECUTOR.md y usa python -m tools.studio t0 para operaciones soportadas con entradas privadas autorizadas y alcance explícito. Mantén hashes, estado de solo lectura, presupuesto, telemetría y validación estructural en el controlador. Entrega solo el brief compacto y evidencias necesarias. Validación estructural no es aceptación. No ejecutes comandos arbitrarios generados, cambies estado o política ni inicies agentes sin aprobación. Informa bloqueos.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
