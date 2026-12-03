@@ -102,4 +102,10 @@ Read docs/TOOL_EXPOSURE.md and inspect only the installed version, authorized co
 Before a practical test, verify the approved framework revision and use the update, preview, approval and Doctor prompt. Refresh expired catalog by actual discovery without modifying policy or timestamps. Read docs/NATIVE_EXECUTION_MONITOR.md. Test the core in a disposable synthetic fixture with simulated reservation and thread, explicit limits and reviewed digest. Evaluate cumulative counters, gaps, clock, overshoot, stop decisions and simulated confirmation. Do not launch agents, send real interrupts, change project ledger/policy or claim validated native monitoring. Report remaining requirements for a real controller.
 ```
 
+## 17. Prepare controlled calibration
+
+```text
+Verify the approved revision and follow update, preview, approval and Doctor before practical testing. Read docs/MODEL_CALIBRATION.md. Define matched cases, mandatory criteria, frozen controls and one comparison axis. Run calibration plan and show digest, order, scope, limits, evaluation and stop conditions. Use only synthetic records to test calibration report without inference. In future tests include all attempts, failures, coordination/review/evaluation usage and unknown metrics; never auto-promote candidates. Do not launch agents or change budget, ledger, policy or game without specific authorization.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

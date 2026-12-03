@@ -102,4 +102,10 @@ Consulta docs/TOOL_EXPOSURE.md e inspecciona solo la versión instalada, configu
 Antes de una prueba práctica, confirma la revisión aprobada del framework y usa el prompt de actualización, vista previa, aprobación y Doctor. Renueva catálogo caducado mediante descubrimiento real sin modificar política ni fechas. Consulta docs/NATIVE_EXECUTION_MONITOR.md. Prueba el núcleo en fixture sintética desechable, con reserva e hilo simulados, límites explícitos y digest revisado. Evalúa contadores acumulados, lagunas, reloj, excesos, decisiones de parada y confirmación simulada. No inicies agentes, envíes interrupciones reales, cambies registro/política del proyecto ni declares monitorización nativa validada. Informa requisitos pendientes.
 ```
 
+## 17. Preparar calibración controlada
+
+```text
+Confirma la revisión aprobada y sigue actualización, vista previa, aprobación y Doctor antes de pruebas prácticas. Consulta docs/MODEL_CALIBRATION.md. Define casos equivalentes, criterios obligatorios, controles congelados y un eje de comparación. Ejecuta calibration plan y muestra digest, orden, alcance, límites, evaluación y condiciones de parada. Usa solo registros sintéticos para probar calibration report sin inferencia. En pruebas futuras incluye todos los intentos, fallos, consumo de coordinación/revisión/evaluación y métricas desconocidas; no promociones candidatos automáticamente. No inicies agentes ni cambies presupuesto, registro, políticas o juego sin autorización específica.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
