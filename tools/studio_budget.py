@@ -32,7 +32,7 @@ APPROVAL_REF = re.compile(r"[A-Za-z0-9_.:-]{1,128}\Z")
 
 def validate_amendment(row):
     amendment = row["reconciliation"]
-    if (not isinstance(amendment, dict) or set(amendment) != AMENDMENT_KEYS
+    if (not isinstance(amendment, dict) or set(amendment) not in (AMENDMENT_KEYS, AMENDMENT_KEYS | {"interval"})
             or any(not isinstance(amendment[k], str) or not HEX.fullmatch(amendment[k])
                    for k in AMENDMENT_KEYS if k.endswith("_sha256"))
             or not isinstance(amendment["approval_ref"], str)
@@ -53,6 +53,11 @@ def validate_amendment(row):
     original["total_tokens"] = None
     if digest(original) != amendment["original_row_sha256"]:
         raise ValueError("Original attempt digest mismatch")
+    if "interval" in amendment:
+        from tools.studio_session_accounting import validate_interval
+        if row["phase"] != "owner":
+            raise ValueError("Session intervals apply to owner attempts only")
+        validate_interval(amendment["interval"], usage)
     return amendment
 
 
@@ -105,16 +110,16 @@ def validate_policy(policy):
 
 
 def validate_ledger(data):
-    if not isinstance(data, dict) or set(data) != {"schema_version", "attempts"} or type(data["schema_version"]) is not int or data["schema_version"] not in (1, 2):
+    if not isinstance(data, dict) or set(data) != {"schema_version", "attempts"} or type(data["schema_version"]) is not int or data["schema_version"] not in (1, 2, 3):
         raise ValueError("Invalid budget ledger schema")
     rows = data["attempts"]
     if not isinstance(rows, list) or len(rows) > MAX_ROWS:
         raise ValueError("Invalid budget ledger length")
     seen = set()
-    evidence_seen, threads_seen, sources_seen = set(), set(), set()
+    evidence_seen, sources_seen, amendments = set(), set(), []
     for row in rows:
         if (not isinstance(row, dict) or (set(row) != ROW_KEYS and not (
-                data["schema_version"] == 2 and set(row) == ROW_KEYS | {"reconciliation"}))
+                data["schema_version"] in (2, 3) and set(row) == ROW_KEYS | {"reconciliation"}))
                 or not identifier(row["dispatch_id"], "DSP-", 64)
                 or not identifier(row["task_id"], "TASK-", 32)
                 or row["phase"] not in ("owner", "review")
@@ -132,12 +137,16 @@ def validate_ledger(data):
             raise ValueError("Settled attempt requires timestamp")
         if "reconciliation" in row:
             amendment = validate_amendment(row)
-            for key, used in (("evidence_sha256", evidence_seen), ("thread_sha256", threads_seen),
-                              ("source_sha256", sources_seen)):
+            if "interval" in amendment and data["schema_version"] != 3:
+                raise ValueError("Session interval requires ledger schema 3")
+            amendments.append(amendment)
+            for key, used in (("evidence_sha256", evidence_seen), ("source_sha256", sources_seen)):
                 if amendment[key] in used:
                     raise ValueError("Duplicate reconciliation attribution")
                 used.add(amendment[key])
         seen.add(row["dispatch_id"])
+    from tools.studio_session_accounting import validate_attribution
+    validate_attribution(amendments)
     return rows
 
 
@@ -236,7 +245,9 @@ def locked(vault, project):
 
 
 def save(path, rows):
-    data = {"schema_version": 2 if any("reconciliation" in r for r in rows) else 1, "attempts": rows}
+    version = (3 if any("interval" in r.get("reconciliation", {}) for r in rows)
+               else 2 if any("reconciliation" in r for r in rows) else 1)
+    data = {"schema_version": version, "attempts": rows}
     validate_ledger(data)
     raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if len(raw) > MAX_BYTES:
@@ -367,6 +378,12 @@ def main():
     rec.add_argument("--actor")
     rec.add_argument("--confirm-sha256")
     rec.add_argument("--approval-ref", help="Private reference to explicit producer approval")
+    interval = sub.add_parser("session-reconcile", help="Correct unknown usage for a closed reused-session interval")
+    interval.add_argument("--input", type=Path, required=True)
+    interval.add_argument("--apply", action="store_true")
+    interval.add_argument("--actor")
+    interval.add_argument("--confirm-sha256")
+    interval.add_argument("--approval-ref")
     gov = sub.add_parser("policy", help="Inspect or propose an approved policy change")
     gov.add_argument("--input", type=Path, help="Proposed plain schema-1 budget policy")
     gov.add_argument("--reason", help="Reason for adoption or change")
@@ -382,6 +399,10 @@ def main():
             result = reserve(a.vault, a.project, load(a.packet))
         elif a.command == "settle":
             result = settle(a.vault, a.project, a.dispatch_id, a.outcome, a.total_tokens)
+        elif a.command == "session-reconcile":
+            from tools.studio_session_accounting import reconcile_interval
+            result = reconcile_interval(a.vault, a.project, a.input, apply=a.apply, actor=a.actor,
+                                        confirm_sha256=a.confirm_sha256, approval_ref=a.approval_ref)
         elif a.command == "policy":
             from tools.studio_policy_governance import change_policy, inspect_policy
             if a.input is None:

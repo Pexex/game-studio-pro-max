@@ -32,7 +32,7 @@ def proposal(vault, project, policy, rows, observed):
              "evidence_sha256": digest(observed), "usage": usage}
     if "reconciliation" in row:
         existing = row["reconciliation"]
-        if any(existing[k] != v for k, v in proof.items()):
+        if "interval" in existing or any(existing[k] != v for k, v in proof.items()):
             raise ValueError("Dispatch already reconciled with different evidence")
         return {"status": "already-reconciled", "dispatch_id": row["dispatch_id"],
                 "accounted_tokens": charge(row), "preview_sha256": existing["preview_sha256"],

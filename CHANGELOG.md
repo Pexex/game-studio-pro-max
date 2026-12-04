@@ -15,6 +15,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Explicit reused-session closed-turn correction for settled unknown owner usage, schema-3 interval attribution, same-thread nonoverlap and exact approved atomic ledger update.
+
 - Read-only Adaptive Delegation Governor proposes T0, direct, virtual specialist, delegated or studio execution based on task requirements, capability assertions and total estimated usage. No bypass of local budget or review admission.
 
 - Public data-only benchmark suite with five synthetic challenges, deterministic scoring, matched calibration spec and a staged native pilot protocol.
