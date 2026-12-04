@@ -180,3 +180,6 @@
 
 - [x] Incremental Session Accounting candidate: closed-turn interval correction, existing unknown owner attempts, nonoverlap and turn uniqueness in schema-3 ledger.
 - [ ] Pre-execution baseline binding, live collection, current-session runtime settlement and verified interruption remain unimplemented.
+
+- [x] Native Execution Controller candidate: reservation-bound baseline, scoped single-turn events, silence threshold, single interrupt request preparation and final evidence.
+- [ ] Owning native transport, actual connection/start binding, live clock, verified stop and runtime settlement integration remain pending.

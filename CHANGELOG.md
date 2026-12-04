@@ -15,6 +15,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Scoped Codex turn controller and offline replay with pre-execution baseline, silence guard, single interrupt request preparation and terminal/final evidence checks.
+
 - Explicit reused-session closed-turn correction for settled unknown owner usage, schema-3 interval attribution, same-thread nonoverlap and exact approved atomic ledger update.
 
 - Read-only Adaptive Delegation Governor proposes T0, direct, virtual specialist, delegated or studio execution based on task requirements, capability assertions and total estimated usage. No bypass of local budget or review admission.
@@ -42,7 +44,7 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 - Portable specialist contracts, domain routing, reusable game design skills, genre/style catalog, mechanics composition, anti-pattern reviews and local simulations.
 - Obsidian-compatible task lifecycle, checkpoints, context packs, bounded retrieval, approved memory and source provenance.
 - Godot reference library and integration planner, with ten example scenes and offline validation.
-- Local read-only MCP hub (19 tools) and unified CLI (33 commands).
+- Local read-only MCP hub (19 tools) and unified CLI (34 commands).
 - Adaptive model/effort advisory router, host-specific catalog and policy, structured task handoff, token governor, parallel wave planning and reviewed optimization observations.
 - Supervised Studio Director runtime and manual native session handoff/receipt bridge for Codex, Claude Code and Antigravity.
 - Project-local installation, update and doctor with managed hashes and optional exact preview digest confirmation; client-assisted installation guide and three-language READMEs.
