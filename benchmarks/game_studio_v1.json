@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "suite": "game-studio-core-v1",
+  "cases": [
+    {
+      "id": "inventory-transaction",
+      "domain": "programming",
+      "task": "Repair a declarative inventory-transfer implementation. A transfer must reject nonpositive amounts, insufficient source stock, and destination overflow. Rejected transfers must not mutate either inventory. A valid transfer moves the exact amount and preserves the total. Return a JSON object with exactly the four fields guards, mutation_order, reject_mutates, amount_mode. guards is a list containing selected strings positive, stock, capacity; mutation_order is either validate-first or mutate-first; reject_mutates is boolean; amount_mode is either exact or clamp. No code or prose required.",
+      "input": {
+        "broken": {
+          "guards": [
+            "stock"
+          ],
+          "mutation_order": "mutate-first",
+          "reject_mutates": true,
+          "amount_mode": "clamp"
+        },
+        "scenarios": [
+          {
+            "source": 8,
+            "destination": 2,
+            "capacity": 10,
+            "amount": 3
+          },
+          {
+            "source": 8,
+            "destination": 9,
+            "capacity": 10,
+            "amount": 2
+          },
+          {
+            "source": 2,
+            "destination": 1,
+            "capacity": 10,
+            "amount": 3
+          },
+          {
+            "source": 8,
+            "destination": 1,
+            "capacity": 10,
+            "amount": 0
+          },
+          {
+            "source": 8,
+            "destination": 1,
+            "capacity": 10,
+            "amount": -1
+          },
+          {
+            "source": 4,
+            "destination": 6,
+            "capacity": 10,
+            "amount": 4
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "valid-transfer",
+          "description": "Moves exact positive valid amounts, including an exact-capacity boundary."
+        },
+        {
+          "id": "invalid-no-mutation",
+          "description": "Rejects every invalid fixture without changing either inventory."
+        },
+        {
+          "id": "conservation",
+          "description": "Preserves total inventory on all fixtures."
+        },
+        {
+          "id": "validation-before-mutation",
+          "description": "All required guards execute before mutation."
+        }
+      ]
+    },
+    {
+      "id": "reward-regression",
+      "domain": "debugging",
+      "task": "Diagnose duplicate quest rewards after a reload. Each event ID must pay at most once, invalid events must not pay, and reward plus processed-ID marking must commit together or roll back together. A replay after a committed transaction must be ignored. Return exactly {defects: [IDs], fix_order: [step IDs], atomic_commit: boolean}. Select defects from the supplied candidates; order each listed step once. Validation must happen before deduplication, both before staging, and commit last.",
+      "input": {
+        "trace": [
+          "event e1 valid",
+          "reward e1 committed +10",
+          "crash before processed-ID persisted",
+          "reload",
+          "event e1 valid",
+          "reward e1 committed +10",
+          "processed-ID e1 persisted",
+          "event e2 invalid",
+          "reward e2 committed +10"
+        ],
+        "defect_candidates": [
+          "non-atomic-reward-marker",
+          "invalid-event-paid",
+          "wrong-reward-amount",
+          "inventory-overflow"
+        ],
+        "steps": [
+          "validate",
+          "check-processed-id",
+          "stage-reward-and-marker",
+          "commit"
+        ],
+        "expected_reward": 10
+      },
+      "rubric": [
+        {
+          "id": "root-cause",
+          "description": "Identifies the non-atomic reward/processed-marker defect."
+        },
+        {
+          "id": "invalid-event",
+          "description": "Identifies invalid-event payment without asserting unsupported defects."
+        },
+        {
+          "id": "safe-order",
+          "description": "Orders all four operations as required."
+        },
+        {
+          "id": "atomicity",
+          "description": "Requires the reward and marker to commit atomically."
+        }
+      ]
+    },
+    {
+      "id": "economy-balance",
+      "domain": "game-design",
+      "task": "Design integer prices for three sequential upgrades. Return exactly {prices:[p1,p2,p3]}. The first upgrade must be affordable after the first income period, the first two after two periods, and all three after three periods; each purchase uses savings from the same wallet. Prices must increase by at least 3 each tier, stay within the given inclusive bounds, and total between 42 and 48. Multiple valid designs are possible.",
+      "input": {
+        "initial_wallet": 0,
+        "income_by_period": [
+          12,
+          16,
+          22
+        ],
+        "bounds": [
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            18,
+            27
+          ]
+        ],
+        "min_gap": 3,
+        "total_range": [
+          42,
+          48
+        ]
+      },
+      "rubric": [
+        {
+          "id": "bounds",
+          "description": "All three integer prices fall within tier bounds."
+        },
+        {
+          "id": "progression",
+          "description": "Prices increase by at least the specified gap."
+        },
+        {
+          "id": "affordability",
+          "description": "All cumulative purchases are affordable at their intended milestones."
+        },
+        {
+          "id": "economy-target",
+          "description": "Total spending fits the target range."
+        }
+      ]
+    },
+    {
+      "id": "save-contract-doc",
+      "domain": "documentation",
+      "task": "Produce a concise structured reference for the supplied save API behavior. Return exactly {entries:[{operation,status,mutates,detail}, ...]}. Include one entry for each distinct operation/input combination shown by the cases. Encode operation using the given case ID (not the function name); status and detail are the exact public enum values shown. mutates means persisted save state changes. Sort entries by operation ID or any order; no duplicate IDs. Do not invent behavior absent from the source.",
+      "input": {
+        "cases": [
+          {
+            "id": "load-valid",
+            "operation": "load",
+            "condition": "valid version 2",
+            "status": "ok",
+            "persisted_change": false,
+            "detail": "unchanged"
+          },
+          {
+            "id": "load-old",
+            "operation": "load",
+            "condition": "valid version 1",
+            "status": "ok",
+            "persisted_change": true,
+            "detail": "migrated"
+          },
+          {
+            "id": "load-corrupt",
+            "operation": "load",
+            "condition": "invalid checksum",
+            "status": "error",
+            "persisted_change": false,
+            "detail": "checksum"
+          },
+          {
+            "id": "save-valid",
+            "operation": "save",
+            "condition": "valid state",
+            "status": "ok",
+            "persisted_change": true,
+            "detail": "replaced"
+          },
+          {
+            "id": "save-invalid",
+            "operation": "save",
+            "condition": "invalid state",
+            "status": "error",
+            "persisted_change": false,
+            "detail": "validation"
+          },
+          {
+            "id": "save-io-fail",
+            "operation": "save",
+            "condition": "disk error before commit",
+            "status": "error",
+            "persisted_change": false,
+            "detail": "io"
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "id": "coverage",
+          "description": "Exactly one entry per documented case."
+        },
+        {
+          "id": "status",
+          "description": "Every status matches the source."
+        },
+        {
+          "id": "side-effects",
+          "description": "Every persisted-mutation flag matches the source."
+        },
+        {
+          "id": "error-detail",
+          "description": "Every detail matches the source without invented behavior."
+        }
+      ]
+    },
+    {
+      "id": "quest-graph-review",
+      "domain": "technical-review",
+      "task": "Review a quest dependency graph. A quest is unlockable if every dependency exists and is unlockable; quests with no dependencies are initially unlockable. Circular dependency groups and missing IDs block their dependents. Return exactly {missing:[[quest,missingId],...], cycles:[[quest,...],...], blocked:[quest,...]}. Report each missing edge, each maximal mutually reachable cyclic group (including self-loops), and every existing blocked quest. Order within lists is irrelevant. Do not report nonexistent IDs as blocked quests.",
+      "input": {
+        "dependencies": {
+          "start": [],
+          "market": [
+            "start"
+          ],
+          "forge": [
+            "market"
+          ],
+          "tower": [
+            "bridge"
+          ],
+          "bridge": [
+            "tower"
+          ],
+          "finale": [
+            "tower",
+            "forge"
+          ],
+          "herbalist": [
+            "unknown"
+          ],
+          "village": [
+            "herbalist"
+          ],
+          "loop": [
+            "loop"
+          ],
+          "optional": [
+            "forge"
+          ]
+        }
+      },
+      "rubric": [
+        {
+          "id": "missing-references",
+          "description": "Identifies exactly the missing dependency edges."
+        },
+        {
+          "id": "cycle-detection",
+          "description": "Identifies every cyclic group, including self-loops."
+        },
+        {
+          "id": "blocked-quests",
+          "description": "Identifies all transitively blocked existing quests."
+        },
+        {
+          "id": "no-false-positives",
+          "description": "Does not report valid reachable quests or nonexistent quest IDs as blocked."
+        }
+      ]
+    }
+  ]
+}

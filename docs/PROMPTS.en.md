@@ -108,4 +108,10 @@ Before a practical test, verify the approved framework revision and use the upda
 Verify the approved revision and follow update, preview, approval and Doctor before practical testing. Read docs/MODEL_CALIBRATION.md. Define matched cases, mandatory criteria, frozen controls and one comparison axis. Run calibration plan and show digest, order, scope, limits, evaluation and stop conditions. Use only synthetic records to test calibration report without inference. In future tests include all attempts, failures, coordination/review/evaluation usage and unknown metrics; never auto-promote candidates. Do not launch agents or change budget, ledger, policy or game without specific authorization.
 ```
 
+## 18. Prepare public benchmark
+
+```text
+Update the external checkout to the explicitly approved main revision, preserve installation/vault/ledger, present preview and wait for approval before applying; run Doctor and refresh expired catalog by actual discovery. Read docs/PUBLIC_BENCHMARK.md. Run offline tests, list five cases and prepare calibration spec/plan with frozen controls. Propose only the first matched pair (ordinary agent versus reviewed workflow), isolated sessions, same case/owner model/effort, total budget including coordination and review, telemetry and stop criteria. Do not launch inference until specifically approved. No reference answers to participants, private data, paid APIs or game/ledger/policy changes. Report isolation, public contamination and interruption limits. After future approval record all outcomes/failures; one pair cannot promote a configuration.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

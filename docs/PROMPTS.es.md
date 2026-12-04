@@ -108,4 +108,10 @@ Antes de una prueba práctica, confirma la revisión aprobada del framework y us
 Confirma la revisión aprobada y sigue actualización, vista previa, aprobación y Doctor antes de pruebas prácticas. Consulta docs/MODEL_CALIBRATION.md. Define casos equivalentes, criterios obligatorios, controles congelados y un eje de comparación. Ejecuta calibration plan y muestra digest, orden, alcance, límites, evaluación y condiciones de parada. Usa solo registros sintéticos para probar calibration report sin inferencia. En pruebas futuras incluye todos los intentos, fallos, consumo de coordinación/revisión/evaluación y métricas desconocidas; no promociones candidatos automáticamente. No inicies agentes ni cambies presupuesto, registro, políticas o juego sin autorización específica.
 ```
 
+## 18. Preparar benchmark público
+
+```text
+Actualiza el checkout externo a la revisión main aprobada explícitamente, conserva instalación/bóveda/registro, presenta vista previa y espera aprobación antes de aplicar; ejecuta Doctor y renueva catálogo caducado por descubrimiento real. Consulta docs/PUBLIC_BENCHMARK.md. Ejecuta pruebas offline, lista cinco casos y prepara especificación/plan de calibración con controles congelados. Propón solo el primer par (agente convencional frente a flujo revisado), sesiones aisladas, mismo caso/modelo/esfuerzo del responsable, presupuesto total con coordinación y revisión, telemetría y parada explícitas. No inicies inferencia sin aprobación específica. No entregues respuestas de referencia, uses datos privados/APIs de pago ni cambies juego/registro/política. Informa límites de aislamiento, contaminación pública e interrupción. Tras aprobación futura registra resultados y fallos; un par no permite promoción.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

@@ -108,4 +108,10 @@ Antes de um teste prático, confirme a revisão aprovada do framework e use o pr
 Confirme a revisão aprovada e siga atualização, prévia, aprovação e Doctor antes de testes práticos. Consulte docs/MODEL_CALIBRATION.md. Defina casos equivalentes, critérios obrigatórios, controles congelados e uma única dimensão de comparação. Execute calibration plan e apresente digest, ordem, escopo, limites, avaliação e condições de parada. Use somente registros sintéticos para testar calibration report sem inferência. Em testes futuros registre todas as tentativas, falhas, consumo de coordenação/revisão/avaliação e métricas desconhecidas; não promova candidatos automaticamente. Não inicie agentes nem modifique orçamento, ledger, políticas ou jogo sem autorização específica.
 ```
 
+## 18. Preparar benchmark público
+
+```text
+Atualize o checkout externo para a revisão da main explicitamente aprovada, preserve a instalação/cofre/ledger, apresente a prévia e aguarde aprovação antes de aplicar; execute Doctor e renove o catálogo por descoberta real se expirado. Leia docs/PUBLIC_BENCHMARK.md. Rode os testes offline, liste os cinco casos e prepare a especificação e o plano de calibração com controles congelados. Proponha somente o primeiro par (agente convencional versus fluxo revisado), com sessões isoladas, mesmo caso/modelo/raciocínio do responsável, orçamento total incluindo coordenação e revisão, telemetria e parada explícitas. Não inicie inferência até aprovação específica. Não forneça respostas de referência aos participantes, não use dados privados, APIs pagas ou altere o jogo/ledger/política. Informe limites de isolamento, contaminação pública e interrupção. Após aprovação futura, registre todos os resultados e falhas; não promova com um único par.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
