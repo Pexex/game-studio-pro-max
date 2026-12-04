@@ -8,6 +8,11 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 - Explicit opt-in to reuse an existing vault strictly inside a game, preserving notes and keeping the framework disjoint. Nested layout is reported by setup and doctor; Git/sync privacy remains unverified.
 
+### Fixed
+
+- Explicitly close SQLite context-index connections on successful and exceptional paths; keep transactional rollback and test file-handle release.
+- Handle unavailable symlink privileges in two platform-dependent tests without weakening the production rejection checks; add Windows Python CI alongside existing Linux/Godot validation and include benchmark fixtures in CI path filters.
+
 ### Added
 
 - Public data-only benchmark suite with five synthetic challenges, deterministic scoring, matched calibration spec and a staged native pilot protocol.

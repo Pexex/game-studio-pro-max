@@ -12,8 +12,11 @@ class SetupTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.target = Path(tmp.name) / "game"
-        self.vault = Path(tmp.name) / "private-vault"
+        # Windows TEMP can be expressed using an 8.3 alias. The nested-vault
+        # installer deliberately requires the canonical, non-aliased path.
+        fixture_root = Path(tmp.name).resolve(strict=True)
+        self.target = fixture_root / "game"
+        self.vault = fixture_root / "private-vault"
         self.target.mkdir()
         self.vault.mkdir()
         self.project = "fixture"
