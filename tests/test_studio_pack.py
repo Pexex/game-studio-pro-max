@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from tests.platform_helpers import symlink_or_skip
 from tools.studio_pack import catalog, delta, make_pack
 
 
@@ -73,5 +74,5 @@ class PackTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.pack()
 
     def test_symlink(self):
-        (self.vault / 'alias.md').symlink_to(self.root / 'AGENTS.md')
+        symlink_or_skip(self, self.vault / 'alias.md', self.root / 'AGENTS.md')
         with self.assertRaises(ValueError): self.pack(['alias.md'])

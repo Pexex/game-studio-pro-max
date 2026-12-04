@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 IGNORE = {'.git', '.obsidian', '.cache', '.venv', '__pycache__', 'node_modules'}
@@ -25,7 +26,9 @@ def build_index(root, db_path):
     root = Path(root).resolve()
     db = Path(db_path)
     db.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(db) as conn:
+    # A sqlite3.Connection context commits/rolls back but does not close.
+    # Close explicitly, including on errors, so Windows can release the file.
+    with closing(sqlite3.connect(db)) as conn, conn:
         init_db(conn)
         conn.execute('DELETE FROM documents')
         count = 0
@@ -33,7 +36,6 @@ def build_index(root, db_path):
             for i, chunk in enumerate(snippets(path)):
                 conn.execute('INSERT INTO documents(path,part,content) VALUES (?,?,?)', (str(path.relative_to(root)), str(i), chunk))
                 count += 1
-        conn.commit()
     return count
 
 def safe_query(query):
@@ -45,7 +47,7 @@ def safe_query(query):
 def search(db_path, query, limit=5):
     if not 1 <= limit <= 100:
         raise ValueError('Limit must be 1..100')
-    with sqlite3.connect(db_path) as conn:
+    with closing(sqlite3.connect(db_path)) as conn:
         return [{'path': path, 'part': int(part), 'excerpt': content[:1000], 'score': round(score, 5)}
                 for path, part, content, score in conn.execute('SELECT path,part,content,bm25(documents) FROM documents WHERE documents MATCH ? ORDER BY bm25(documents) LIMIT ?', (safe_query(query), limit))]
 

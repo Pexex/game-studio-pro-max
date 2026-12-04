@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from tests.platform_helpers import symlink_or_skip
 
 from tools.studio_integrate import ROOT, LAB, blob_id, closure, evidence_status, plan, markdown
 
@@ -103,7 +104,7 @@ class IntegrationTests(unittest.TestCase):
             (root / LAB).mkdir(parents=True)
             target = root / "outside.gd"
             target.write_text("extends RefCounted\n", encoding="utf-8")
-            (root / LAB / "link.gd").symlink_to(target)
+            symlink_or_skip(self, root / LAB / "link.gd", target)
             with self.assertRaises(ValueError):
                 closure(root, [LAB + "/link.gd"])
 
