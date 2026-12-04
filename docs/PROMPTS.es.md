@@ -114,4 +114,10 @@ Confirma la revisión aprobada y sigue actualización, vista previa, aprobación
 Actualiza el checkout externo a la revisión main aprobada explícitamente, conserva instalación/bóveda/registro, presenta vista previa y espera aprobación antes de aplicar; ejecuta Doctor y renueva catálogo caducado por descubrimiento real. Consulta docs/PUBLIC_BENCHMARK.md. Ejecuta pruebas offline, lista cinco casos y prepara especificación/plan de calibración con controles congelados. Propón solo el primer par (agente convencional frente a flujo revisado), sesiones aisladas, mismo caso/modelo/esfuerzo del responsable, presupuesto total con coordinación y revisión, telemetría y parada explícitas. No inicies inferencia sin aprobación específica. No entregues respuestas de referencia, uses datos privados/APIs de pago ni cambies juego/registro/política. Informa límites de aislamiento, contaminación pública e interrupción. Tras aprobación futura registra resultados y fallos; un par no permite promoción.
 ```
 
+## 19. Elegir estrategia híbrida
+
+```text
+Consulta docs/ADAPTIVE_DELEGATION.md antes de reservar o delegar. Revisa la tarea registrada, criterios, riesgo y revisión exigida. Propón estimaciones de coste incremental total (responsable, coordinación y revisión), con evidencias y desconocidos explícitos. Usa delegation con entradas privadas autorizadas. Prefiere T0 cuando cubra la operación; considera directo, especialista virtual, delegado o estudio según capacidad y presupuesto. No confundas especialización virtual con revisión independiente ni eludas presupuesto mediante la sesión actual. Si no hay contabilización o interrupción real, informa el bloqueo. No inicies agentes ni cambies tareas, políticas o registro sin autorización específica.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

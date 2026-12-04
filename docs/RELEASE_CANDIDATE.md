@@ -4,7 +4,7 @@ Status: preparation for a proposed v1.0.0-rc.1 (not published). This document is
 
 ## Scope
 
-The first candidate is a local-first, supervised studio framework, not an autonomous multi-agent service. It includes 41 role contracts, 40 skills, 45 routing domains, 73 mechanics, 32 genres, 16 styles, 19 local read-only MCP tools, the unified 32-command Python CLI, and Godot reference components. The human approves revisions, file scopes, setup previews and work reservations. Native clients execute work separately. Do not describe advisory model/effort requests, token estimates, reservations or operator attestations as enforced settings, actual usage or verified execution.
+The first candidate is a local-first, supervised studio framework, not an autonomous multi-agent service. It includes 41 role contracts, 40 skills, 45 routing domains, 73 mechanics, 32 genres, 16 styles, 19 local read-only MCP tools, the unified 33-command Python CLI, and Godot reference components. The human approves revisions, file scopes, setup previews and work reservations. Native clients execute work separately. Do not describe advisory model/effort requests, token estimates, reservations or operator attestations as enforced settings, actual usage or verified execution.
 
 ## Distribution
 

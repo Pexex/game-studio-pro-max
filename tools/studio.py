@@ -10,6 +10,7 @@ COMMANDS = {
     "install": ("studio_setup", ("install",), "Preview/apply project setup"),
     "update": ("studio_setup", ("update",), "Preview/apply managed updates"),
     "doctor": ("studio_setup", ("doctor",), "Read-only local diagnostics"),
+    "delegation": ("studio_delegation", (), "Advise a budget-aware hybrid execution mode"),
     "director": ("studio_director", (), "Propose a task and specialist"),
     "tasks": ("studio_tasks", (), "Explicit task lifecycle"),
     "checkpoint": ("studio_checkpoint", (), "Save/resume compact checkpoints"),
