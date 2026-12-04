@@ -120,4 +120,10 @@ Update the external checkout to the explicitly approved main revision, preserve 
 Read docs/ADAPTIVE_DELEGATION.md before reservation or delegation. Inspect the recorded task, acceptance criteria, risk and required review. Propose total incremental cost estimates (owner, coordination, review), with evidence and explicit unknowns. Use delegation with authorized private inputs. Prefer T0 when it covers the operation; consider direct, virtual specialist, delegated or studio based on capability and budget. Never treat virtual specialization as independent review or bypass budget through the current session. If actual accounting or interruption is unavailable, report the blocker. Do not launch agents or change tasks, policy or ledger without specific approval.
 ```
 
+## 20. Account for a reused-session interval
+
+```text
+Before practical tests verify the approved commit and follow update, preview, approval and Doctor. Read docs/SESSION_ACCOUNTING.md. In a disposable fixture select cumulative counters before/after closed turns, with confirmed disjoint scope and complete evidence. Use budget session-reconcile for preview; apply only to the fixture after specific digest approval. Test adjacent intervals, overlap, reused turns, gaps and unknown usage. Do not confuse turn closure with session stop; do not modify the real ledger or launch inference. Report attribution and native integration limits.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

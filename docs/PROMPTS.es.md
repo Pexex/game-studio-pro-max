@@ -120,4 +120,10 @@ Actualiza el checkout externo a la revisión main aprobada explícitamente, cons
 Consulta docs/ADAPTIVE_DELEGATION.md antes de reservar o delegar. Revisa la tarea registrada, criterios, riesgo y revisión exigida. Propón estimaciones de coste incremental total (responsable, coordinación y revisión), con evidencias y desconocidos explícitos. Usa delegation con entradas privadas autorizadas. Prefiere T0 cuando cubra la operación; considera directo, especialista virtual, delegado o estudio según capacidad y presupuesto. No confundas especialización virtual con revisión independiente ni eludas presupuesto mediante la sesión actual. Si no hay contabilización o interrupción real, informa el bloqueo. No inicies agentes ni cambies tareas, políticas o registro sin autorización específica.
 ```
 
+## 20. Contabilizar intervalo de sesión reutilizada
+
+```text
+Antes de pruebas confirma el commit aprobado y sigue actualización, vista previa, aprobación y Doctor. Consulta docs/SESSION_ACCOUNTING.md. En fixture desechable selecciona contadores acumulados antes/después de turnos cerrados, alcance disjunto confirmado y evidencias completas. Usa budget session-reconcile para vista previa; aplica solo a la fixture tras aprobación específica del digest. Prueba intervalos adyacentes, solapamientos, turnos repetidos, lagunas y consumo desconocido. No confundas cierre de turno con cierre de sesión; no modifiques registro real ni inicies inferencia. Informa límites de atribución e integración nativa.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

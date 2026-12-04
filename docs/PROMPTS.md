@@ -120,4 +120,10 @@ Atualize o checkout externo para a revisão da main explicitamente aprovada, pre
 Consulte docs/ADAPTIVE_DELEGATION.md antes de reservar ou delegar. Leia a tarefa registrada, critérios de aceite, risco e revisão exigida. Proponha estimativas de custo incremental total (responsável, coordenação e revisão), com evidências e desconhecidos explícitos. Use delegation com entradas privadas autorizadas. Prefira T0 quando cobrir a operação; considere direto, especialista virtual, delegado ou estúdio conforme capacidade e orçamento. Não confunda especialista virtual com revisor independente; não contorne orçamento por meio da sessão atual. Se a contabilização ou interrupção real não estiver disponível, relate o bloqueio. Não inicie agentes, altere tarefas, políticas ou ledger sem autorização específica.
 ```
 
+## 20. Contabilizar intervalo de sessão reutilizada
+
+```text
+Antes de testes práticos confirme o commit aprovado e siga atualização, prévia, aprovação e Doctor. Consulte docs/SESSION_ACCOUNTING.md. Em fixture descartável, selecione contadores cumulativos antes/depois de turnos encerrados, com escopo disjunto confirmado e evidências completas. Use budget session-reconcile para prévia; aplique apenas à fixture mediante aprovação específica do hash. Teste intervalos adjacentes, sobreposição, turnos repetidos, lacunas e saldo desconhecido. Não confunda encerramento de turno com encerramento de sessão; não modifique ledger real nem inicie inferência. Informe limites de atribuição e integração nativa.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
