@@ -126,4 +126,10 @@ Read docs/ADAPTIVE_DELEGATION.md before reservation or delegation. Inspect the r
 Before practical tests verify the approved commit and follow update, preview, approval and Doctor. Read docs/SESSION_ACCOUNTING.md. In a disposable fixture select cumulative counters before/after closed turns, with confirmed disjoint scope and complete evidence. Use budget session-reconcile for preview; apply only to the fixture after specific digest approval. Test adjacent intervals, overlap, reused turns, gaps and unknown usage. Do not confuse turn closure with session stop; do not modify the real ledger or launch inference. Report attribution and native integration limits.
 ```
 
+## 21. Validate offline execution controller
+
+```text
+Verify approved commit, follow update, preview, approval and Doctor. Read docs/NATIVE_EXECUTION_CONTROLLER.md. Use a disposable synthetic reservation and controller bind/replay; simulate events, silence, interrupt, terminal confirmation, final counters and late usage. Confirm no native request transmitted or real ledger changed. Inspect installed native interface only through local documentation/schema, without starting turns, changing permissions or using paid APIs. Report whether authorized isolated transport can deliver events and confirm closure; do not claim verified live integration.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

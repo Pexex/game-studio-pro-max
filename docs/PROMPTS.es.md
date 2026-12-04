@@ -126,4 +126,10 @@ Consulta docs/ADAPTIVE_DELEGATION.md antes de reservar o delegar. Revisa la tare
 Antes de pruebas confirma el commit aprobado y sigue actualización, vista previa, aprobación y Doctor. Consulta docs/SESSION_ACCOUNTING.md. En fixture desechable selecciona contadores acumulados antes/después de turnos cerrados, alcance disjunto confirmado y evidencias completas. Usa budget session-reconcile para vista previa; aplica solo a la fixture tras aprobación específica del digest. Prueba intervalos adyacentes, solapamientos, turnos repetidos, lagunas y consumo desconocido. No confundas cierre de turno con cierre de sesión; no modifiques registro real ni inicies inferencia. Informa límites de atribución e integración nativa.
 ```
 
+## 21. Validar controlador offline
+
+```text
+Confirma commit aprobado, sigue actualización, vista previa, aprobación y Doctor. Consulta docs/NATIVE_EXECUTION_CONTROLLER.md. Usa reserva sintética desechable y controller bind/replay; simula eventos, silencio, interrupción, confirmación terminal, contadores finales y consumo tardío. Confirma que no se transmitió ninguna petición nativa ni cambió el registro real. Inspecciona interfaz instalada solo mediante documentación/schema local, sin iniciar turnos, cambiar permisos ni usar APIs de pago. Informa si transporte autorizado y aislado puede entregar eventos y confirmar cierre; no declares integración real validada.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

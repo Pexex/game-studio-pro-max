@@ -126,4 +126,10 @@ Consulte docs/ADAPTIVE_DELEGATION.md antes de reservar ou delegar. Leia a tarefa
 Antes de testes práticos confirme o commit aprovado e siga atualização, prévia, aprovação e Doctor. Consulte docs/SESSION_ACCOUNTING.md. Em fixture descartável, selecione contadores cumulativos antes/depois de turnos encerrados, com escopo disjunto confirmado e evidências completas. Use budget session-reconcile para prévia; aplique apenas à fixture mediante aprovação específica do hash. Teste intervalos adjacentes, sobreposição, turnos repetidos, lacunas e saldo desconhecido. Não confunda encerramento de turno com encerramento de sessão; não modifique ledger real nem inicie inferência. Informe limites de atribuição e integração nativa.
 ```
 
+## 21. Validar controlador de execução offline
+
+```text
+Confirme o commit aprovado, siga atualização, prévia, aprovação e Doctor. Consulte docs/NATIVE_EXECUTION_CONTROLLER.md. Use reserva sintética descartável e controller bind/replay; simule eventos, silêncio, interrupção, confirmação terminal, contadores finais e uso tardio. Confirme que nenhum pedido nativo foi transmitido e que o ledger real não mudou. Investigue a interface nativa instalada apenas por documentação/schema local, sem iniciar turnos, modificar permissões ou usar APIs pagas. Informe se existe transporte autorizado e isolado capaz de entregar eventos e confirmar encerramento; não declare integração real validada.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
