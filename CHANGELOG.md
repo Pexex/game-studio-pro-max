@@ -15,6 +15,8 @@ No release or tag has been published by this entry. See [candidate gates](docs/R
 
 ### Added
 
+- Bounded foreground Codex stdio transport for already-owned streams, scoped interrupt preview, event polling and synthetic child-process validation; no native launch.
+
 - Scoped Codex turn controller and offline replay with pre-execution baseline, silence guard, single interrupt request preparation and terminal/final evidence checks.
 
 - Explicit reused-session closed-turn correction for settled unknown owner usage, schema-3 interval attribution, same-thread nonoverlap and exact approved atomic ledger update.

@@ -132,4 +132,10 @@ Before practical tests verify the approved commit and follow update, preview, ap
 Verify approved commit, follow update, preview, approval and Doctor. Read docs/NATIVE_EXECUTION_CONTROLLER.md. Use a disposable synthetic reservation and controller bind/replay; simulate events, silence, interrupt, terminal confirmation, final counters and late usage. Confirm no native request transmitted or real ledger changed. Inspect installed native interface only through local documentation/schema, without starting turns, changing permissions or using paid APIs. Report whether authorized isolated transport can deliver events and confirm closure; do not claim verified live integration.
 ```
 
+## 22. Validate Codex transport without inference
+
+```text
+Verify approved revision, follow update, preview, approval and Doctor. Read docs/CODEX_NATIVE_TRANSPORT.md. Run local transport tests with synthetic channels and Python child process. Verify message bounds, silence, single request, response, terminal event and failures. Do not attach to Desktop, launch Codex or turns, auto-approve requests or change ledger/settings. Report remaining native initialization and closure requirements.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

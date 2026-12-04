@@ -183,3 +183,6 @@
 
 - [x] Native Execution Controller candidate: reservation-bound baseline, scoped single-turn events, silence threshold, single interrupt request preparation and final evidence.
 - [ ] Owning native transport, actual connection/start binding, live clock, verified stop and runtime settlement integration remain pending.
+
+- [x] Codex transport candidate: bounded stdio framing, foreground event pump, explicit scoped interrupt, synthetic process tests.
+- [ ] Actual native initialization/start-response ownership, complete notification routing, final quiescence and live verification remain pending.

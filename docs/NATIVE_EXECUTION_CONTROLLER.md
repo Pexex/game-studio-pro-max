@@ -26,3 +26,5 @@ Keep collecting same-turn telemetry through the terminal event and final counter
 ## Validation boundary
 
 The synthetic tests exercise threshold and silence decisions, deduplication, late usage, wrong turn, interrupt acknowledgement versus terminal status, scope and final counters. Actual host connection ownership, native collection timing, cancellation, child process closure, provider usage and current-session reservation/settlement remain unverified. Do not start a native benchmark until those blockers are addressed or explicitly reviewed. This is not an autonomous background service.
+
+See [Codex Native Transport Adapter](CODEX_NATIVE_TRANSPORT.md) for a foreground pump and bounded stdio channel. Actual native connection initialization and turn start remain external.
