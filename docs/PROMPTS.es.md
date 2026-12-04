@@ -132,4 +132,10 @@ Antes de pruebas confirma el commit aprobado y sigue actualización, vista previ
 Confirma commit aprobado, sigue actualización, vista previa, aprobación y Doctor. Consulta docs/NATIVE_EXECUTION_CONTROLLER.md. Usa reserva sintética desechable y controller bind/replay; simula eventos, silencio, interrupción, confirmación terminal, contadores finales y consumo tardío. Confirma que no se transmitió ninguna petición nativa ni cambió el registro real. Inspecciona interfaz instalada solo mediante documentación/schema local, sin iniciar turnos, cambiar permisos ni usar APIs de pago. Informa si transporte autorizado y aislado puede entregar eventos y confirmar cierre; no declares integración real validada.
 ```
 
+## 22. Validar transporte Codex sin inferencia
+
+```text
+Confirma revisión aprobada, sigue actualización, vista previa, aprobación y Doctor. Consulta docs/CODEX_NATIVE_TRANSPORT.md. Ejecuta pruebas locales con canales sintéticos y proceso Python. Verifica límites, silencio, petición única, respuesta, evento terminal y fallos. No conectes Desktop, inicies Codex o turnos, apruebes automáticamente ni cambies registro/configuración. Informa requisitos pendientes de inicialización y cierre real.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

@@ -132,4 +132,10 @@ Antes de testes práticos confirme o commit aprovado e siga atualização, prév
 Confirme o commit aprovado, siga atualização, prévia, aprovação e Doctor. Consulte docs/NATIVE_EXECUTION_CONTROLLER.md. Use reserva sintética descartável e controller bind/replay; simule eventos, silêncio, interrupção, confirmação terminal, contadores finais e uso tardio. Confirme que nenhum pedido nativo foi transmitido e que o ledger real não mudou. Investigue a interface nativa instalada apenas por documentação/schema local, sem iniciar turnos, modificar permissões ou usar APIs pagas. Informe se existe transporte autorizado e isolado capaz de entregar eventos e confirmar encerramento; não declare integração real validada.
 ```
 
+## 22. Validar transporte Codex sem inferência
+
+```text
+Confirme revisão aprovada, siga atualização, prévia, aprovação e Doctor. Consulte docs/CODEX_NATIVE_TRANSPORT.md. Execute os testes locais do transporte com canais e processo Python sintéticos. Confirme limites de mensagens, silêncio, pedido único, resposta, evento terminal e falhas. Não conecte ao Desktop, não inicie Codex ou turnos, não conceda aprovações automáticas nem altere ledger ou configurações. Informe requisitos pendentes de inicialização nativa e encerramento real.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
