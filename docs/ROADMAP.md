@@ -174,3 +174,6 @@
 
 - [x] Public Game Studio Benchmark v1: five engine-independent data-only fixtures, deterministic rubric scoring and calibration specification.
 - [ ] Controlled native matched pair, complete telemetry and review; live interruption and broader holdout cases remain pending.
+
+- [x] Adaptive Delegation Governor candidate: task-bound hybrid mode advice, conservative budget checks, mandatory independent review and explicit uncertainty.
+- [ ] Current-session accounting, live native monitoring/interruption and revised hybrid benchmark remain pending.

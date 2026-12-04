@@ -114,4 +114,10 @@ Verify the approved revision and follow update, preview, approval and Doctor bef
 Update the external checkout to the explicitly approved main revision, preserve installation/vault/ledger, present preview and wait for approval before applying; run Doctor and refresh expired catalog by actual discovery. Read docs/PUBLIC_BENCHMARK.md. Run offline tests, list five cases and prepare calibration spec/plan with frozen controls. Propose only the first matched pair (ordinary agent versus reviewed workflow), isolated sessions, same case/owner model/effort, total budget including coordination and review, telemetry and stop criteria. Do not launch inference until specifically approved. No reference answers to participants, private data, paid APIs or game/ledger/policy changes. Report isolation, public contamination and interruption limits. After future approval record all outcomes/failures; one pair cannot promote a configuration.
 ```
 
+## 19. Choose a hybrid strategy
+
+```text
+Read docs/ADAPTIVE_DELEGATION.md before reservation or delegation. Inspect the recorded task, acceptance criteria, risk and required review. Propose total incremental cost estimates (owner, coordination, review), with evidence and explicit unknowns. Use delegation with authorized private inputs. Prefer T0 when it covers the operation; consider direct, virtual specialist, delegated or studio based on capability and budget. Never treat virtual specialization as independent review or bypass budget through the current session. If actual accounting or interruption is unavailable, report the blocker. Do not launch agents or change tasks, policy or ledger without specific approval.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)

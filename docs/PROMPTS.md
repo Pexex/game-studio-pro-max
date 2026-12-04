@@ -114,4 +114,10 @@ Confirme a revisão aprovada e siga atualização, prévia, aprovação e Doctor
 Atualize o checkout externo para a revisão da main explicitamente aprovada, preserve a instalação/cofre/ledger, apresente a prévia e aguarde aprovação antes de aplicar; execute Doctor e renove o catálogo por descoberta real se expirado. Leia docs/PUBLIC_BENCHMARK.md. Rode os testes offline, liste os cinco casos e prepare a especificação e o plano de calibração com controles congelados. Proponha somente o primeiro par (agente convencional versus fluxo revisado), com sessões isoladas, mesmo caso/modelo/raciocínio do responsável, orçamento total incluindo coordenação e revisão, telemetria e parada explícitas. Não inicie inferência até aprovação específica. Não forneça respostas de referência aos participantes, não use dados privados, APIs pagas ou altere o jogo/ledger/política. Informe limites de isolamento, contaminação pública e interrupção. Após aprovação futura, registre todos os resultados e falhas; não promova com um único par.
 ```
 
+## 19. Escolher estratégia híbrida
+
+```text
+Consulte docs/ADAPTIVE_DELEGATION.md antes de reservar ou delegar. Leia a tarefa registrada, critérios de aceite, risco e revisão exigida. Proponha estimativas de custo incremental total (responsável, coordenação e revisão), com evidências e desconhecidos explícitos. Use delegation com entradas privadas autorizadas. Prefira T0 quando cobrir a operação; considere direto, especialista virtual, delegado ou estúdio conforme capacidade e orçamento. Não confunda especialista virtual com revisor independente; não contorne orçamento por meio da sessão atual. Se a contabilização ou interrupção real não estiver disponível, relate o bloqueio. Não inicie agentes, altere tarefas, políticas ou ledger sem autorização específica.
+```
+
 [INSTALL.md](../INSTALL.md) · [Quickstart](QUICKSTART.md) · [Pilot protocol](PILOT_PROTOCOL.md)
